@@ -127,6 +127,18 @@
     .credential-point { display: flex; gap: 9px; align-items: flex-start; color: #3f5148; font-size: 12px; font-weight: 700; }
     .credential-point b { color: #6b8b4c; }
     .legal-note { padding: 15px 17px; background: rgba(255,255,255,.7); border: 1px solid #dce5d8; border-radius: 12px; color: #6a786e; font-size: 11px; }
+    .leadership-panel { margin-top: 20px; padding: 18px 19px; background: rgba(255,255,255,.72); border: 1px solid #dce5d8; border-radius: 13px; }
+    .leadership-panel h3 { margin: 0 0 7px; color: var(--forest); font: 800 15px "Manrope",sans-serif; }
+    .leadership-panel p { margin: 0; color: #58685f; font-size: 12px; }
+    .framework-strip { margin-top: 20px; padding: 18px 20px; background: #f7f9f4; border: 1px solid var(--line); border-radius: 14px; }
+    .framework-strip strong { display: block; color: var(--forest); font: 800 13px "Manrope",sans-serif; }
+    .framework-strip p { margin: 7px 0 0; color: var(--muted); font-size: 11px; }
+    .kpi-steps { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; }
+    .kpi-step { display: flex; align-items: flex-start; gap: 10px; padding: 13px; border: 1px solid #e2e9df; border-radius: 12px; background: white; }
+    .kpi-step b { flex: 0 0 27px; height: 27px; display: grid; place-items: center; border-radius: 8px; color: var(--forest); background: #eaf1e3; font: 800 11px "Manrope",sans-serif; }
+    .kpi-step strong { display: block; color: #405249; font-size: 11px; }
+    .kpi-step small { display: block; margin-top: 3px; color: #78857c; font-size: 10px; }
+
     .score-section { background: white; }
     .score-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 26px; align-items: center; }
     .score-copy h2 { margin: 11px 0 13px; color: var(--forest); font: 800 clamp(28px,3.5vw,40px)/1.13 "Manrope",sans-serif; letter-spacing: -.04em; }
@@ -429,6 +441,10 @@
             </div>
           </div>
         </div>
+        <div class="framework-strip">
+          <strong>Frameworks, standards and certification support</strong>
+          <p>Depending on the assignment, ECF may support work aligned with the GHG Protocol, relevant ISO environmental and GHG standards, applicable carbon-programme methodologies and sustainability reporting frameworks. ECF's role, the applicable method and any independent certification or verification requirement are confirmed for each engagement. Listing a framework does not mean ECF is an accredited certification or verification body.</p>
+        </div>
       </div>
     </section>
 
@@ -440,6 +456,10 @@
           <h2>Environmental work deserves careful assessment and credible evidence.</h2>
           <p>Earth Carbon Foundation is an India-registered Section 8 organisation based in Ahmedabad, Gujarat. Our work focuses on helping individuals, businesses and institutions understand environmental actions, organise evidence and explore practical improvement and asset-development pathways.</p>
           <p>We aim to connect local action with wider environmental goals while keeping project claims, measurement boundaries and commercial expectations transparent.</p>
+          <div class="leadership-panel">
+            <h3>Technical leadership and practitioner experience</h3>
+            <p>ECF is founder-led by a climate and sustainability practitioner with 14+ years of experience. Professional practice and training include NAMA, GHG accounting, LEAP and sustainability assessment. Credentials shared for this profile include NAMA Practitioner (UN DTU), GHG Practitioner, LEAP Expert and Sustainability Practitioner. Relevant tools include LEAP, RETScreen, SimaPro, EFFECT and SAM.</p>
+          </div>
           <div class="credential-points">
             <div class="credential-point"><b>✓</b><span>Environmental and GHG assessment support</span></div>
             <div class="credential-point"><b>✓</b><span>Energy, water and waste resource focus</span></div>
@@ -460,14 +480,17 @@
           <p>For each engagement, the relevant indicators are agreed with the customer and matched to the available evidence.</p>
         </div>
         <div class="metric-board">
-          <h3>Illustrative assessment scorecard</h3>
-          <p>Examples of indicators that may be examined. This is a sample framework, not ECF performance data or a customer result.</p>
-          <div class="metric-row"><span class="metric-label">Energy & fuel</span><div class="metric-track"><div class="metric-fill" style="width:88%"></div></div></div>
-          <div class="metric-row"><span class="metric-label">Water use & reuse</span><div class="metric-track"><div class="metric-fill" style="width:70%"></div></div></div>
-          <div class="metric-row"><span class="metric-label">Waste streams</span><div class="metric-track"><div class="metric-fill" style="width:77%"></div></div></div>
-          <div class="metric-row"><span class="metric-label">GHG evidence</span><div class="metric-track"><div class="metric-fill" style="width:62%"></div></div></div>
-          <div class="metric-row"><span class="metric-label">Project readiness</span><div class="metric-track"><div class="metric-fill" style="width:54%"></div></div></div>
-          <div class="metric-foot">Illustrative bars only; no scores or ratings are assigned by this graphic. Actual results require project-specific data and agreed assessment criteria.</div>
+          <h3>What ECF tracks and reports</h3>
+          <p>Project and portfolio KPIs are reported with a clear definition, boundary, period and evidence status.</p>
+          <div class="kpi-steps">
+            <div class="kpi-step"><b>01</b><div><strong>Actions and assets recorded</strong><small>What activity exists, where and at what scale</small></div></div>
+            <div class="kpi-step"><b>02</b><div><strong>Assets and projects assessed</strong><small>What has been reviewed and against which scope</small></div></div>
+            <div class="kpi-step"><b>03</b><div><strong>Outcomes estimated or measured</strong><small>Energy, water, waste, cost and GHG results</small></div></div>
+            <div class="kpi-step"><b>04</b><div><strong>Independently verified / issued</strong><small>Third-party status shown separately where applicable</small></div></div>
+            <div class="kpi-step"><b>05</b><div><strong>Value actually realised</strong><small>Realised savings or proceeds, not projections</small></div></div>
+            <div class="kpi-step"><b>06</b><div><strong>Customer experience</strong><small>Delivery, clarity, usefulness and feedback</small></div></div>
+          </div>
+          <div class="metric-foot">ECF organisational KPI totals should be published only after reconciliation against traceable records. Estimated, measured, verified, issued and monetised outcomes are not interchangeable.</div>
         </div>
       </div>
     </section>
