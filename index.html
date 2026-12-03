@@ -353,6 +353,9 @@
       .gp-compare li:not(:last-child):after { content: "↓"; right: 50%; top: auto; bottom: -23px; transform: none; }
       .gp-compare h3 small { display: block; margin: 4px 0 0; }
     }
+    @media (max-width: 900px) {
+      .gp-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
