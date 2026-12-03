@@ -503,6 +503,22 @@
       .hp-roles, .hp-ladder.four { grid-template-columns: 1fr; }
       .hp-mosaic figcaption { padding: 10px; font-size: 13px; }
     }
+    .cta-short { display: none; }
+    .footer-contact { display: flex; flex-wrap: wrap; gap: 8px 28px; padding: 14px 0; }
+    .footer-contact a { display: inline-flex; align-items: center; min-height: 44px; color: white; font-weight: 700; font-size: 14px; overflow-wrap: anywhere; }
+    .hp-ladder.four li { border-top-color: var(--forest); }
+    .hp .hp-ladder.one li:not(.hp-target) { border: 2px dashed #a2703a; background: #fbf5ec; }
+    .hp .hp-ladder .hp-target { border-top: 5px solid var(--lime); }
+    @media (max-width: 1279px) { .nav-links a { display: flex; align-items: center; min-height: 48px; font-size: 16px; } .nav-links { max-height: calc(100vh - 90px); overflow-y: auto; } .menu-toggle { width: 44px; height: 44px; flex: none; } }
+    @media (max-width: 760px) {
+      .nav { gap: 8px; } .brand { min-width: 0; gap: 8px; } .brand strong { font-size: 14px; line-height: 1.25; } .brand small { display: none; }
+      .nav .nav-actions .btn.btn-primary { display: inline-flex; min-height: 44px; padding: 8px 14px; font-size: 13px; }
+      .cta-long { display: none; } .cta-short { display: inline; }
+      .field input, .field textarea { font-size: 16px; } .field input { min-height: 48px; }
+      .story-actions .btn { min-height: 52px; }
+      footer { padding-bottom: 24px; } .footer-contact { flex-direction: column; gap: 0; }
+    }
+    @media (max-width: 360px) { .brand-mark { display: none; } .brand strong { font-size: 13px; } }
 </style>
 </head>
 <body>
@@ -529,7 +545,7 @@
       </nav>
       <div class="nav-actions">
         <a class="btn btn-secondary" href="https://cal.id/amit-sinh-earth-carbon" target="_blank" rel="noopener noreferrer">Speak to an expert</a>
-        <a class="btn btn-primary" href="#discovery">Start a conversation <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-primary" href="#discovery"><span class="cta-long">Start a conversation <span aria-hidden="true">↗</span></span><span class="cta-short">Enquire</span></a>
         <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="siteNav">☰</button>
       </div>
     </div>
@@ -597,6 +613,22 @@
           <p>Depending on the assignment, ECF may support work aligned with the GHG Protocol, relevant ISO environmental and GHG standards, applicable carbon-programme methodologies and sustainability reporting frameworks. ECF's role, the applicable method and any independent certification or verification requirement are confirmed for each engagement. Listing a framework does not mean ECF is an accredited certification or verification body.</p>
         </div></div></section>
     <section class="hp hp-impact" id="impact" aria-labelledby="t6"><div class="container"><div class="hp-head"><span class="eyebrow">Impact and ambition</span><h2 id="t6">Measuring Progress. Demonstrating Impact. Scaling Action.</h2><p>We keep evidence, work in progress and ambition separate.</p></div><div id="evidence"><h3 class="hp-group">Results</h3><ol class="hp-ladder four"><li><h4>Verified achievements supported by evidence</h4><span class="hp-badge">Not yet published</span><p>Results backed by records, with the assets and projects reviewed and their scope.</p><p class="hp-status">No figures published yet. They need reconciled definitions, dates and records, and approval.</p></li><li><h4>Estimated or measured outcomes</h4><span class="hp-badge">Not yet published</span><p>Energy, water, waste, cost and GHG results, each labelled as estimated or measured.</p><p class="hp-status">Estimates are never presented as verified.</p></li><li><h4>Independently verified or issued outcomes</h4><span class="hp-badge">Not yet published</span><p>Third-party status, shown separately where applicable.</p><p class="hp-status">Shown only where a third party has confirmed them.</p></li><li><h4>Economic value realised</h4><span class="hp-badge">Not yet published</span><p>Realised savings or proceeds, not projections.</p><p class="hp-status">Reported only once realised.</p></li></ol><h3 class="hp-group">In progress</h3><ol class="hp-ladder one"><li><h4>Environmental assets and projects under development</h4><span class="hp-badge">Not yet published</span><p>What ECF records: what activity exists, where and at what scale.</p><p class="hp-status">No project list published yet. Disclosure needs approval.</p></li></ol><h3 class="hp-group">Ahead</h3><ol class="hp-ladder one"><li class="hp-target"><h3>Future target and ambition</h3><span class="hp-tag">Target, not achieved impact</span><strong>100 Million Ton Mission — Target: 100,000,000 tCO₂e by 2030.</strong></li></ol><p class="hp-small">Estimated, measured, verified, issued and monetised outcomes are not interchangeable. Customer experience (delivery, clarity, usefulness and feedback) is also tracked.</p></div><div id="progress"><details class="hp-more"><summary>Know what is happening with your project.</summary><p>Illustrative stages. Scope, deliverables, contacts and milestones are agreed for each assignment.</p><dl class="hp-pairs"><div><dt>Enquiry received</dt><dd>Initial information recorded</dd></div><div><dt>Preliminary review</dt><dd>Need and scope understood</dd></div><div><dt>Clarification, if needed</dt><dd>Customer provides agreed details</dd></div><div><dt>Assessment / project work</dt><dd>Work proceeds against agreed scope</dd></div><div><dt>Findings and next steps</dt><dd>Results, limitations and recommendations</dd></div></dl></details></div><div id="satisfaction"><details class="hp-more"><summary>Professional work should be clear, useful and accountable.</summary><dl class="hp-pairs"><div><dt>Did we understand the problem?</dt><dd>Customers should know what was examined, what the findings mean and which questions remain open.</dd></div><div><dt>Can the recommendation be acted on?</dt><dd>Recommendations should identify practical next steps, responsibilities, evidence needs and relevant constraints.</dd></div><div><dt>Was the work delivered as agreed?</dt><dd>We review communication, timelines, deliverables and customer feedback at appropriate milestones.</dd></div></dl><p class="hp-small">Customer comments or testimonials are shared publicly only with permission.</p></details></div></div></section>
+    <section class="section faq-section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Common questions</span>
+          <h2>Clear answers before you proceed.</h2>
+        </div>
+        <div class="faq-list">
+          <details><summary>Do I need to pay to make an initial enquiry?</summary><p>No. The initial discovery enquiry and first conversation are complimentary. Any detailed assessment, technical report or project-development assignment will be proposed separately with its scope, deliverables, timeline and fee.</p></details>
+          <details><summary>Do I need to upload electricity bills or project documents now?</summary><p>No. Start by describing your activity and challenge. If a detailed review is appropriate, ECF will explain which records are needed and how they should be shared.</p></details>
+          <details><summary>Can every environmental activity generate carbon credits?</summary><p>No. Eligibility depends on the applicable programme and methodology, project boundary, start date, baseline, additionality where required, safeguards, evidence and verification. An initial conversation is not an eligibility approval.</p></details>
+          <details><summary>Does ECF guarantee carbon-credit issuance, certification or revenue?</summary><p>No. ECF can help assess options and support eligible project-development and documentation work. Registration, validation, verification, issuance, authorisation, sale and realised revenue depend on separate requirements and decisions by the relevant parties.</p></details>
+          <details><summary>How will I know what is happening after we engage ECF?</summary><p>The scope, contact person, deliverables and milestones will be agreed at the start. ECF will share updates through the agreed channel. Digital project-status access is provided where the relevant online workspace is available for that engagement.</p></details>
+          <details><summary>Can ECF work with several sites or different environmental activities?</summary><p>Potentially, yes. The scope depends on the number of sites, activity types, data availability, ownership, methodology and objectives. ECF will first understand the portfolio before recommending how it should be assessed or developed.</p></details>
+        </div>
+      </div>
+    </section>
     <section class="section discovery" id="discovery">
       <div class="container discovery-grid">
         <div class="discovery-copy">
@@ -648,22 +680,6 @@
           <p>We will listen first, understand your situation and then discuss practical next steps with you.</p></div>
       </div>
     </section>
-    <section class="section faq-section" id="faq">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Common questions</span>
-          <h2>Clear answers before you proceed.</h2>
-        </div>
-        <div class="faq-list">
-          <details><summary>Do I need to pay to make an initial enquiry?</summary><p>No. The initial discovery enquiry and first conversation are complimentary. Any detailed assessment, technical report or project-development assignment will be proposed separately with its scope, deliverables, timeline and fee.</p></details>
-          <details><summary>Do I need to upload electricity bills or project documents now?</summary><p>No. Start by describing your activity and challenge. If a detailed review is appropriate, ECF will explain which records are needed and how they should be shared.</p></details>
-          <details><summary>Can every environmental activity generate carbon credits?</summary><p>No. Eligibility depends on the applicable programme and methodology, project boundary, start date, baseline, additionality where required, safeguards, evidence and verification. An initial conversation is not an eligibility approval.</p></details>
-          <details><summary>Does ECF guarantee carbon-credit issuance, certification or revenue?</summary><p>No. ECF can help assess options and support eligible project-development and documentation work. Registration, validation, verification, issuance, authorisation, sale and realised revenue depend on separate requirements and decisions by the relevant parties.</p></details>
-          <details><summary>How will I know what is happening after we engage ECF?</summary><p>The scope, contact person, deliverables and milestones will be agreed at the start. ECF will share updates through the agreed channel. Digital project-status access is provided where the relevant online workspace is available for that engagement.</p></details>
-          <details><summary>Can ECF work with several sites or different environmental activities?</summary><p>Potentially, yes. The scope depends on the number of sites, activity types, data availability, ownership, methodology and objectives. ECF will first understand the portfolio before recommending how it should be assessed or developed.</p></details>
-        </div>
-      </div>
-    </section>
     <section class="contact-band" id="contact">
       <div class="container contact-layout">
         <div><h2>Start with a conversation.</h2><p>Explain your situation to Earth Carbon Foundation. We will listen, understand what matters and discuss whether there is a practical next step.</p></div>
@@ -685,6 +701,7 @@
           <a href="https://www.linkedin.com/in/amit-sinh-earth-carbon-ba84042a2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </nav>
       </div>
+      <nav class="footer-contact" aria-label="Contact options"><a href="https://wa.me/919824025431" target="_blank" rel="noopener noreferrer">WhatsApp +91 98240 25431</a><a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a><a href="https://cal.id/amit-sinh-earth-carbon" target="_blank" rel="noopener noreferrer">Book an appointment</a></nav>
       <div class="footer-legal">
         <div><strong>Corporate Identity Number:</strong> U85300GJ2019NPL106818 · <strong>Legal form:</strong> Section 8 company · <strong>Registered base:</strong> Ahmedabad, Gujarat, India.</div>
         <div>Earth Carbon Foundation's services are subject to an agreed scope and available evidence. Environmental estimates are not the same as measured or independently verified results. Carbon-credit eligibility, approval, issuance and revenue are not guaranteed.</div>
@@ -692,21 +709,16 @@
       </div>
     </div>
   </footer>
-  <a class="hp-float" href="#discovery">Tell us your story →</a>
 
   <script>
-    // Open collapsed detail when linked to; hide the mobile shortcut at the enquiry section.
+    // Open collapsed detail when linked to; Escape closes the menu.
+      document.addEventListener("keydown", function (e) {
+        var t = document.getElementById("menuToggle");
+        if (e.key === "Escape" && t && t.getAttribute("aria-expanded") === "true") { t.click(); t.focus(); }
+      });
     (function () {
       function open() { var t = location.hash && document.querySelector(location.hash + " > details"); if (t) t.open = true; }
       window.addEventListener("hashchange", open); open();
-      var f = document.querySelector(".hp-float"), d = document.getElementById("discovery");
-      if (f && d && window.IntersectionObserver) {
-        var seen = {}, io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (x) { seen[x.target.id] = x.isIntersecting; });
-          f.hidden = seen.discovery || seen.contact || false;
-        });
-        io.observe(d); io.observe(document.getElementById("contact"));
-      }
     })();
   </script>
   <script>
