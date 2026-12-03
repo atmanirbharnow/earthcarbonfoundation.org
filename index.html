@@ -356,9 +356,61 @@
     @media (max-width: 900px) {
       .gp-intro-grid { grid-template-columns: 1fr; gap: 28px; }
     }
+    @media (min-width: 761px) and (max-width: 900px) {
+      .nav { gap: 12px; } .nav-links { gap: 9px; }
+    }
+    @media (max-width: 900px) {
+      .discovery-grid { grid-template-columns: 1fr; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+    .hp { padding: 84px 0; }
+    .hp-head { max-width: 760px; margin-bottom: 38px; }
+    .hp h2, .hp h3, .hp h4 { font-family: "Manrope",sans-serif; color: var(--forest); text-wrap: balance; }
+    .hp h2 { margin: 12px 0 16px; font-size: clamp(28px,4vw,44px); line-height: 1.14; letter-spacing: -.035em; }
+    .hp h3 { font-size: 20px; line-height: 1.3; }
+    .hp ul, .hp ol { list-style: none; padding: 0; }
+    .hp-small { font-size: 12px; color: var(--muted); }
+    .hp-facts, .hp-services { background: white; }
+    .hp-ind li { display: grid; grid-template-columns: 150px 250px 1fr; gap: 6px 24px; align-items: baseline; padding: 24px 0; border-top: 1px solid var(--line); }
+    .hp-ind h3 { margin: 0; font-size: 15px; } .hp-ind strong { font: 800 32px "Manrope",sans-serif; color: var(--forest); }
+    .hp-ind p { margin: 0; } .hp-ind small { grid-column: 3; color: var(--muted); } .hp-ind a { text-decoration: underline; }
+    .hp-shared { background: #e8efe0; }
+    .hp-mosaic { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 12px; }
+    .hp-mosaic figure { margin: 0; } .hp-mosaic img { width: 100%; height: 300px; object-fit: cover; border-radius: 16px; background: #cdd9c6; } .hp-mosaic figcaption { font-size: 12px; margin-top: 8px; }
+    .hp blockquote { max-width: 850px; margin: 52px auto 0; text-align: center; color: var(--forest); font: 700 clamp(22px,3vw,32px)/1.4 "Manrope",sans-serif; }
+    .hp-role { background: var(--paper); }
+    .hp-chain { display: grid; grid-template-columns: repeat(6,1fr); gap: 4px; counter-reset: c; margin: 0 0 52px; }
+    .hp-chain li { counter-increment: c; background: var(--forest); color: white; padding: 18px 14px; font-weight: 700; font-size: 14px; }
+    .hp-chain li:before { content: counter(c); display: block; color: var(--lime); margin-bottom: 10px; }
+    .hp-pairs { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px 28px; }
+    .hp-pairs div { border-top: 2px solid var(--leaf); padding-top: 10px; } .hp-pairs dt { font-weight: 700; color: var(--forest); } .hp-pairs dd { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+    .hp-about { margin-top: 48px; max-width: 850px; } .hp-about .legal-note { margin-top: 14px; }
+    .hp-sv { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .hp-sv article { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: start; min-width: 0; }
+    .hp-sv img { width: 180px; height: 160px; object-fit: cover; border-radius: 14px; background: #dfe7d9; }
+    .hp-sv h3 { margin: 0 0 8px; font-size: 17px; } .hp-sv p { margin: 0 0 8px; font-size: 13px; }
+    .hp .hp-info { margin: 0; display: grid; gap: 6px; } .hp-info li { background: var(--forest); color: white; border-radius: 8px; padding: 11px; font-size: 12px; text-align: center; }
+    .hp-impact { background: var(--sand); }
+    .hp-three { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 48px; }
+    .hp-three > div { padding: 24px; border: 1px dashed #8d9285; border-radius: 16px; } .hp-three > div:last-child { background: var(--forest); border: 0; color: white; }
+    .hp-three > div:last-child h3 { color: white; } .hp-three strong { display: block; font: 800 26px "Manrope",sans-serif; margin: 12px 0; } .hp-tag { color: var(--lime); font-size: 12px; font-weight: 700; }
+    .hp-main { font-weight: 700; font-size: 20px; } .hp-pains { padding: 0; list-style: none; font-size: 13px; } .hp-pains li { padding: 8px 0; border-top: 1px solid var(--line); }
+    [id] { scroll-margin-top: 84px; } #global-problem { scroll-margin-top: 0; }
+    @media (max-width: 1020px) {
+      .hp-chain { grid-template-columns: repeat(3,1fr); }
+      .hp-sv, .hp-three { grid-template-columns: 1fr; }
+      .hp-mosaic { grid-template-columns: 1fr 1fr; }
+      .hp-pairs { grid-template-columns: 1fr 1fr; }
+      .hp-ind li { grid-template-columns: 1fr; } .hp-ind small { grid-column: 1; }
+    }
+    @media (max-width: 560px) {
+      .hp { padding: 56px 0; }
+      .hp-chain, .hp-pairs { grid-template-columns: 1fr; }
+      .hp-sv article { grid-template-columns: 1fr; } .hp-sv img { width: 100%; }
+      .hp-mosaic img { height: 170px; }
     }
   </style>
 </head>
@@ -376,11 +428,11 @@
         <span><strong>Earth Carbon Foundation</strong><small>Atmanirbhar Resource Autonomy</small></span>
       </a>
       <nav class="nav-links" id="siteNav" aria-label="Main navigation">
-        <a href="#sectors">Who we serve</a>
-        <a href="#approach">Our approach</a>
-        <a href="#capabilities">What we do</a>
-        <a href="#progress">Project progress</a>
-        <a href="#trust">About ECF</a>
+        <a href="#consequences">Why it matters</a>
+        <a href="#role">Our role</a>
+        <a href="#services">Services</a>
+        <a href="#impact">Impact</a>
+        <a href="#discovery">Participate</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
@@ -443,231 +495,25 @@
       </div>
     </section>
 
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <span class="eyebrow">Environmental diagnosis · Advisory · Asset development</span>
-          <h2>You have invested in environmental action. <em>Are you getting its full value?</em></h2>
-          <p>You may have installed solar, improved energy efficiency, invested in water or waste systems, developed a plantation or started another environmental initiative. But are the results clear, properly documented and delivering the value you expected?</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#discovery">Tell us what is troubling you <span aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="https://cal.id/amit-sinh-earth-carbon" target="_blank" rel="noopener noreferrer">Book a complimentary discussion</a>
-          </div>
-          <div class="hero-note"><span aria-hidden="true">✓</span><span><b>Start with a conversation, not a sales pitch.</b><br>No payment is required to make an initial enquiry. Detailed professional work is proposed only after we understand your needs.</span></div>
-        </div>
-        <div class="hero-visual">
-          <img class="hero-photo" src="https://images.unsplash.com/photo-1726221062287-fda475b85493?auto=format&fit=crop&fm=jpg&q=85&w=1400" alt="Engineer inspecting a solar installation" fetchpriority="high">
-          <div class="hero-float"><strong>First, we listen.</strong><span>Then we examine the facts, explain the options and agree on a practical way forward.</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="trust-strip" aria-label="Organisation information">
-      <div class="container trust-items">
-        <div class="trust-item"><span class="trust-icon">⌂</span><span>Section 8 company registered in India</span></div>
-        <div class="trust-item"><span class="trust-icon">◎</span><span>Based in Ahmedabad, Gujarat</span></div>
-        <div class="trust-item"><span class="trust-icon">⌕</span><span>Evidence-led assessment and advice</span></div>
-        <div class="trust-item"><span class="trust-icon">↗</span><span>Environmental and economic value pathways</span></div>
-      </div>
-    </section>
-
-    <section class="section pain-section" id="pain">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Start with your situation</span>
-          <h2>What is not working as you expected?</h2>
-          <p>Environmental investments can create questions as well as benefits. Tell us which of these situations feels familiar.</p>
-        </div>
-        <div class="pain-grid">
-          <article class="pain-card"><div class="symbol">₹</div><h3>Costs remain high</h3><p>You have invested in cleaner systems, but energy, water, fuel or waste costs are still difficult to control.</p></article>
-          <article class="pain-card"><div class="symbol">◷</div><h3>Results are unclear</h3><p>You need to understand what your investment has actually saved or improved over time.</p></article>
-          <article class="pain-card"><div class="symbol">▤</div><h3>Evidence is scattered</h3><p>Bills, operating records, project documents and impact data are incomplete or spread across teams.</p></article>
-          <article class="pain-card"><div class="symbol">↗</div><h3>Value is not being realised</h3><p>You see an opportunity in reporting, project development, certification pathways or environmental asset value, but need direction.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section sectors-section" id="sectors">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Who we work with</span>
-          <h2>Different sectors. Different challenges. One careful approach.</h2>
-          <p>ECF works with organisations and project owners at different scales. The right scope depends on your activity, data, objectives and readiness.</p>
-        </div>
-        <div class="sector-grid">
-          <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Rooftop solar array on a commercial building" loading="lazy">
-            <div class="sector-body"><h3>Industries & MSMEs</h3><p>Energy performance, input-cost reduction, water and waste efficiency, carbon measurement and reporting.</p></div>
-          </article>
-          <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1726221062287-fda475b85493?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Engineer inspecting a solar installation" loading="lazy">
-            <div class="sector-body"><h3>Solar EPCs & renewable-energy developers</h3><p>Post-installation performance, customer impact documentation and additional value-added services.</p></div>
-          </article>
-          <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1752440707167-37fcb02eba92?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Green campus and institutional buildings" loading="lazy">
-            <div class="sector-body"><h3>Institutions, campuses & townships</h3><p>Energy and water self-reliance, resource management, sustainability assessment and improvement plans.</p></div>
-          </article>
-          <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1776285761004-850dd6edbd22?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Agricultural land and green fields" loading="lazy">
-            <div class="sector-body"><h3>Farmers, landowners & rural projects</h3><p>Agroforestry, bamboo, soil, biochar, water and nature-based project assessment.</p></div>
-          </article>
-          <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Water treatment and recycling facility" loading="lazy">
-            <div class="sector-body"><h3>ESG & sustainability practitioners</h3><p>Measurement support, evidence organisation, reporting inputs and project-level documentation.</p></div>
-          </article>
-          <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1775673301865-11860d27573c?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Materials prepared for recycling and resource recovery" loading="lazy">
-            <div class="sector-body"><h3>Environmental project owners</h3><p>Waste recovery, biogas, water, clean energy, land and other environmental asset development.</p></div>
-          </article>
-        </div>
-        <p class="sector-note">Sector photographs are representative stock imagery and do not imply that the pictured facilities are ECF client projects.</p>
-      </div>
-    </section>
-
-    <section class="section diagnostic" id="approach">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">The ECF diagnostic approach</span>
-          <h2>We listen before we prescribe.</h2>
-          <p>We follow a structured process so that recommendations are connected to your circumstances, available evidence and desired outcomes.</p>
-        </div>
-        <div class="flow-grid" role="img" aria-label="ECF process: Listen, understand, examine, diagnose, recommend and support">
-          <article class="flow-step"><div class="num">01</div><h3>Listen</h3><p>Understand your concerns, investment history and expectations.</p></article>
-          <article class="flow-step"><div class="num">02</div><h3>Understand</h3><p>Clarify the activity, scale, location, operating status and objective.</p></article>
-          <article class="flow-step"><div class="num">03</div><h3>Examine</h3><p>Review relevant records, baselines, operating data and evidence gaps.</p></article>
-          <article class="flow-step"><div class="num">04</div><h3>Diagnose</h3><p>Identify performance issues, constraints, risks and potential opportunities.</p></article>
-          <article class="flow-step"><div class="num">05</div><h3>Recommend</h3><p>Explain practical options, scope, responsibilities, costs and limitations.</p></article>
-          <article class="flow-step"><div class="num">06</div><h3>Support</h3><p>Where engaged, assist with implementation, monitoring and reporting.</p></article>
-        </div>
-        <p class="diag-note">The initial discovery conversation is complimentary. Detailed data review, technical assessment, reports and project-development work are undertaken only under an agreed scope.</p>
-      </div>
-    </section>
-
-    <section class="section capability-section" id="capabilities">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">How ECF can help</span>
-          <h2>One environmental challenge may have several possible solutions.</h2>
-          <p>We identify the relevant service after understanding your need. Not every activity requires every service.</p>
-        </div>
-        <div class="cap-grid">
-          <div class="cap-panel">
-            <h3>Areas we can examine</h3>
-            <div class="cap-list">
-              <div class="cap-item"><span>✓</span>Energy use and renewable energy</div>
-              <div class="cap-item"><span>✓</span>Water consumption and reuse</div>
-              <div class="cap-item"><span>✓</span>Waste and circular economy</div>
-              <div class="cap-item"><span>✓</span>Carbon footprint and GHG data</div>
-              <div class="cap-item"><span>✓</span>Land, forestry and biodiversity</div>
-              <div class="cap-item"><span>✓</span>Project and portfolio performance</div>
-            </div>
-          </div>
-          <div class="cap-panel">
-            <h3>Possible professional support</h3>
-            <div class="method-list">
-              <div class="method-row"><strong>Measure and document</strong><span>Baseline review, resource-use analysis, emissions estimates and evidence mapping.</span></div>
-              <div class="method-row"><strong>Improve performance</strong><span>Identify practical efficiency, savings and resource self-reliance opportunities.</span></div>
-              <div class="method-row"><strong>Report and demonstrate</strong><span>Support sustainability reporting, impact documentation and relevant disclosure needs.</span></div>
-              <div class="method-row"><strong>Develop environmental assets</strong><span>Assess project readiness and explore applicable certification or carbon-credit pathways.</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="framework-strip">
+    <section class="hp hp-facts" id="consequences" aria-labelledby="t2"><div class="container"><div class="hp-head"><span class="eyebrow">The consequences</span><h2 id="t2">Decades of Commitments. Yet the Environmental Challenge Persists.</h2><p>There has been real progress, but commitments, investment and reporting have not yet closed the gap with what is happening on the ground.</p></div><ul class="hp-ind"><li><h3>Climate</h3><strong>58.4 Gt</strong><p>CO₂-equivalent of greenhouse gases emitted worldwide.</p><small>Data year 2025 · Source: <a href="https://unfccc.int/sites/default/files/resource/EGR%202026_High-level%20event%2017%20Nov.pdf" target="_blank" rel="noopener noreferrer">UNEP, Emissions Gap Report 2026 ↗</a></small></li><li><h3>Water</h3><strong>2.1 billion</strong><p>People without safely managed drinking water, about one in four.</p><small>Data year 2024 · Source: <a href="https://data.unicef.org/resources/jmp-report-2025/" target="_blank" rel="noopener noreferrer">WHO / UNICEF Joint Monitoring Programme (2025 report) ↗</a></small></li><li><h3>Forests and land</h3><strong>10.9 million ha</strong><p>Forest lost to deforestation per year. This is down from 17.6 million ha a year in 1990–2000.</p><small>Period 2015–2025 · Source: <a href="https://www.un-redd.org/post/global-deforestation-slows-forests-remain-under-pressure-fao-report-shows" target="_blank" rel="noopener noreferrer">FAO, Global Forest Resources Assessment 2025 (via UN-REDD) ↗</a></small></li><li><h3>Biodiversity</h3><strong>73%</strong><p>Average decline in the size of monitored wildlife populations. It is not the share of species or animals lost.</p><small>Period 1970–2022 · Source: <a href="https://www.worldwildlife.org/news/press-releases/wildlife-population-sizes-decline-73-on-average-but-tiger-elephant-turtle-and-tuna-recoveries-offer-hope/" target="_blank" rel="noopener noreferrer">WWF and ZSL, Living Planet Report 2026 ↗</a></small></li><li><h3>Finance</h3><strong>US$220 billion</strong><p>Finance for nature-based solutions, compared with about US$7.3 trillion flowing to activities that harm nature.</p><small>Data year 2023 · Source: <a href="https://news.un.org/en/story/2026/01/1166809" target="_blank" rel="noopener noreferrer">UNEP, State of Finance for Nature 2026 (via UN News) ↗</a></small></li></ul></div></section>
+    <section class="hp hp-shared" id="shared" aria-labelledby="t3"><div class="container"><div class="hp-head"><span class="eyebrow">The shared solution</span><h2 id="t3">One Earth. One Family. One Shared Responsibility.</h2><p>Fresh air, water, soil, forests, oceans and biodiversity are common foundations of human life. They belong to the wellbeing of every nation, culture, religion and community, and each of us has a part in sustaining them.</p></div><div class="hp-mosaic"><figure><img src="https://images.unsplash.com/photo-1776285761004-850dd6edbd22?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Agricultural land and green fields" loading="lazy"><figcaption>Agriculture and soil</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Water treatment and recycling facility" loading="lazy"><figcaption>Water</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1752440707167-37fcb02eba92?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Green campus and institutional buildings" loading="lazy"><figcaption>Places where people live and learn</figcaption></figure><figure><img src="https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Rooftop solar array on a commercial building" loading="lazy"><figcaption>Renewable energy</figcaption></figure></div><blockquote>The true measure of human progress is not only what we take from nature, but what we give back to sustain it.</blockquote></div></section>
+    <section class="hp hp-role" id="role" aria-labelledby="t4"><div class="container"><div class="hp-head"><span class="eyebrow">Earth Carbon Foundation: our role</span><h2 id="t4">Connecting Environmental Action with Accountability and Value.</h2><p>ECF is an enabling and development organisation. It works alongside existing standards, certification bodies, consultants, EPCs and project developers, and does not replace them.</p></div><ol class="hp-chain"><li>People and project owners</li><li>Environmental interventions</li><li>Measurement and evidence</li><li>Monitoring and improvement</li><li>Accountability and reporting</li><li>Asset development and appropriate value pathways</li></ol><div id="approach"><h3>We listen before we prescribe.</h3><dl class="hp-pairs"><div><dt>Listen</dt><dd>Understand your concerns, investment history and expectations.</dd></div><div><dt>Understand</dt><dd>Clarify the activity, scale, location, operating status and objective.</dd></div><div><dt>Examine</dt><dd>Review relevant records, baselines, operating data and evidence gaps.</dd></div><div><dt>Diagnose</dt><dd>Identify performance issues, constraints, risks and potential opportunities.</dd></div><div><dt>Recommend</dt><dd>Explain practical options, scope, responsibilities, costs and limitations.</dd></div><div><dt>Support</dt><dd>Where engaged, assist with implementation, monitoring and reporting.</dd></div></dl><p class="hp-small">The initial discovery conversation is complimentary. Detailed data review, technical assessment, reports and project-development work are undertaken only under an agreed scope.</p></div><div class="hp-about" id="trust"><h3>About Earth Carbon Foundation</h3><p>Earth Carbon Foundation is an India-registered Section 8 organisation based in Ahmedabad, Gujarat.</p><div class="leadership-panel">
+            <h4>Technical leadership and practitioner experience</h4>
+            <p>ECF is founder-led by a climate and sustainability practitioner with 14+ years of experience. Professional practice and training include NAMA, GHG accounting, LEAP and sustainability assessment. Credentials shared for this profile include NAMA Practitioner (UN DTU), GHG Practitioner, LEAP Expert and Sustainability Practitioner. Relevant tools include LEAP, RETScreen, SimaPro, EFFECT and SAM.</p>
+          </div><div class="legal-note"><strong>Legal identity</strong><br>Corporate Identity Number: U85300GJ2019NPL106818 · Section 8 company · Registered base: Ahmedabad, Gujarat, India. ECF provides advisory and project-support services; independent validation, verification or certification is carried out by the relevant authorised bodies where required.</div></div></div></section>
+    <section class="hp hp-services" id="services" aria-labelledby="t5"><div class="container" id="capabilities"><div class="hp-head"><span class="eyebrow">Programmes and services</span><h2 id="t5">Practical Solutions Across Environmental Resources.</h2><p>We identify the relevant service after understanding your need. Not every activity requires every service.</p></div><div class="hp-sv" id="sectors"><article><img src="https://images.unsplash.com/photo-1726221062287-fda475b85493?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Engineer inspecting a solar installation" loading="lazy"><div><h3>Energy and renewable energy</h3><p><b>For:</b> Industries, MSMEs, solar EPCs and renewable-energy developers</p><p><b>Supports:</b> Clearer view of energy use and system performance</p></div></article><article><ol class="hp-info" aria-label="Carbon measurement steps"><li>Activity data</li><li>Emissions estimate</li><li>Reduction options</li></ol><div><h3>Carbon measurement and emission reduction</h3><p><b>For:</b> Businesses, institutions and sustainability practitioners</p><p><b>Supports:</b> A documented emissions estimate and reduction options</p></div></article><article><img src="https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Water treatment and recycling facility" loading="lazy"><div><h3>Water conservation and efficiency</h3><p><b>For:</b> Campuses, townships and industries</p><p><b>Supports:</b> Understood water use, reuse and efficiency opportunities</p></div></article><article><img src="https://images.unsplash.com/photo-1775673301865-11860d27573c?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Materials prepared for recycling and resource recovery" loading="lazy"><div><h3>Waste management and circular economy</h3><p><b>For:</b> Waste, biogas and resource-recovery project owners</p><p><b>Supports:</b> Mapped waste streams and recovery options</p></div></article><article><img src="https://images.unsplash.com/photo-1776285761004-850dd6edbd22?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Agricultural land and green fields" loading="lazy"><div><h3>Forestry, biodiversity and land restoration</h3><p><b>For:</b> Farmers, landowners and rural projects</p><p><b>Supports:</b> An assessed starting point for agroforestry, bamboo, soil, biochar or nature-based work</p></div></article><article><img src="https://images.unsplash.com/photo-1752440707167-37fcb02eba92?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Green campus and institutional buildings" loading="lazy"><div><h3>Sustainability reporting and environmental assessment</h3><p><b>For:</b> Organisations and institutions preparing reports</p><p><b>Supports:</b> Organised evidence and reporting inputs</p></div></article><article><img src="https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Rooftop solar array on a commercial building" loading="lazy"><div><h3>Environmental asset and project development</h3><p><b>For:</b> Environmental project owners</p><p><b>Supports:</b> A view of project readiness and applicable certification or carbon pathways</p></div></article></div><p class="hp-small">Carbon credits and financial returns are not promised. Both depend on project eligibility, assessment and the decisions of relevant parties.</p><div class="framework-strip">
           <strong>Frameworks, standards and certification support</strong>
           <p>Depending on the assignment, ECF may support work aligned with the GHG Protocol, relevant ISO environmental and GHG standards, applicable carbon-programme methodologies and sustainability reporting frameworks. ECF's role, the applicable method and any independent certification or verification requirement are confirmed for each engagement. Listing a framework does not mean ECF is an accredited certification or verification body.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="section credibility" id="trust">
-      <div class="container cred-grid">
-        <img class="cred-photo" src="https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="Water treatment infrastructure representing practical resource management" loading="lazy">
-        <div class="cred-copy">
-          <span class="eyebrow">About Earth Carbon Foundation</span>
-          <h2>Environmental work deserves careful assessment and credible evidence.</h2>
-          <p>Earth Carbon Foundation is an India-registered Section 8 organisation based in Ahmedabad, Gujarat. Our work focuses on helping individuals, businesses and institutions understand environmental actions, organise evidence and explore practical improvement and asset-development pathways.</p>
-          <p>We aim to connect local action with wider environmental goals while keeping project claims, measurement boundaries and commercial expectations transparent.</p>
-          <div class="leadership-panel">
-            <h3>Technical leadership and practitioner experience</h3>
-            <p>ECF is founder-led by a climate and sustainability practitioner with 14+ years of experience. Professional practice and training include NAMA, GHG accounting, LEAP and sustainability assessment. Credentials shared for this profile include NAMA Practitioner (UN DTU), GHG Practitioner, LEAP Expert and Sustainability Practitioner. Relevant tools include LEAP, RETScreen, SimaPro, EFFECT and SAM.</p>
-          </div>
-          <div class="credential-points">
-            <div class="credential-point"><b>✓</b><span>Environmental and GHG assessment support</span></div>
-            <div class="credential-point"><b>✓</b><span>Energy, water and waste resource focus</span></div>
-            <div class="credential-point"><b>✓</b><span>Project documentation and MRV thinking</span></div>
-            <div class="credential-point"><b>✓</b><span>Sector-specific, evidence-led recommendations</span></div>
-          </div>
-          <div class="legal-note"><strong>Legal identity</strong><br>Corporate Identity Number: U85300GJ2019NPL106818 · Section 8 company · Registered base: Ahmedabad, Gujarat, India. ECF provides advisory and project-support services; independent validation, verification or certification is carried out by the relevant authorised bodies where required.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section score-section" id="evidence">
-      <div class="container score-layout">
-        <div class="score-copy">
-          <span class="eyebrow">Evidence, not inflated claims</span>
-          <h2>We report what can be supported by data.</h2>
-          <p>Trust is built by showing what was measured, how it was calculated, what remains uncertain and what has been independently verified. We keep estimates separate from confirmed results.</p>
-          <p>For each engagement, the relevant indicators are agreed with the customer and matched to the available evidence.</p>
-        </div>
-        <div class="metric-board">
-          <h3>What ECF tracks and reports</h3>
-          <p>Project and portfolio KPIs are reported with a clear definition, boundary, period and evidence status.</p>
-          <div class="kpi-steps">
-            <div class="kpi-step"><b>01</b><div><strong>Actions and assets recorded</strong><small>What activity exists, where and at what scale</small></div></div>
-            <div class="kpi-step"><b>02</b><div><strong>Assets and projects assessed</strong><small>What has been reviewed and against which scope</small></div></div>
-            <div class="kpi-step"><b>03</b><div><strong>Outcomes estimated or measured</strong><small>Energy, water, waste, cost and GHG results</small></div></div>
-            <div class="kpi-step"><b>04</b><div><strong>Independently verified / issued</strong><small>Third-party status shown separately where applicable</small></div></div>
-            <div class="kpi-step"><b>05</b><div><strong>Value actually realised</strong><small>Realised savings or proceeds, not projections</small></div></div>
-            <div class="kpi-step"><b>06</b><div><strong>Customer experience</strong><small>Delivery, clarity, usefulness and feedback</small></div></div>
-          </div>
-          <div class="metric-foot">ECF organisational KPI totals should be published only after reconciliation against traceable records. Estimated, measured, verified, issued and monetised outcomes are not interchangeable.</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section progress-section" id="progress">
-      <div class="container progress-wrap">
-        <div class="progress-copy">
-          <span class="eyebrow">Clear steps and communication</span>
-          <h2>Know what is happening with your project.</h2>
-          <p>When ECF accepts a defined assignment, the customer and ECF agree on the scope, deliverables, responsible contacts and milestones. Progress updates are shared against those agreed stages.</p>
-          <p>Where the relevant online workspace is available for an engagement, project status and clarifications can be followed digitally. Otherwise, updates are shared through the agreed email or WhatsApp channel.</p>
-        </div>
-        <div class="status-board" aria-label="Illustrative project status process">
-          <div class="status-top"><strong>Example project progress</strong><span>Illustrative stages</span></div>
-          <div class="status-list">
-            <div class="status-line"><span class="status-dot">1</span><div><strong>Enquiry received</strong><small>Initial information recorded</small></div><span class="status-tag">Received</span></div>
-            <div class="status-line"><span class="status-dot">2</span><div><strong>Preliminary review</strong><small>Need and scope understood</small></div><span class="status-tag">Review</span></div>
-            <div class="status-line"><span class="status-dot">3</span><div><strong>Clarification, if needed</strong><small>Customer provides agreed details</small></div><span class="status-tag">Clarify</span></div>
-            <div class="status-line"><span class="status-dot">4</span><div><strong>Assessment / project work</strong><small>Work proceeds against agreed scope</small></div><span class="status-tag">In progress</span></div>
-            <div class="status-line"><span class="status-dot">5</span><div><strong>Findings and next steps</strong><small>Results, limitations and recommendations</small></div><span class="status-tag">Reported</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section satisfaction" id="satisfaction">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Customer satisfaction</span>
-          <h2>Professional work should be clear, useful and accountable.</h2>
-          <p>We seek feedback on the quality of the engagement. Customer comments or testimonials are shared publicly only with permission.</p>
-        </div>
-        <div class="satisfaction-grid">
-          <article class="sat-card"><span class="sat-no">01 / CLARITY</span><h3>Did we understand the problem?</h3><p>Customers should know what was examined, what the findings mean and which questions remain open.</p></article>
-          <article class="sat-card"><span class="sat-no">02 / USEFULNESS</span><h3>Can the recommendation be acted on?</h3><p>Recommendations should identify practical next steps, responsibilities, evidence needs and relevant constraints.</p></article>
-          <article class="sat-card"><span class="sat-no">03 / ACCOUNTABILITY</span><h3>Was the work delivered as agreed?</h3><p>We review communication, timelines, deliverables and customer feedback at appropriate milestones.</p></article>
-        </div>
-      </div>
-    </section>
-
+        </div></div></section>
+    <section class="hp hp-impact" id="impact" aria-labelledby="t6"><div class="container"><div class="hp-head"><span class="eyebrow">Impact and ambition</span><h2 id="t6">Measuring Progress. Demonstrating Impact. Scaling Action.</h2><p>We keep evidence, work in progress and ambition separate.</p></div><div class="hp-three"><div><h3>Achievements supported by evidence</h3><p>No figures are published here yet. Results will appear once their definitions, dates and supporting records are reconciled and approved.</p></div><div><h3>Assets and projects under development</h3><p>No project list is published here yet. Projects will be shown with their stage once approved for disclosure.</p></div><div><h3>Targets and ambitions</h3><p><span class="hp-tag">Target, not achieved impact</span><strong>100 Million Ton Mission</strong>Target year: 2030</p></div></div><div id="evidence"><h3>What ECF tracks and reports</h3><dl class="hp-pairs"><div><dt>Actions and assets recorded</dt><dd>What activity exists, where and at what scale</dd></div><div><dt>Assets and projects assessed</dt><dd>What has been reviewed and against which scope</dd></div><div><dt>Outcomes estimated or measured</dt><dd>Energy, water, waste, cost and GHG results</dd></div><div><dt>Independently verified / issued</dt><dd>Third-party status shown separately where applicable</dd></div><div><dt>Value actually realised</dt><dd>Realised savings or proceeds, not projections</dd></div><div><dt>Customer experience</dt><dd>Delivery, clarity, usefulness and feedback</dd></div></dl><p class="hp-small">Estimated, measured, verified, issued and monetised outcomes are not interchangeable.</p></div><div id="progress"><h3>Know what is happening with your project.</h3><p>Illustrative stages. Scope, deliverables, contacts and milestones are agreed for each assignment.</p><dl class="hp-pairs"><div><dt>Enquiry received</dt><dd>Initial information recorded</dd></div><div><dt>Preliminary review</dt><dd>Need and scope understood</dd></div><div><dt>Clarification, if needed</dt><dd>Customer provides agreed details</dd></div><div><dt>Assessment / project work</dt><dd>Work proceeds against agreed scope</dd></div><div><dt>Findings and next steps</dt><dd>Results, limitations and recommendations</dd></div></dl></div><div id="satisfaction"><h3>Professional work should be clear, useful and accountable.</h3><dl class="hp-pairs"><div><dt>Did we understand the problem?</dt><dd>Customers should know what was examined, what the findings mean and which questions remain open.</dd></div><div><dt>Can the recommendation be acted on?</dt><dd>Recommendations should identify practical next steps, responsibilities, evidence needs and relevant constraints.</dd></div><div><dt>Was the work delivered as agreed?</dt><dd>We review communication, timelines, deliverables and customer feedback at appropriate milestones.</dd></div></dl><p class="hp-small">Customer comments or testimonials are shared publicly only with permission.</p></div></div></section>
     <section class="section discovery" id="discovery">
       <div class="container discovery-grid">
         <div class="discovery-copy">
-          <span class="eyebrow">We are listening</span>
-          <h2>Tell us what you are facing. We are here to listen.</h2>
+          <span class="eyebrow">Participate and contribute</span>
+          <h2>Your Environmental Challenge Is Where We Begin.</h2>
+          <p class="hp-main">Tell us what you are facing. We are here to listen.</p>
           <p>Every organisation, project and person has a different story. Tell us what is happening in your own words. You do not need technical language, reports or supporting documents to begin.</p>
+          <ul class="hp-pains" id="pain"><li><b>Costs remain high.</b> You have invested in cleaner systems, but energy, water, fuel or waste costs are still difficult to control.</li><li><b>Results are unclear.</b> You need to understand what your investment has actually saved or improved over time.</li><li><b>Evidence is scattered.</b> Bills, operating records, project documents and impact data are incomplete or spread across teams.</li><li><b>Value is not being realised.</b> You see an opportunity in reporting, project development, certification pathways or environmental asset value, but need direction.</li></ul>
           <p><strong>Start wherever you are comfortable.</strong> What have you tried? What is not working? What is worrying you? What would you like to change?</p>
           <p>We will listen first, understand your situation and then discuss practical next steps with you.</p>
         </div>
@@ -711,7 +557,6 @@
         </div>
       </div>
     </section>
-
     <section class="section faq-section" id="faq">
       <div class="container">
         <div class="section-head">
@@ -728,7 +573,6 @@
         </div>
       </div>
     </section>
-
     <section class="contact-band" id="contact">
       <div class="container contact-layout">
         <div><h2>Start with a conversation.</h2><p>Explain your situation to Earth Carbon Foundation. We will listen, understand what matters and discuss whether there is a practical next step.</p></div>
@@ -745,7 +589,7 @@
       <div class="footer-top">
         <div class="footer-brand"><strong>EARTH CARBON FOUNDATION</strong><span>Atmanirbhar Resource Autonomy · Vasudhaiva Kutumbakam</span></div>
         <nav class="footer-links" aria-label="Footer navigation">
-          <a href="#sectors">Who we serve</a><a href="#approach">Our approach</a><a href="#capabilities">What we do</a><a href="#discovery">Make an enquiry</a>
+          <a href="#role">Our role</a><a href="#services">Services</a><a href="#impact">Impact</a><a href="#discovery">Make an enquiry</a>
           <a href="https://www.linkedin.com/in/amit-sinh-earth-carbon-ba84042a2" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </nav>
       </div>
