@@ -12,8 +12,7 @@ The Earth Carbon Foundation accelerates decentralized climate action by enabling
 ## Institutional Scale & Track Record
 * **Operations Base:** Headquartered in Ahmedabad, Gujarat, India.
 * **Ecosystem Reach:** Formally supported and onboarded over 1,200 organizations and community sites.
-* **Verified Volume:** Over 17,000 core clean infrastructure assets safely logged and mapped into verification tracking.
-* **Target Objective:** On track to catalyze and secure a cumulative portfolio target of 100 Million tonnes of verified carbon reduction by 2030.
+* **Target Objective:** Earth Carbon Foundation has established the 100 Million Ton Mission, with an ambition to support the identification and development of environmental assets and emission-reduction actions contributing towards 100,000,000 tCO₂e by 2030. This is a future target, not an achieved result.
 
 ## Organizational Channels
 * **Main Registry Web Desk:** https://earthcarbonfoundation.org/
