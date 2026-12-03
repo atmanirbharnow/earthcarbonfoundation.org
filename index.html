@@ -72,12 +72,6 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
     .hero-note { display: flex; align-items: flex-start; gap: 10px; margin-top: 19px; color: #627168; font-size: 12px; }
     .hero-note b { color: var(--forest); }
-    .hero-visual { min-height: 465px; position: relative; }
-    .hero-photo { position: absolute; inset: 0 0 22px 34px; width: calc(100% - 34px); height: calc(100% - 22px); object-fit: cover; border-radius: 28px 28px 90px 28px; box-shadow: var(--shadow); }
-    .hero-visual:before { content: ""; position: absolute; inset: 22px 24px 0 0; border: 1px solid #bac9b5; border-radius: 28px 28px 90px 28px; }
-    .hero-float { position: absolute; left: 0; bottom: 0; width: min(270px, 72%); padding: 18px 20px; color: var(--forest); background: white; border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
-    .hero-float strong { display: block; font: 800 15px "Manrope", sans-serif; }
-    .hero-float span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
     .trust-strip { background: white; border-bottom: 1px solid var(--line); }
     .trust-items { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; padding: 22px 0; }
     .trust-item { display: flex; align-items: center; gap: 10px; color: #40534a; font-size: 12px; font-weight: 700; }
@@ -91,11 +85,9 @@
     .sectors-section { background: var(--paper); }
     .sector-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
     .sector-card { overflow: hidden; background: white; border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 7px 24px rgba(20,48,37,.04); }
-    .sector-card img { width: 100%; height: 185px; object-fit: cover; background: #dfe8dc; }
     .sector-body { padding: 20px 21px 22px; }
     .sector-body h3 { margin: 0 0 7px; color: var(--forest); font: 800 17px "Manrope",sans-serif; }
     .sector-body p { margin: 0; color: var(--muted); font-size: 13px; }
-    .sector-note { max-width: 820px; margin: 24px auto 0; text-align: center; color: #6e7b72; font-size: 11px; }
     .diagnostic { color: white; background: var(--forest); }
     .diagnostic .section-head h2 { color: white; }
     .diagnostic .section-head p { color: #cad8ce; }
@@ -120,7 +112,6 @@
     .method-row span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
     .credibility { background: #eef2e9; }
     .cred-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 36px; align-items: center; }
-    .cred-photo { width: 100%; height: 440px; object-fit: cover; border-radius: 22px; box-shadow: var(--shadow); }
     .cred-copy h2 { margin: 12px 0 15px; color: var(--forest); font: 800 clamp(30px,4vw,42px)/1.12 "Manrope",sans-serif; letter-spacing: -.04em; }
     .cred-copy p { color: #58685f; font-size: 15px; }
     .credential-points { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 22px 0; }
@@ -223,7 +214,6 @@
     .footer-links a { color: #d2ded5; text-decoration: none; font-size: 12px; }
     .footer-legal { padding-top: 18px; color: #aebdb2; font-size: 10px; line-height: 1.7; }
     .footer-legal strong { color: white; }
-    .photo-credit { margin-top: 9px; color: #8da396; font-size: 9px; }
     .mobile-only { display: none; }
     @media (max-width: 1020px) {
       .nav-links { gap: 13px; }
@@ -251,24 +241,18 @@
       .hero-grid { grid-template-columns: 1fr; gap: 29px; }
       .hero-copy h2 { font-size: clamp(36px,11vw,49px); }
       .hero-copy > p { font-size: 15px; }
-      .hero-visual { min-height: 300px; }
-      .hero-photo { inset: 0 0 18px 17px; width: calc(100% - 17px); height: calc(100% - 18px); }
-      .hero-visual:before { inset: 13px 12px 0 0; }
-      .hero-float { padding: 13px 15px; }
       .trust-items { grid-template-columns: 1fr 1fr; gap: 13px; }
       .section { padding: 63px 0; }
       .section-head { margin-bottom: 29px; }
       .section-head p { font-size: 14px; }
       .pain-grid, .sector-grid { grid-template-columns: 1fr 1fr; gap: 11px; }
       .pain-card { padding: 17px; min-height: 190px; }
-      .sector-card img { height: 128px; }
       .sector-body { padding: 14px; }
       .sector-body h3 { font-size: 14px; }
       .sector-body p { font-size: 11px; }
       .flow-grid { grid-template-columns: repeat(2,1fr); }
       .flow-step { min-height: 166px; }
       .cap-grid, .cred-grid, .score-layout, .progress-wrap, .discovery-grid { grid-template-columns: 1fr; gap: 20px; }
-      .cred-photo { height: 270px; }
       .credential-points { gap: 10px; }
       .metric-row { grid-template-columns: 100px 1fr; }
       .satisfaction-grid { grid-template-columns: 1fr; }
@@ -287,6 +271,26 @@
       .status-line { grid-template-columns: 27px 1fr; }
       .status-tag { grid-column: 2; justify-self: start; margin: -5px 0 8px; }
     }
+    .viz { margin: 0; padding: 26px; background: white; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); color: var(--forest); min-width: 0; }
+    .viz figcaption, .viz-card strong { font: 800 17px "Manrope",sans-serif; }
+    .viz ul, .viz ol { list-style: none; margin: 16px 0 0; padding: 0; }
+    .viz-in, .viz-card ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .viz-in li { padding: 10px; border: 1px dashed #9fb099; border-radius: 10px; font-size: 13px; font-weight: 700; }
+    .viz-arrow { margin: 14px 0; text-align: center; font-size: 13px; color: var(--muted); }
+    .viz-card { padding: 18px; background: var(--forest); color: white; border-radius: 14px; }
+    .viz-card li { font-size: 13px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 6px; }
+    .viz-path { counter-reset: p; }
+    .viz-path li { counter-increment: p; margin-top: 8px; padding: 13px 14px; background: var(--forest); color: white; border-radius: 10px; font-size: 13px; font-weight: 700; }
+    .viz-path li:before { content: counter(p) ". "; color: var(--lime); }
+    .viz-note { margin: 16px 0 0; font-size: 12px; color: var(--muted); }
+    .sector-icon { display: block; width: 48px; height: 48px; margin: 18px 18px 0; fill: none; stroke: var(--forest-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .case-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 18px; }
+    .case-card { min-width: 0; padding: 24px; background: white; border: 1px dashed #9fb099; border-radius: 18px; overflow-wrap: anywhere; }
+    .case-card h3 { margin: 8px 0 4px; color: var(--forest); font: 800 20px "Manrope",sans-serif; }
+    .case-flag { margin: 0; color: #80552a; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .case-org, .case-card dd { margin: 0; color: var(--muted); font-size: 13px; }
+    .case-card dt { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--forest); font-size: 13px; font-weight: 700; }
+    .score-layout > * { min-width: 0; }
     .gp-intro { padding: 88px 0 70px; background: var(--paper); }
     .gp-intro-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 56px; align-items: end; }
     .gp h1, .gp h2, .gp h3 { font-family: "Manrope", sans-serif; color: var(--forest); text-wrap: balance; }
@@ -428,6 +432,55 @@
       </div>
     </section>
 
+    <section class="section cases" id="case-studies" aria-labelledby="cases-title">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Case studies · in preparation</span>
+          <h2 id="cases-title">Anonymised case studies</h2>
+          <p>These are blank editorial templates. They do not describe completed work or results. Sector headings are proposed and can be changed.</p>
+        </div>
+        <!-- To populate: replace each [bracketed] text with client-approved facts, then remove that card's "not a real case" label. -->
+        <div class="case-grid">
+          <article class="case-card">
+            <p class="case-flag">Template A · not a real case</p>
+            <h3>Industry / MSME</h3>
+            <p class="case-org">[Add anonymised organisation descriptor]</p>
+            <dl>
+              <dt>Challenge</dt><dd>[Add the client-approved challenge]</dd>
+              <dt>ECF’s approach</dt><dd>[Add the work ECF actually performed]</dd>
+              <dt>Deliverables</dt><dd>[List the deliverables actually provided]</dd>
+              <dt>Outcome or impact</dt><dd>[Client-approved result needed]</dd>
+              <dt>Evidence / source note (optional)</dt><dd>[Add source, period and verification status]</dd>
+            </dl>
+          </article>
+          <article class="case-card">
+            <p class="case-flag">Template B · not a real case</p>
+            <h3>Institution / campus</h3>
+            <p class="case-org">[Add anonymised organisation descriptor]</p>
+            <dl>
+              <dt>Challenge</dt><dd>[Describe the starting problem, as approved]</dd>
+              <dt>ECF’s approach</dt><dd>[Describe the assessment or advisory method used]</dd>
+              <dt>Deliverables</dt><dd>[List reports, plans or tools handed over]</dd>
+              <dt>Outcome or impact</dt><dd>[Add verified outcome]</dd>
+              <dt>Evidence / source note (optional)</dt><dd>[Add evidence reference, if cleared to share]</dd>
+            </dl>
+          </article>
+          <article class="case-card">
+            <p class="case-flag">Template C · not a real case</p>
+            <h3>Rural / land-based project</h3>
+            <p class="case-org">[Add anonymised organisation descriptor]</p>
+            <dl>
+              <dt>Challenge</dt><dd>[Add the project owner’s approved challenge]</dd>
+              <dt>ECF’s approach</dt><dd>[Add the steps ECF took and their scope]</dd>
+              <dt>Deliverables</dt><dd>[List the documents actually delivered]</dd>
+              <dt>Outcome or impact</dt><dd>[Add verified outcome; label estimates as estimates]</dd>
+              <dt>Evidence / source note (optional)</dt><dd>[Add data source and who checked it]</dd>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -440,9 +493,14 @@
           </div>
           <div class="hero-note"><span aria-hidden="true">✓</span><span><b>Start with a conversation, not a sales pitch.</b><br>No payment is required to make an initial enquiry. Detailed professional work is proposed only after we understand your needs.</span></div>
         </div>
-        <div class="hero-visual">
-          <img class="hero-photo" src="https://images.unsplash.com/photo-1726221062287-fda475b85493?auto=format&fit=crop&fm=jpg&q=85&w=1400" alt="Engineer inspecting a solar installation" fetchpriority="high">
-          <div class="hero-float"><strong>First, we listen.</strong><span>Then we examine the facts, explain the options and agree on a practical way forward.</span></div>
+        <div>
+          <figure class="viz" aria-labelledby="viz-hero">
+            <figcaption id="viz-hero">From scattered information to a clear view</figcaption>
+            <ul class="viz-in"><li>Energy</li><li>Water</li><li>Waste</li><li>Land</li></ul>
+            <p class="viz-arrow"><span aria-hidden="true">↓</span> organised as evidence</p>
+            <div class="viz-card"><strong>One scorecard view</strong><ul><li>Definition</li><li>Boundary</li><li>Period</li><li>Evidence status</li></ul></div>
+            <p class="viz-note"><b>First, we listen.</b> Then we examine the facts, explain the options and agree on a practical way forward.</p>
+          </figure>
         </div>
       </div>
     </section>
@@ -481,31 +539,30 @@
         </div>
         <div class="sector-grid">
           <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1745187946672-2c1d8cf26a2b?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Rooftop solar array on a commercial building" loading="lazy">
+            <svg class="sector-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 40V20l12 8v-8l12 8V8h10v32z"/></svg>
             <div class="sector-body"><h3>Industries & MSMEs</h3><p>Energy performance, input-cost reduction, water and waste efficiency, carbon measurement and reporting.</p></div>
           </article>
           <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1726221062287-fda475b85493?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Engineer inspecting a solar installation" loading="lazy">
+            <svg class="sector-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="12" r="6"/><path d="M8 40l6-16h20l6 16zM11 32h26M24 24v16"/></svg>
             <div class="sector-body"><h3>Solar EPCs & renewable-energy developers</h3><p>Post-installation performance, customer impact documentation and additional value-added services.</p></div>
           </article>
           <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1752440707167-37fcb02eba92?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Green campus and institutional buildings" loading="lazy">
+            <svg class="sector-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 18L24 7l18 11M10 20v18M20 20v18M28 20v18M38 20v18M6 40h36"/></svg>
             <div class="sector-body"><h3>Institutions, campuses & townships</h3><p>Energy and water self-reliance, resource management, sustainability assessment and improvement plans.</p></div>
           </article>
           <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1776285761004-850dd6edbd22?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Agricultural land and green fields" loading="lazy">
+            <svg class="sector-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 40V18M24 26C14 26 9 20 9 11c10 0 15 6 15 15zM24 22c0-9 5-14 15-14 0 9-5 14-15 14zM6 40h36"/></svg>
             <div class="sector-body"><h3>Farmers, landowners & rural projects</h3><p>Agroforestry, bamboo, soil, biochar, water and nature-based project assessment.</p></div>
           </article>
           <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Water treatment and recycling facility" loading="lazy">
+            <svg class="sector-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 6h18l8 8v28H12zM18 30l4 4 9-11"/></svg>
             <div class="sector-body"><h3>ESG & sustainability practitioners</h3><p>Measurement support, evidence organisation, reporting inputs and project-level documentation.</p></div>
           </article>
           <article class="sector-card">
-            <img src="https://images.unsplash.com/photo-1775673301865-11860d27573c?auto=format&fit=crop&fm=jpg&q=82&w=900" alt="Materials prepared for recycling and resource recovery" loading="lazy">
+            <svg class="sector-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6s12 14 12 23a12 12 0 01-24 0C12 20 24 6 24 6zM18 30a6 6 0 006 6"/></svg>
             <div class="sector-body"><h3>Environmental project owners</h3><p>Waste recovery, biogas, water, clean energy, land and other environmental asset development.</p></div>
           </article>
         </div>
-        <p class="sector-note">Sector photographs are representative stock imagery and do not imply that the pictured facilities are ECF client projects.</p>
       </div>
     </section>
 
@@ -566,7 +623,12 @@
 
     <section class="section credibility" id="trust">
       <div class="container cred-grid">
-        <img class="cred-photo" src="https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&fm=jpg&q=85&w=1200" alt="Water treatment infrastructure representing practical resource management" loading="lazy">
+        <figure class="viz" aria-labelledby="viz-cred">
+          <figcaption id="viz-cred">From separate records to a coherent pathway</figcaption>
+          <ul class="viz-in"><li>Activity data</li><li>Documents</li><li>Measurements</li><li>Reporting needs</li></ul>
+          <p class="viz-arrow"><span aria-hidden="true">↓</span> mapped together</p>
+          <ol class="viz-path"><li>Understand the action</li><li>Organise the evidence</li><li>Explore improvement pathways</li></ol>
+        </figure>
         <div class="cred-copy">
           <span class="eyebrow">About Earth Carbon Foundation</span>
           <h2>Environmental work deserves careful assessment and credible evidence.</h2>
@@ -737,7 +799,7 @@
       <div class="footer-legal">
         <div><strong>Corporate Identity Number:</strong> U85300GJ2019NPL106818 · <strong>Legal form:</strong> Section 8 company · <strong>Registered base:</strong> Ahmedabad, Gujarat, India.</div>
         <div>Earth Carbon Foundation's services are subject to an agreed scope and available evidence. Environmental estimates are not the same as measured or independently verified results. Carbon-credit eligibility, approval, issuance and revenue are not guaranteed.</div>
-        <div class="photo-credit">Representative photographs (not ECF client projects): solar installation by <a href="https://unsplash.com/photos/a-man-in-a-safety-vest-standing-under-a-solar-panel-dnUPzv-eytA" target="_blank" rel="noopener noreferrer">Sikwe Scarter</a>; rooftop solar by <a href="https://unsplash.com/photos/solar-panels-are-installed-on-a-rooftop-73JOOymZQTQ" target="_blank" rel="noopener noreferrer">Rafael Moreno</a>; water facility by <a href="https://unsplash.com/photos/aerial-view-of-a-water-treatment-plant-with-surrounding-fields-T-q7fVaJgHA" target="_blank" rel="noopener noreferrer">Subhash Chand</a>; campus by <a href="https://unsplash.com/photos/a-lush-green-campus-with-brick-buildings-z3CUogxHjRY" target="_blank" rel="noopener noreferrer">Tyler Zhang</a>; agriculture and recycling by <a href="https://unsplash.com/photos/aerial-view-of-agricultural-fields-with-green-crops-xcEVzPIFM7w" target="_blank" rel="noopener noreferrer">Bernd Dittrich</a> (Unsplash). ECF's mission is to support measurable environmental action and responsible resource stewardship.</div>
+        <div>ECF's mission is to support measurable environmental action and responsible resource stewardship.</div>
       </div>
     </div>
   </footer>
