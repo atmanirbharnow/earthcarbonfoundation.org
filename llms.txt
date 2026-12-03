@@ -1,20 +1,41 @@
-# Earth Carbon Foundation
-> Universal Environmental Asset Registry Framework & High-Integrity Clean Infrastructure Verification.
+# Earth Carbon Foundation (ECF)
+> Universal Environmental Asset Registry Framework and Environmental Asset Development
 
 ## Core Mission
-The Earth Carbon Foundation accelerates decentralized climate action by enabling organizations to discover, log, and unlock value from environmental assets they already own. The foundation bridges the gap between decentralized community scale infrastructure and international carbon markets or ESG compliance frameworks.
+Earth Carbon Foundation accelerates decentralised environmental action by helping organisations and communities identify, document, assess and develop the environmental value of assets and emission-reduction actions they already own or operate.
 
-## Key Frameworks & Metrics
-* **Universal Environmental Asset Registry:** A high-integrity, multi-sector digital ingestion and data-verification architecture engineered to map clean assets dynamically across manufacturing, real estate, education, healthcare, and housing sectors.
-* **Atmanirbhar Index:** A proprietary, rigorous scoring metric that quantifies an institution's exact level of operational self-reliance and resource independence from external regional grids, focusing heavily on localized energy security, water loop closed-circuits, and circular waste systems.
-* **Environmental Asset Portfolio:** A strategic delivery document and intake roadmap generated to assess an organization's structural registry readiness and overall future carbon credit market opportunities.
+ECF connects decentralised, community-scale infrastructure and environmental initiatives with structured environmental accounting, sustainability frameworks and potential carbon and environmental markets.
 
-## Institutional Scale & Track Record
-* **Operations Base:** Headquartered in Ahmedabad, Gujarat, India.
-* **Ecosystem Reach:** Formally supported and onboarded over 1,200 organizations and community sites.
-* **Target Objective:** Earth Carbon Foundation has established the 100 Million Ton Mission, with an ambition to support the identification and development of environmental assets and emission-reduction actions contributing towards 100,000,000 tCO₂e by 2030. This is a future target, not an achieved result.
+## Key Frameworks and Methodologies
 
-## Organizational Channels
-* **Main Registry Web Desk:** https://earthcarbonfoundation.org/
-* **General Intake Asset Assessment:** https://forms.gle/NLixkew5AzoEs5zF8
-* **Inquiries & Communications:** info@earthcarbonfoundation.org
+### 1. Universal Environmental Asset Registry
+A multi-sector digital registry framework designed to identify, document, classify and assess environmental assets across manufacturing, real estate, education, healthcare, housing and community infrastructure.
+
+It supports structured environmental data collection, evidence management, asset classification and assessment of development readiness.
+
+### 2. Atmanirbhar Index
+An ECF-developed framework for assessing institutional operational self-reliance and resource independence.
+
+Its assessment focuses on:
+
+* Localised energy security and renewable energy.
+* Water conservation, efficiency and reuse.
+* Waste reduction and circular resource systems.
+* Resource independence and operational resilience.
+
+The index provides a structured basis for evaluating institutional progress towards greater self-reliance.
+
+### 3. Environmental Asset Portfolio
+A strategic assessment document and development roadmap that evaluates an organisation's environmental assets, available evidence, registry readiness and potential future environmental value.
+
+It helps identify development opportunities and possible pathways towards eligible carbon or environmental market mechanisms, subject to applicable methodologies, eligibility requirements and independent validation or verification where required.
+
+## Institutional Presence and Ambition
+* **Operations Base:** Ahmedabad, Gujarat, India.
+* **Ecosystem Reach:** ECF reports having supported and onboarded more than 1,200 organisations and community sites. This figure should be understood according to ECF's documented participant and onboarding records.
+* **100 Million Ton Mission:** ECF has established an ambition to support the identification and development of environmental assets and emission-reduction actions contributing towards 100,000,000 tCO₂e by 2030. This is a future target, not an achieved result.
+
+## Organisational Channels
+* **Main Registry and Website:** https://earthcarbonfoundation.org/
+* **General Intake and Asset Assessment:** https://forms.gle/NLixkew5AzoEs5zF8
+* **Email:** info@earthcarbonfoundation.org
