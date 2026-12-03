@@ -66,8 +66,8 @@
     .menu-toggle { display: none; border: 1px solid var(--line); background: white; color: var(--forest); border-radius: 10px; width: 43px; height: 43px; font-size: 22px; cursor: pointer; }
     .hero { padding: 64px 0 70px; overflow: hidden; background: linear-gradient(135deg,#f6f8f1 0%,#edf3e9 58%,#e5eddf 100%); }
     .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 54px; }
-    .hero-copy h1 { max-width: 650px; margin: 16px 0 20px; color: var(--forest); font: 800 clamp(38px, 5.1vw, 61px)/1.06 "Manrope", sans-serif; letter-spacing: -.055em; }
-    .hero-copy h1 em { color: #64834a; font-style: normal; }
+    .hero-copy h2 { max-width: 650px; margin: 16px 0 20px; color: var(--forest); font: 800 clamp(38px, 5.1vw, 61px)/1.06 "Manrope", sans-serif; letter-spacing: -.055em; }
+    .hero-copy h2 em { color: #64834a; font-style: normal; }
     .hero-copy > p { max-width: 620px; margin: 0; color: #52635a; font-size: 18px; line-height: 1.72; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
     .hero-note { display: flex; align-items: flex-start; gap: 10px; margin-top: 19px; color: #627168; font-size: 12px; }
@@ -249,7 +249,7 @@
       .nav-links a { padding: 12px 0; border-bottom: 1px solid #edf1eb; font-size: 14px; }
       .hero { padding: 48px 0 50px; }
       .hero-grid { grid-template-columns: 1fr; gap: 29px; }
-      .hero-copy h1 { font-size: clamp(36px,11vw,49px); }
+      .hero-copy h2 { font-size: clamp(36px,11vw,49px); }
       .hero-copy > p { font-size: 15px; }
       .hero-visual { min-height: 300px; }
       .hero-photo { inset: 0 0 18px 17px; width: calc(100% - 17px); height: calc(100% - 18px); }
@@ -287,6 +287,63 @@
       .status-line { grid-template-columns: 27px 1fr; }
       .status-tag { grid-column: 2; justify-self: start; margin: -5px 0 8px; }
     }
+    .gp-intro { padding: 88px 0 70px; background: var(--paper); }
+    .gp-intro-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 56px; align-items: end; }
+    .gp h1, .gp h2, .gp h3 { font-family: "Manrope", sans-serif; color: var(--forest); text-wrap: balance; }
+    .gp h1 { margin: 0; font-size: clamp(34px,4.8vw,60px); line-height: 1.08; letter-spacing: -.045em; }
+    .gp h1 em { font-style: normal; color: #55743d; text-decoration: underline; text-decoration-color: var(--leaf); text-decoration-thickness: .09em; text-underline-offset: .14em; }
+    .gp-lede { padding-left: 24px; border-left: 2px solid var(--leaf); color: #4b5c53; font-size: 16px; }
+    .gp-lede p { margin: 0 0 14px; } .gp-lede p:last-child { margin: 0; }
+    .gp h2 { margin: 0; font-size: clamp(25px,3.2vw,38px); line-height: 1.18; letter-spacing: -.035em; }
+    .gp-ecosystem { padding: 54px 0 34px; background: white; border-block: 1px solid var(--line); overflow: hidden; }
+    .gp-eco-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 30px; }
+    .gp .gp-eco-head h2 { max-width: 720px; font-size: clamp(22px,2.5vw,30px); }
+    .gp-pause { flex: none; min-height: 44px; padding: 8px 16px; border: 1px solid #b9c9bd; border-radius: 10px; background: white; color: var(--forest); font-size: 13px; font-weight: 700; cursor: pointer; }
+    .gp-row { display: flex; overflow: hidden; margin-bottom: 12px; }
+    .gp-track { display: flex; flex: none; animation: gp-slide var(--gp-time) linear infinite; }
+    .gp-row + .gp-row .gp-track { animation-direction: reverse; }
+    .gp-set { display: flex; gap: 12px; padding: 0 12px 0 0; margin: 0; list-style: none; }
+    .gp-set li { flex: none; min-width: 190px; padding: 13px 18px; border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: 10px; background: #fbfcf9; white-space: nowrap; }
+    .gp-set strong { display: block; color: var(--forest); font: 800 15px "Manrope",sans-serif; }
+    .gp-set small { display: block; color: var(--muted); font-size: 11px; }
+    [data-cat="reporting"] { --c: #1d5945; } [data-cat="policy"] { --c: #a2703a; } [data-cat="carbon"] { --c: #8aa85b; } [data-cat="tools"] { --c: #3d7482; } [data-cat="sector"] { --c: #776b4c; }
+    .gp-row:hover .gp-track, .gp-ecosystem.is-paused .gp-track { animation-play-state: paused; }
+    @keyframes gp-slide { to { transform: translateX(-50%); } }
+    .gp-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 24px; }
+    .gp-group { padding-top: 10px; border-top: 3px solid var(--c); }
+    .gp-group h3 { margin: 0 0 8px; font-size: 13px; }
+    .gp-group ul { margin: 0; padding: 0; list-style: none; font-size: 13px; color: #45584d; }
+    .gp-animated .gp-list { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .gp .gp-note { margin-top: 18px; margin-bottom: 0; color: var(--muted); font-size: 11px; }
+    .gp-gap { padding: 82px 0; background: var(--sand); }
+    .gp-gap h2 { max-width: 800px; }
+    .gp-gap .container > p { max-width: 720px; margin: 18px 0 38px; color: #4b5c53; font-size: 17px; }
+    .gp-compare { display: grid; grid-template-columns: 1fr 110px 1.15fr; align-items: stretch; }
+    .gp-doc, .gp-act { padding: 28px; border-radius: 18px; }
+    .gp-doc { border: 1px dashed #a9ada0; }
+    .gp-act { background: var(--forest); color: white; }
+    .gp-compare h3 { margin: 0 0 16px; font-size: 19px; } .gp-act h3 { color: white; }
+    .gp-compare ul, .gp-compare ol { margin: 0 0 18px; padding: 0; list-style: none; }
+    .gp-compare li { padding: 10px 0; border-bottom: 1px solid #d3d3c8; font-weight: 700; font-size: 14px; }
+    .gp-doc li { color: #5d675f; } .gp-act li { border-color: rgba(255,255,255,.18); }
+    .gp-act li:before { content: "→"; margin-right: 12px; color: var(--lime); }
+    .gp-compare span { font-size: 12px; font-weight: 700; } .gp-doc span { color: #5d675f; } .gp-act span { color: var(--lime); }
+    .gp-break { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 0; color: #80552a; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; }
+    .gp-break i { flex: 1; border-left: 2px dashed #b08a62; }
+    .gp-next { position: relative; padding: 88px 0 100px; background: #0b2a21; color: #d4e1d8; text-align: center; }
+    .gp-next h2 { max-width: 820px; margin: 0 auto; color: white; }
+    .gp-next p { max-width: 640px; margin: 24px auto 0; font-size: 17px; }
+    .gp-next .gp-challenge { max-width: 760px; margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.2); color: var(--lime); font: 700 clamp(20px,2.4vw,27px)/1.4 "Manrope",sans-serif; text-wrap: balance; }
+    .gp-next:after { content: ""; position: absolute; left: 50%; bottom: 0; width: 2px; height: 58px; background: linear-gradient(transparent,var(--leaf)); }
+    @media (max-width: 760px) {
+      .gp-intro { padding: 48px 0; }
+      .gp-intro-grid { grid-template-columns: 1fr; gap: 28px; }
+      .gp-eco-head { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .gp-set li { min-width: 160px; padding: 11px 14px; }
+      .gp-gap, .gp-next { padding-top: 56px; padding-bottom: 76px; }
+      .gp-compare { grid-template-columns: 1fr; }
+      .gp-break { flex-direction: row; padding: 16px 0; } .gp-break i { border-left: 0; border-top: 2px dashed #b08a62; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
@@ -323,11 +380,59 @@
   </header>
 
   <main id="home">
+    <section class="gp" id="global-problem" aria-labelledby="gp-title">
+      <div class="gp-intro">
+        <div class="container gp-intro-grid">
+          <h1 id="gp-title">The World Has No Shortage of Sustainability Frameworks. It Has an <em>Accountability Gap.</em></h1>
+          <div class="gp-lede">
+            <p>From GRI, CDP, GHG Protocol and ISO standards to carbon registries, green building frameworks, science-based targets and CBAM, the world has developed an extensive ecosystem to measure, report, certify and regulate environmental performance.</p>
+            <p>Yet these activities are often fragmented across organisations, reports, certificates, databases and individual projects.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gp-ecosystem">
+        <div class="container gp-eco-head">
+          <h2>An Expanding Global Ecosystem of Sustainability Standards, Tools and Initiatives</h2>
+          <button type="button" class="gp-pause" aria-pressed="false" hidden>Pause motion</button>
+        </div>
+        <div class="gp-tickers" aria-hidden="true"></div>
+        <div class="container gp-list">
+            <div class="gp-group" data-row="1" data-cat="reporting"><h3>Reporting & disclosure</h3><ul><li>GRI Standards</li><li>IFRS S1 &amp; S2 (ISSB)</li><li>SASB Standards</li><li>ESRS</li><li>CDP</li><li>TNFD Recommendations</li><li>BRSR (SEBI)</li></ul></div>
+            <div class="gp-group" data-row="1" data-cat="policy"><h3>Regulation & policy</h3><ul><li>CBAM (EU)</li><li>CSRD (EU)</li><li>EU Emissions Trading System</li><li>Paris Agreement, Article 6</li><li>Carbon Credit Trading Scheme (India)</li><li>Green Credit Programme (India)</li></ul></div>
+            <div class="gp-group" data-row="2" data-cat="carbon"><h3>Carbon standards & registries</h3><ul><li>Verified Carbon Standard (Verra)</li><li>Gold Standard</li><li>ACR</li><li>Climate Action Reserve</li><li>Global Carbon Council</li><li>Puro.earth</li><li>Paris Agreement Crediting Mechanism</li></ul></div>
+            <div class="gp-group" data-row="2" data-cat="tools"><h3>Measurement & assessment</h3><ul><li>GHG Protocol</li><li>ISO 14064</li><li>ISO 14067</li><li>LEAP</li><li>RETScreen</li><li>SimaPro</li><li>Science Based Targets initiative</li></ul></div>
+            <div class="gp-group" data-row="2" data-cat="sector"><h3>Management & sector frameworks</h3><ul><li>ISO 14001</li><li>ISO 50001</li><li>LEED</li><li>IGBC Rating Systems</li><li>GRIHA</li><li>EDGE</li></ul></div>
+        </div>
+        <p class="container gp-note">Names are shown for context only. Listing does not imply affiliation, accreditation or endorsement.</p>
+      </div>
+
+      <div class="gp-gap">
+        <div class="container">
+          <h2>But are these frameworks translating into continuous environmental action?</h2>
+          <p>Organisations may invest in assessments, audits, reports and certifications. Yet the resulting achievements can remain documented in files and reports without continuous tracking, measurable improvement or a clear pathway to economic value.</p>
+          <div class="gp-compare">
+            <div class="gp-doc"><h3>Documentation</h3><ul><li>Assessment</li><li>Audit</li><li>Report</li><li>Certificate</li></ul><span>Filed</span></div>
+            <div class="gp-break" aria-hidden="true"><i></i><b>The gap</b><i></i></div>
+            <div class="gp-act"><h3>Continuous action</h3><ol><li>Track</li><li>Improve</li><li>Account</li><li>Create value</li></ol><span><b aria-hidden="true">↻</b> Repeated, period after period</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="gp-next">
+        <div class="container">
+          <h2>What happens after the report is published and the certificate is awarded?</h2>
+          <p>Are environmental actions continuously monitored? Is progress accountable? Are successful actions sustained and rewarded with appropriate economic value?</p>
+          <p class="gp-challenge">The real challenge is connecting measurement with action, accountability and lasting environmental impact.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="eyebrow">Environmental diagnosis · Advisory · Asset development</span>
-          <h1>You have invested in environmental action. <em>Are you getting its full value?</em></h1>
+          <h2>You have invested in environmental action. <em>Are you getting its full value?</em></h2>
           <p>You may have installed solar, improved energy efficiency, invested in water or waste systems, developed a plantation or started another environmental initiative. But are the results clear, properly documented and delivering the value you expected?</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#discovery">Tell us what is troubling you <span aria-hidden="true">→</span></a>
@@ -711,6 +816,47 @@
           if (formMessage) formMessage.textContent = "Our appointment calendar is opening in a new tab. Your story is not sent with this booking link.";
         });
       }
+    })();
+  </script>
+  <script>
+    (function () {
+      var eco = document.querySelector(".gp-ecosystem");
+      if (!eco || !window.matchMedia) return;
+      var box = eco.querySelector(".gp-tickers"), button = eco.querySelector(".gp-pause");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+      // Rows are built from the categorised list, so names are edited in one place only.
+      [1, 2].forEach(function (n) {
+        var set = document.createElement("ul");
+        set.className = "gp-set";
+        eco.querySelectorAll('.gp-group[data-row="' + n + '"]').forEach(function (group) {
+          group.querySelectorAll("li").forEach(function (item) {
+            var li = document.createElement("li"), name = document.createElement("strong"), cat = document.createElement("small");
+            li.setAttribute("data-cat", group.getAttribute("data-cat"));
+            name.textContent = item.textContent;
+            cat.textContent = group.querySelector("h3").textContent;
+            li.append(name, cat);
+            set.append(li);
+          });
+        });
+        var row = document.createElement("div"), track = document.createElement("div");
+        row.className = "gp-row";
+        track.className = "gp-track";
+        track.style.setProperty("--gp-time", set.children.length * 5 + "s");
+        track.append(set, set.cloneNode(true));
+        row.append(track);
+        box.append(row);
+      });
+      function apply() {
+        eco.classList.toggle("gp-animated", !reduce.matches);
+        box.hidden = button.hidden = reduce.matches;
+      }
+      button.addEventListener("click", function () {
+        var paused = eco.classList.toggle("is-paused");
+        button.setAttribute("aria-pressed", String(paused));
+        button.textContent = paused ? "Resume motion" : "Pause motion";
+      });
+      if (reduce.addEventListener) reduce.addEventListener("change", apply);
+      apply();
     })();
   </script>
 </body>
