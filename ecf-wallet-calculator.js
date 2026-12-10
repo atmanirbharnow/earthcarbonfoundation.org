@@ -1,4 +1,5 @@
 const ECF_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2J65gtuoikN3-w7FZa6i9s9aw7V_ckzQ8V6hBa-W3G2DgmaS3k1VSejfX-ZDE0zO_8A/exec';
+
 const ECF_RAZORPAY_KEY = 'rzp_live_U8N2BTdxVjMAJh';
 
 (function initEcfWalletCalculator() {
@@ -36,101 +37,120 @@ const ECF_RAZORPAY_KEY = 'rzp_live_U8N2BTdxVjMAJh';
   let selectedModule = 'MOD_BUNDLE';
 
   mount.innerHTML = `
-    <div style="max-width:960px;margin:1.5rem auto;font-family:inherit;">
-      <!-- 4-Step User Access & Meaning Guide -->
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:20px;">
-        <div style="background:#ffffff;padding:15px 16px;border-radius:14px;border:1px solid #d1fae5;">
-          <span style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:0.06em;">Step 1 · Choose Credit Pack</span>
-          <strong style="display:block;font-size:14px;color:#064e3b;margin:4px 0;">Buy ECF Service Credits</strong>
-          <p style="margin:0;font-size:12px;color:#4b5563;line-height:1.45;">Link your Email/WhatsApp ID and load a prepaid pack (₹5k, ₹25k, or ₹2.5L) via Razorpay (INR/USD).</p>
+    <div style="max-width:1060px;margin:2rem auto;font-family:'Manrope','DM Sans',sans-serif;">
+      
+      <!-- SPACIOUS 4-STEP USER JOURNEY CARDS -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;margin-bottom:32px;">
+        
+        <div style="background:#ffffff;padding:26px 24px;border-radius:18px;border:1px solid #d1fae5;box-shadow:0 10px 28px rgba(18,59,47,0.05);display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#ecfdf5;color:#059669;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">Step 01 · Identify</span>
+            <h3 style="margin:14px 0 8px;font-size:19px;font-weight:800;color:#123b2f;line-height:1.25;">Link Your Wallet ID</h3>
+            <p style="margin:0;font-size:14px;color:#475569;line-height:1.6;">Enter your WhatsApp number or email to open your personal service wallet and check your live credit balance.</p>
+          </div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px dashed #e2e8f0;font-size:12px;font-weight:700;color:#059669;">1 Platform Credit = ₹10 ($0.12)</div>
         </div>
-        <div style="background:#ffffff;padding:15px 16px;border-radius:14px;border:1px solid #d1fae5;">
-          <span style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:0.06em;">Step 2 · Instant Wallet Top-Up</span>
-          <strong style="display:block;font-size:14px;color:#064e3b;margin:4px 0;">Automated Ledger Credit</strong>
-          <p style="margin:0;font-size:12px;color:#4b5563;line-height:1.45;">Razorpay instantly credits your wallet balance (1 PC = ₹10 / $0.12) with bonus credits on larger packs.</p>
+
+        <div style="background:#ffffff;padding:26px 24px;border-radius:18px;border:1px solid #d1fae5;box-shadow:0 10px 28px rgba(18,59,47,0.05);display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#ecfdf5;color:#059669;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">Step 02 · Top Up</span>
+            <h3 style="margin:14px 0 8px;font-size:19px;font-weight:800;color:#123b2f;line-height:1.25;">Add Prepaid Credits</h3>
+            <p style="margin:0;font-size:14px;color:#475569;line-height:1.6;">Choose a Starter, Developer, or PoA pack via Razorpay. Your wallet tops up immediately with up to 10% bonus credits.</p>
+          </div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px dashed #e2e8f0;font-size:12px;font-weight:700;color:#059669;">UPI · Cards · Global USD/INR</div>
         </div>
-        <div style="background:#ffffff;padding:15px 16px;border-radius:14px;border:1px solid #d1fae5;">
-          <span style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:0.06em;">Step 3 · Calculate & Select Tier</span>
-          <strong style="display:block;font-size:14px;color:#064e3b;margin:4px 0;">Modular or Turnkey Bundle</strong>
-          <p style="margin:0;font-size:12px;color:#4b5563;line-height:1.45;">Enter asset capacity to compute tCO₂e and pick Basic Alignment, PoA + PDD, Certification, or Bundled.</p>
+
+        <div style="background:#ffffff;padding:26px 24px;border-radius:18px;border:1px solid #d1fae5;box-shadow:0 10px 28px rgba(18,59,47,0.05);display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#ecfdf5;color:#059669;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">Step 03 · Calculate</span>
+            <h3 style="margin:14px 0 8px;font-size:19px;font-weight:800;color:#123b2f;line-height:1.25;">Measure &amp; Pick Tier</h3>
+            <p style="margin:0;font-size:14px;color:#475569;line-height:1.6;">Enter your plant size and start year to calculate tCO₂e. Pick Alignment only, PoA filing, Certification, or the Full Bundle.</p>
+          </div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px dashed #e2e8f0;font-size:12px;font-weight:700;color:#059669;">Save ~15% on Turnkey Bundle</div>
         </div>
-        <div style="background:#ffffff;padding:15px 16px;border-radius:14px;border:1px solid #d1fae5;">
-          <span style="font-size:11px;font-weight:800;color:#059669;text-transform:uppercase;letter-spacing:0.06em;">Step 4 · Redeem & Track</span>
-          <strong style="display:block;font-size:14px;color:#064e3b;margin:4px 0;">Live Balance & Registry Queue</strong>
-          <p style="margin:0;font-size:12px;color:#4b5563;line-height:1.45;">Credits deduct automatically on submission, routing your project to ECF's PoA & VVB verification queue.</p>
+
+        <div style="background:#ffffff;padding:26px 24px;border-radius:18px;border:1px solid #d1fae5;box-shadow:0 10px 28px rgba(18,59,47,0.05);display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:#ecfdf5;color:#059669;font-size:12px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;">Step 04 · Launch</span>
+            <h3 style="margin:14px 0 8px;font-size:19px;font-weight:800;color:#123b2f;line-height:1.25;">Redeem &amp; Track Work</h3>
+            <p style="margin:0;font-size:14px;color:#475569;line-height:1.6;">Submit your action to deduct credits automatically and move your project into ECF's PoA registry and audit queue.</p>
+          </div>
+          <div style="margin-top:16px;padding-top:12px;border-top:1px dashed #e2e8f0;font-size:12px;font-weight:700;color:#059669;">Auto-Alerts Below 200 PC</div>
         </div>
+
       </div>
 
-      <!-- Main Calculator & Wallet Card -->
-      <div style="padding:28px;background:#ffffff;border:1px solid #d1fae5;border-radius:18px;box-shadow:0 12px 30px rgba(0,0,0,0.06);">
+      <!-- MAIN CALCULATOR & WALLET CARD -->
+      <div style="padding:32px;background:#ffffff;border:1px solid #d1fae5;border-radius:20px;box-shadow:0 14px 36px rgba(18,59,47,0.07);">
+        
         <!-- Prepaid Wallet Bar -->
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;padding:18px;background:#064e3b;color:#ffffff;border-radius:12px;margin-bottom:20px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding:20px 22px;background:#123b2f;color:#ffffff;border-radius:14px;margin-bottom:24px;">
           <div>
-            <div style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#6ee7b7;" id="ecf-rate-label">ECF Prepaid Service Wallet (1 PC = ₹10)</div>
-            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;">
-              <input id="ecf-wallet-id" type="text" placeholder="Registered Email or WhatsApp" style="padding:8px 12px;border-radius:8px;border:none;color:#111827;font-size:14px;width:230px;" />
-              <strong id="ecf-wallet-bal" style="font-size:17px;">Balance: 0 PC</strong>
-              <span id="ecf-low-badge" style="display:none;padding:3px 10px;background:#f59e0b;color:#111827;border-radius:999px;font-size:12px;font-weight:700;">Low Balance (&lt;200 PC)</span>
+            <div style="font-size:12px;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:#86efac;" id="ecf-rate-label">ECF Prepaid Service Wallet (1 PC = ₹10)</div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:10px;">
+              <input id="ecf-wallet-id" type="text" placeholder="Registered Email or WhatsApp" style="padding:10px 14px;border-radius:10px;border:none;color:#0f172a;font-size:14px;font-weight:600;width:240px;" />
+              <strong id="ecf-wallet-bal" style="font-size:19px;font-weight:800;">Balance: 0 PC</strong>
+              <span id="ecf-low-badge" style="display:none;padding:4px 12px;background:#f59e0b;color:#111827;border-radius:999px;font-size:12px;font-weight:800;">Low Balance (&lt;200 PC)</span>
             </div>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" data-pack="PACK_STARTER" class="ecf-topup-btn" style="padding:9px 13px;background:#10b981;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;">Starter: +500 PC (₹5k)</button>
-            <button type="button" data-pack="PACK_GROWTH" class="ecf-topup-btn" style="padding:9px 13px;background:#10b981;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;">Developer: +2,625 PC (₹25k)</button>
-            <button type="button" data-pack="PACK_POA" class="ecf-topup-btn" style="padding:9px 13px;background:#f59e0b;color:#111827;border:none;border-radius:8px;font-weight:700;cursor:pointer;font-size:13px;">PoA Pool: +27,500 PC (₹2.5L)</button>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" data-pack="PACK_STARTER" class="ecf-topup-btn" style="padding:10px 15px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px;">Starter: +500 PC (₹5k)</button>
+            <button type="button" data-pack="PACK_GROWTH" class="ecf-topup-btn" style="padding:10px 15px;background:#10b981;color:#fff;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px;">Developer: +2,625 PC (₹25k)</button>
+            <button type="button" data-pack="PACK_POA" class="ecf-topup-btn" style="padding:10px 15px;background:#f59e0b;color:#111827;border:none;border-radius:10px;font-weight:800;cursor:pointer;font-size:13px;">PoA Pool: +27,500 PC (₹2.5L)</button>
           </div>
         </div>
 
         <!-- Asset Inputs -->
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-bottom:18px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:22px;">
           <div>
-            <label style="display:block;font-size:11px;font-weight:700;color:#374151;margin-bottom:4px;">Contact Name *</label>
-            <input id="ecf-name" type="text" placeholder="e.g. Amit Vakil" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;" />
+            <label style="display:block;font-size:12px;font-weight:800;color:#123b2f;margin-bottom:6px;">Contact Name *</label>
+            <input id="ecf-name" type="text" placeholder="e.g. Amit Vakil" style="width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;" />
           </div>
           <div>
-            <label style="display:block;font-size:11px;font-weight:700;color:#374151;margin-bottom:4px;">Organisation / Facility</label>
-            <input id="ecf-org" type="text" placeholder="e.g. Earth Carbon / GIDC Unit" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;" />
+            <label style="display:block;font-size:12px;font-weight:800;color:#123b2f;margin-bottom:6px;">Organisation / Facility</label>
+            <input id="ecf-org" type="text" placeholder="e.g. Earth Carbon / GIDC Unit" style="width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;" />
           </div>
           <div>
-            <label style="display:block;font-size:11px;font-weight:700;color:#374151;margin-bottom:4px;">WhatsApp / Mobile *</label>
-            <input id="ecf-whatsapp" type="text" placeholder="e.g. 919824025431" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;" />
+            <label style="display:block;font-size:12px;font-weight:800;color:#123b2f;margin-bottom:6px;">WhatsApp / Mobile *</label>
+            <input id="ecf-whatsapp" type="text" placeholder="e.g. 919824025431" style="width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;" />
           </div>
           <div>
-            <label style="display:block;font-size:11px;font-weight:700;color:#374151;margin-bottom:4px;">Low-Carbon Activity Category *</label>
-            <select id="ecf-category" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;background:#ffffff;color:#111827;"></select>
+            <label style="display:block;font-size:12px;font-weight:800;color:#123b2f;margin-bottom:6px;">Low-Carbon Activity Category *</label>
+            <select id="ecf-category" style="width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;background:#ffffff;color:#0f172a;font-weight:600;"></select>
           </div>
           <div>
-            <label style="display:block;font-size:11px;font-weight:700;color:#374151;margin-bottom:4px;">Installed Capacity (kW / MWh / EVs) *</label>
-            <input id="ecf-capacity" type="number" value="100" min="1" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;" />
+            <label style="display:block;font-size:12px;font-weight:800;color:#123b2f;margin-bottom:6px;">Installed Capacity (kW / MWh / EVs) *</label>
+            <input id="ecf-capacity" type="number" value="100" min="1" style="width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;font-weight:600;" />
           </div>
           <div>
-            <label style="display:block;font-size:11px;font-weight:700;color:#374151;margin-bottom:4px;">Commissioning Start Year (2019–2026)</label>
-            <input id="ecf-startyear" type="number" value="2022" min="2019" max="2026" style="width:100%;padding:11px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;" />
+            <label style="display:block;font-size:12px;font-weight:800;color:#123b2f;margin-bottom:6px;">Commissioning Start Year (2019–2026)</label>
+            <input id="ecf-startyear" type="number" value="2022" min="2019" max="2026" style="width:100%;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;font-weight:600;" />
           </div>
         </div>
 
         <!-- Live Calculation Summary -->
-        <div style="padding:16px;background:#ecfdf5;border-radius:12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+        <div style="padding:18px 22px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px;">
           <div>
-            <span style="font-size:14px;color:#374151;">Estimated Mitigation: </span>
-            <strong id="ecf-cum-tco2" style="font-size:20px;color:#065f46;">552 tCO₂e</strong>
-            <span id="ecf-ann-tco2" style="font-size:13px;color:#4b5563;margin-left:6px;">(110.4 tCO₂e/yr × 5 yrs)</span>
+            <span style="font-size:14px;font-weight:600;color:#334155;">Estimated Mitigation: </span>
+            <strong id="ecf-cum-tco2" style="font-size:22px;font-weight:800;color:#123b2f;">552 tCO₂e</strong>
+            <span id="ecf-ann-tco2" style="font-size:13px;color:#475569;margin-left:6px;">(110.4 tCO₂e/yr × 5 yrs)</span>
           </div>
           <div>
-            <span style="font-size:14px;color:#374151;">Selected Tier Deduction: </span>
-            <strong id="ecf-mod-cost" style="font-size:20px;color:#047857;">1,576 PC (₹15,760)</strong>
+            <span style="font-size:14px;font-weight:600;color:#334155;">Selected Tier Cost: </span>
+            <strong id="ecf-mod-cost" style="font-size:22px;font-weight:800;color:#059669;">1,576 PC (₹15,760)</strong>
           </div>
         </div>
 
-        <!-- 4 Service Tier Cards with Clear Scope & Meaning -->
-        <div style="margin-bottom:8px;font-size:13px;font-weight:700;color:#064e3b;">Select Your Service Tier (À La Carte or Full Turnkey Bundle):</div>
-        <div id="ecf-modules-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:20px;"></div>
+        <!-- 4 Spacious Service Tier Cards -->
+        <div style="margin-bottom:12px;font-size:15px;font-weight:800;color:#123b2f;">Choose Your Service Pathway (Single Module or All-In-One Bundle):</div>
+        <div id="ecf-modules-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:24px;"></div>
 
         <!-- Action Buttons -->
-        <div style="display:flex;flex-wrap:wrap;gap:12px;">
-          <button type="button" id="ecf-submit-paid" style="flex:1;min-width:240px;padding:14px 20px;background:#047857;color:#fff;border:none;border-radius:10px;font-weight:700;font-size:15px;cursor:pointer;">Deduct Credits & Submit Action</button>
-          <button type="button" id="ecf-submit-free" style="padding:14px 20px;background:#fff;color:#065f46;border:1px solid #047857;border-radius:10px;font-weight:600;font-size:14px;cursor:pointer;">Save Free Estimate Only</button>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;">
+          <button type="button" id="ecf-submit-paid" style="flex:1;min-width:260px;padding:15px 24px;background:#123b2f;color:#fff;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;">Deduct Credits &amp; Submit Action</button>
+          <button type="button" id="ecf-submit-free" style="padding:15px 24px;background:#fff;color:#123b2f;border:2px solid #123b2f;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;">Save Free Estimate Only</button>
         </div>
-        <div id="ecf-status-box" style="display:none;margin-top:14px;padding:13px;background:#f3f4f6;border-radius:8px;font-size:14px;color:#111827;"></div>
+        <div id="ecf-status-box" style="display:none;margin-top:16px;padding:14px 16px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;font-size:14px;font-weight:600;color:#0f172a;"></div>
       </div>
     </div>
   `;
@@ -167,26 +187,30 @@ const ECF_RAZORPAY_KEY = 'rzp_live_U8N2BTdxVjMAJh';
     const defs = [
       {
         key: 'MOD_ALIGN',
-        title: '1. Basic Services: Cleanup & Alignment',
-        desc: 'Data cleanup of submitted low-carbon actions, baseline check, and alignment for bundled programs.',
+        badge: 'Basic Tier',
+        title: '1. Data Cleanup & Alignment',
+        desc: 'We clean your generation logs, check baseline eligibility, and align your asset into an active carbon pool.',
         pc: Math.ceil(Number(siteConfig.Mod_Align_Floor_PC || 100) + cum * Number(siteConfig.Mod_Align_Rate_PC_Per_Ton || 0.05))
       },
       {
         key: 'MOD_POA',
-        title: '2. Premium + PDD / PoA Processing',
-        desc: 'Alignment to a Programme of Activities (PoA) proposal, Zoho Sign LoI workflow, and CPA registry submission.',
+        badge: 'PoA + PDD',
+        title: '2. PoA & CPA Registry Filing',
+        desc: 'Full Programme of Activities (PoA) drafting, digital LoI signing, and registry inclusion filing.',
         pc: Math.ceil(Number(siteConfig.Mod_PoA_Floor_PC || 600) + cum * Number(siteConfig.Mod_PoA_Rate_PC_Per_Ton || 0.25))
       },
       {
         key: 'MOD_CERT',
+        badge: 'Audit & Issue',
         title: '3. Verification & Certification',
-        desc: 'Independent VVB audit coordination and certification processing for qualifying low-carbon actions.',
+        desc: 'Independent third-party VVB desk audit coordination and verified carbon credit issuance handling.',
         pc: Math.ceil(Number(siteConfig.Mod_Cert_Floor_PC || 800) + cum * Number(siteConfig.Mod_Cert_Rate_PC_Per_Ton || 0.25))
       },
       {
         key: 'MOD_BUNDLE',
-        title: '4. Bundled Turnkey Services (~15% Off)',
-        desc: 'End-to-end package combining data cleanup, PoA/PDD processing, registry submission, and VVB certification.',
+        badge: 'Best Value · 15% Off',
+        title: '4. Complete Turnkey Bundle',
+        desc: 'All-in-one package: Data cleanup + PoA/PDD filing + Registry submission + VVB certification.',
         pc: Math.ceil(Number(siteConfig.Mod_Bundle_Floor_PC || 1300) + cum * Number(siteConfig.Mod_Bundle_Rate_PC_Per_Ton || 0.50))
       }
     ];
@@ -200,20 +224,20 @@ const ECF_RAZORPAY_KEY = 'rzp_live_U8N2BTdxVjMAJh';
         el('ecf-submit-paid').textContent = `Deduct ${m.pc.toLocaleString()} PC & Submit Action`;
       }
       const card = document.createElement('div');
-      card.style.cssText = `padding:15px;border-radius:12px;cursor:pointer;border:2px solid ${active ? '#059669' : '#e5e7eb'};background:${active ? '#ecfdf5' : '#ffffff'};transition:0.15s;`;
+      card.style.cssText = `padding:20px;border-radius:14px;cursor:pointer;border:2px solid ${active ? '#059669' : '#e2e8f0'};background:${active ? '#ecfdf5' : '#ffffff'};transition:0.15s;`;
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-          <strong style="font-size:14px;color:#064e3b;">${m.title}</strong>
-          <span style="white-space:nowrap;padding:3px 10px;background:#d1fae5;color:#065f46;border-radius:999px;font-size:12px;font-weight:800;">${m.pc.toLocaleString()} PC</span>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.05em;color:${active ? '#059669' : '#64748b'};">${m.badge}</span>
+          <span style="padding:4px 11px;background:${active ? '#059669' : '#d1fae5'};color:${active ? '#ffffff' : '#065f46'};border-radius:999px;font-size:13px;font-weight:800;">${m.pc.toLocaleString()} PC</span>
         </div>
-        <p style="margin:7px 0 0;font-size:12px;color:#4b5563;line-height:1.45;">${m.desc}</p>
+        <strong style="display:block;font-size:16px;font-weight:800;color:#123b2f;margin-bottom:6px;">${m.title}</strong>
+        <p style="margin:0;font-size:13px;color:#475569;line-height:1.55;">${m.desc}</p>
       `;
       card.onclick = () => { selectedModule = m.key; recalculate(); };
       grid.appendChild(card);
     });
   }
 
-  // Render dropdown, steps, and 4 service tiers immediately
   populateDropdown();
   recalculate();
 
@@ -231,7 +255,6 @@ const ECF_RAZORPAY_KEY = 'rzp_live_U8N2BTdxVjMAJh';
     } catch (err) { console.warn('Wallet lookup pending:', err); }
   }
 
-  // Sync live sheet config & factors in background
   fetch(ECF_APPS_SCRIPT_URL)
     .then((r) => r.json())
     .then((data) => {
