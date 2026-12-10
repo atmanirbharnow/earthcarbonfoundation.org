@@ -157,9 +157,9 @@
     .progress-copy p { color: var(--muted); }
     .status-board { padding: 25px; background: white; border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 8px 30px rgba(20,48,37,.05); }
     .status-top { display: flex; justify-content: space-between; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
-    .status-top strong { color: var(--forest); font: 800 14px "Manrope",sans-serif; }
+atus-top strong { color: var(--forest); font: 800 14px "Manrope",sans-serif; }
     .status-top span { color: #76847a; font-size: 10px; }
-    .status-list { display: grid; gap: 0; padding-top: 9px; }
+    .status-list { d    .stisplay: grid; gap: 0; padding-top: 9px; }
     .status-line { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 12px; min-height: 54px; border-bottom: 1px solid #edf0eb; }
     .status-dot { width: 24px; height: 24px; display: grid; place-items: center; color: white; background: var(--forest-2); border-radius: 50%; font-size: 11px; }
     .status-line strong { display: block; color: #405249; font-size: 12px; }
@@ -541,11 +541,28 @@
         </div>
       </div>
     </section>
+  <!-- Live Carbon & Prepaid Service Credit Calculator -->
+  <section id="calculator" class="section" style="background: var(--sand); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Live Mitigation &amp; Service Credit Estimator</span>
+        <h2>Calculate your impact &amp; select your pathway.</h2>
+        <p>Estimate annual and cumulative tCO₂e using locked CEA factors, check your prepaid Platform Credit (PC) wallet balance, or top up via Razorpay to initiate Alignment, PoA filing, or Verification.</p>
+      </div>
 
+      <!-- Calculator & Wallet Mount Point -->
+      <div id="ecf-wallet-calculator-root"></div>
+
+      <p style="max-width: 780px; margin: 18px auto 0; text-align: center; font-size: 12px; color: var(--muted);">
+        Preliminary estimates are subject to HITL evidence verification. Platform Credits (PC) cover ECF advisory, bundling, and processing coordination; independent validation, verification, or issuance is carried out by authorised bodies where required.
+      </p>
+    </div>
+  </section>
     <section class="section discovery" id="discovery">
       <div class="container discovery-grid">
         <div class="discovery-copy">
           <span class="eyebrow">We are listening</span>
+            
           <h2>Tell us what you are facing. We are here to listen.</h2>
           <p>Every organisation, project and person has a different story. Tell us what is happening in your own words. You do not need technical language, reports or supporting documents to begin.</p>
           <p><strong>Start wherever you are comfortable.</strong> What have you tried? What is not working? What is worrying you? What would you like to change?</p>
@@ -713,5 +730,7 @@
       }
     })();
   </script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="ecf-wallet-calculator.js"></script>
 </body>
 </html>
