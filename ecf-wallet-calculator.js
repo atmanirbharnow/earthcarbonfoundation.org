@@ -1,4 +1,4 @@
-const ECF_APPS_SCRIPT_URL = 'https://google.com';
+const ECF_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw2J65gtuoikN3-w7FZa6i9s9aw7V_ckzQ8V6hBa-W3G2DgmaS3k1VSejfX-ZDE0zO_8A/exec';
 const ECF_RAZORPAY_KEY = 'rzp_live_U8N2BTdxVjMAJh';
 
 (function initEcfWalletCalculator() {
