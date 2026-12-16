@@ -1,441 +1,527 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Earth Carbon Foundation - Site Metrics & Solutions</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth Carbon Foundation | Create Your Environmental Asset Portfolio</title>
+<meta name="description" content="Bring your existing low-carbon and nature-based actions together into one Environmental Asset Portfolio. Free first step. Mission: 100 Million tCO2e by 2030.">
+<link rel="canonical" href="https://earthcarbonfoundation.org/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Earth Carbon Foundation | Environmental Asset Portfolio">
+<meta property="og:description" content="Transform 100 Million tCO2e of existing environmental actions into structured Environmental Asset Portfolios by 2030.">
+<meta property="og:url" content="https://earthcarbonfoundation.org/">
+<meta name="theme-color" content="#0b3d2e">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Earth Carbon Foundation","url":"https://earthcarbonfoundation.org/","email":"info@earthcarbonfoundation.org","telephone":"+91 9824025431","address":{"@type":"PostalAddress","streetAddress":"358, Saraswatinagar, Azad Society Road, Ambawadi","addressLocality":"Ahmedabad","postalCode":"380015","addressRegion":"Gujarat","addressCountry":"IN"}}
+</script>
+<style>
+:root{--g9:#0b3d2e;--g8:#14532d;--g7:#166534;--g6:#2e7d32;--g5:#4caf50;--g1:#eef6ef;--g0:#f6faf6;--navy:#0f2a44;--red:#9b1c1c;--red0:#fdf2f2;--ink:#14202b;--mut:#51606d;--line:#dbe5dc;--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.5;-webkit-text-size-adjust:100%}
+img,svg{max-width:100%}
+a{color:var(--g7)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+section{padding:56px 0}
+.alt{background:var(--g0)}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;color:var(--navy)}
+h1{font-size:clamp(1.9rem,6vw,3.2rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.55rem,4.5vw,2.4rem);text-align:center}
+h2 em,h1 em{font-style:normal;color:var(--g6)}
+.lead{text-align:center;color:var(--mut);max-width:760px;margin:0 auto 28px;font-size:1.05rem}
+.tag{display:inline-block;background:var(--g1);color:var(--g8);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:12px;border:0;background:var(--g7);color:#fff;font:700 1rem/1.2 inherit;text-decoration:none;cursor:pointer;box-shadow:0 4px 12px rgba(22,101,52,.25)}
+.btn:hover{background:var(--g8)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid #f5b800;outline-offset:2px}
+.btn[disabled]{opacity:.6;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--g8);border:2px solid var(--g7);box-shadow:none}
+.note{font-size:.9rem;color:var(--mut)}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr}.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,1fr)}
+@media(min-width:760px){.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.ico{font-size:1.7rem;line-height:1;display:block;margin-bottom:6px}
+.tile{text-align:center;padding:14px 8px;border:1px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:.92rem}
+.tile small{display:block;font-weight:400;color:var(--mut);font-size:.78rem;margin-top:2px}
+.bar{padding:14px 18px;border-radius:12px;font-weight:800;text-align:center;letter-spacing:.02em}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{font-weight:800;color:var(--g9);text-decoration:none;font-size:1.05rem}
+.brand span{display:block;font-weight:500;font-size:.68rem;color:var(--mut);letter-spacing:.04em}
+.nav .btn{min-height:42px;padding:8px 16px;font-size:.9rem}
+/* hero */
+.hero{background:linear-gradient(180deg,var(--g1),#fff);padding:48px 0 40px;text-align:center}
+.hero p.sub{max-width:760px;margin:0 auto 22px;font-size:1.12rem;color:var(--mut)}
+.kpis{margin-top:32px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 10px}
+.kpi b{display:block;font-size:clamp(1.4rem,5vw,2rem);color:var(--g7)}
+.kpi span{font-size:.82rem;color:var(--mut)}
+.mission{margin-top:14px;text-align:left}
+.track{height:12px;background:var(--g1);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;min-width:3px;background:var(--g5);width:0}
+.mission .note{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:6px}
+/* today/tomorrow */
+.tt h3{padding:14px 16px;margin:-18px -18px 14px;border-radius:var(--r) var(--r) 0 0;color:#fff}
+.tt.bad h3{background:var(--red)}.tt.good h3{background:var(--g7)}
+.tt.bad{border-color:#f0c4c4;background:var(--red0)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.chips li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.88rem}
+.hub{background:var(--g8);color:#fff;border-radius:12px;padding:14px;text-align:center;font-weight:800;margin:10px 0}
+.x li::marker{color:var(--red)}
+/* portfolio sample */
+.steps{counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{counter-increment:s;position:relative;padding:12px 12px 12px 52px;margin-bottom:10px;background:#fff;border:1px solid var(--line);border-radius:12px;font-weight:600}
+.steps li:before{content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--g7);color:#fff;display:grid;place-items:center;font-weight:800}
+.pf{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fff}
+.pf>h3{background:var(--g9);color:#fff;margin:0;padding:16px;text-align:center;font-size:1.15rem}
+.pf .body{padding:16px}
+.idrow{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+.idrow b{color:var(--g7);font-size:1.1rem}
+/* checklist */
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:flex;gap:12px;align-items:center;padding:12px 4px;border-bottom:1px dotted var(--line);font-weight:600}
+.checks li:before{content:"\2713";flex:none;width:26px;height:26px;border-radius:50%;background:var(--g5);color:#fff;display:grid;place-items:center;font-size:.9rem}
+.outcome{margin-top:16px;background:var(--g1);border:1px solid var(--line);border-radius:var(--r);padding:18px;text-align:center;font-weight:800;color:var(--g8);font-size:1.1rem}
+.know .card h3{font-size:1.05rem;margin-bottom:.3em}.know .card p{margin:0;color:var(--mut);font-size:.93rem}
+.banner{margin-top:18px;border-radius:var(--r);background:linear-gradient(90deg,var(--g1),#dff0e1);padding:20px;text-align:center;font-weight:800;color:var(--g8);font-size:1.2rem}
+.banner small{display:block;font-weight:500;color:var(--mut);font-size:.9rem}
+/* journey */
+.phase{border:1px solid var(--line);border-radius:var(--r);background:#fff;padding:18px;margin-bottom:14px}
+.phase h3{display:inline-block;color:#fff;padding:6px 16px;border-radius:10px;font-size:.95rem;margin-bottom:12px}
+.p1 h3{background:var(--g8)}.p2 h3{background:#1b4f8f}.p3 h3{background:var(--g9)}
+.phase ul{margin:0;padding-left:20px;columns:1}
+@media(min-width:760px){.phase ul{columns:2}}
+.phase li{margin-bottom:6px;break-inside:avoid}
+.consult{background:var(--g9);color:#fff;border-radius:var(--r);padding:20px;text-align:center}
+.consult h3{color:#fff}.consult a{color:#fff;font-weight:700}
+/* flow */
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:12px}
+.flow div{width:100%;max-width:340px;text-align:center;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px;font-weight:700;color:var(--g8)}
+.flow i{font-style:normal;color:var(--g6)}
+.steps4 .card{text-align:center}.steps4 .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g7);color:#fff;font-weight:800;margin-bottom:8px}
+/* form */
+.formcard{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:0 6px 24px rgba(11,61,46,.08)}
+fieldset{border:0;margin:0 0 18px;padding:0;min-width:0}
+legend{font-weight:800;color:var(--g9);margin-bottom:10px;padding:0}
+.row{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:640px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}}
+label{display:block;font-weight:600;font-size:.9rem;margin-bottom:4px}
+label .req{color:#b42318}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #b9c7bb;border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#b42318;background:#fff7f6}
+.err{color:#b42318;font-size:.82rem;min-height:1.1em;margin-top:2px}
+.act{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--g0)}
+.act header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:800;color:var(--g8)}
+.act .rm{background:none;border:0;color:#b42318;font-weight:700;cursor:pointer;min-height:40px;padding:0 6px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem}
+.chk input{width:22px;min-height:22px;margin-top:2px;flex:none}
+.hp{position:absolute!important;left:-9999px;height:0;overflow:hidden}
+.status{padding:14px;border-radius:12px;margin-top:14px;font-weight:600}
+.status.ok{background:var(--g1);border:1px solid var(--g5);color:var(--g8)}
+.status.bad{background:#fff1f0;border:1px solid #f0b1ab;color:#8a1c12}
+.pid{font-size:1.5rem;font-weight:800;color:var(--g7);letter-spacing:.02em}
+/* footer */
+.ctaband{background:var(--g1);border:1px solid var(--line);border-radius:var(--r);padding:28px 18px;text-align:center}
+.mis{background:linear-gradient(90deg,#0f2a44,#14532d);color:#fff;text-align:center;padding:36px 0}
+.mis b{color:#9be37f}.mis p{margin:6px auto 0;font-size:clamp(1.15rem,3.6vw,1.6rem);max-width:820px;font-weight:600}
+footer{background:#0a1f1a;color:#cfe1d6;padding:36px 0 24px;font-size:.93rem}
+footer a{color:#cfe1d6}
+footer .grid{gap:22px}footer h3{color:#fff;font-size:1rem}
+footer ul{list-style:none;margin:0;padding:0}footer li{margin-bottom:6px}
+.copy{border-top:1px solid #1d3b32;margin-top:22px;padding-top:14px;font-size:.82rem;color:#8fb09f}
+</style>
 </head>
-<body class="bg-gray-50 text-gray-900 font-sans antialiased">
+<body>
 
-  <!-- 1. Pain Points Section -->
-  <section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl"> Our Climate Challenges</h2>
-        <p class="mt-4 text-lg text-gray-600">Key systemic gaps hindering effective climate action and carbon credit realization.</p>
+<nav class="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#top">Earth Carbon Foundation<span>Building Structured Environmental Asset Portfolios</span></a>
+    <a class="btn js-cta" href="#register">Create My Portfolio</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- 1. HERO + MISSION KPIs (no approved mockup supplied for this section: structure inferred from mission copy) -->
+<section class="hero" aria-labelledby="h-hero">
+  <div class="wrap">
+    <span class="tag">Our Mission</span>
+    <h1 id="h-hero" style="margin-top:14px">Turn the environmental actions you already take into <em>one Environmental Asset Portfolio.</em></h1>
+    <p class="sub">Our mission: transform <strong>100 Million tCO₂e</strong> of existing environmental actions into structured Environmental Asset Portfolios by 2030.</p>
+    <a class="btn js-cta" href="#register">Create My Environmental Asset Portfolio <span aria-hidden="true">→</span></a>
+    <p class="note" style="margin-top:10px">It's free. It's simple. It's your first step towards long-term environmental impact.</p>
+
+    <div class="grid g3 kpis" id="kpis" aria-live="polite">
+      <div class="kpi"><b data-k="organisations">—</b><span>Organisations registered</span></div>
+      <div class="kpi"><b data-k="actions">—</b><span>Low-carbon actions submitted</span></div>
+      <div class="kpi"><b data-k="estimatedTco2e">—</b><span>tCO₂e estimated (self-declared)</span></div>
+    </div>
+    <div class="mission" id="missionBox" hidden>
+      <div class="track" role="progressbar" aria-label="Progress towards 100 Million tCO2e" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="missionFill"></i></div>
+      <div class="note"><span id="missionPct"></span><span>Target: 100 Million tCO₂e by 2030</span></div>
+    </div>
+    <p class="note" style="margin-top:10px">Figures are counted from submissions on this site. Estimates are declared by participants and are not yet professionally verified.</p>
+  </div>
+</section>
+
+<!-- 2. Why actions deliver less than expected -->
+<section class="alt" aria-labelledby="h-s2">
+  <div class="wrap">
+    <h2 id="h-s2">Why Environmental Actions Often Deliver <em>Less Than Expected.</em></h2>
+    <p class="lead">Most organizations manage environmental actions separately.<br><strong style="color:var(--g7)">We help bring them together into one Focused Environmental Asset Portfolio.</strong></p>
+    <div class="grid g2">
+      <div class="card tt bad">
+        <h3>TODAY — Environmental Actions Are Managed Separately</h3>
+        <ul class="chips"><li>☀️ Solar</li><li>💧 Water</li><li>♻️ Waste</li><li>🌳 Trees</li><li>⚡ Energy Efficiency</li><li>🔥 Waste Heat Recovery</li><li>🚗 EV Fleet</li><li>🏭 Other Projects</li></ul>
+        <p class="note" style="margin:0 0 10px">Different Departments · Different Vendors · Different Reports · Different Data · Different Objectives</p>
+        <div class="bar" style="background:#fff;border:1px solid #f0c4c4;color:var(--red)">✕ NO ENVIRONMENTAL ASSET PORTFOLIO</div>
+        <ul class="chips" style="margin-top:12px"><li>Limited Visibility</li><li>Limited Coordination</li><li>Limited Business Value</li><li>Limited Future Opportunities</li></ul>
       </div>
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-red-500 font-bold text-xl mb-3">01</div>
-          <h3 class="font-semibold text-gray-900 mb-2">Accounting Gap</h3>
-          <p class="text-gray-600 text-sm">Fewer than 8% of low-carbon actions are properly accounted for.</p>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-red-500 font-bold text-xl mb-3">02</div>
-          <h3 class="font-semibold text-gray-900 mb-2">Fragmented Oversight</h3>
-          <p class="text-gray-600 text-sm">Fragmented efforts and overlapping authority oversight across jurisdictions.</p>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-red-500 font-bold text-xl mb-3">03</div>
-          <h3 class="font-semibold text-gray-900 mb-2">Tracking Deficits</h3>
-          <p class="text-gray-600 text-sm">Missed climate targets due to systemic tracking and verification gaps.</p>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-red-500 font-bold text-xl mb-3">04</div>
-          <h3 class="font-semibold text-gray-900 mb-2">Low Retirement Rates</h3>
-          <p class="text-gray-600 text-sm">Less than 1% of carbon instruments retired relative to the 10 Gigatonne annual budget requirement.</p>
-        </div>
+      <div class="card tt good">
+        <h3>TOMORROW — With One Focused Environmental Asset Portfolio</h3>
+        <ul class="chips"><li>☀️ Solar</li><li>💧 Water</li><li>♻️ Waste</li><li>🌳 Trees</li><li>⚡ Energy Efficiency</li><li>🔥 Waste Heat Recovery</li><li>🚗 EV Fleet</li><li>🌱 Future Environmental Assets</li></ul>
+        <div class="hub">🌿 ONE FOCUSED ENVIRONMENTAL ASSET PORTFOLIO</div>
+        <ul class="chips"><li>✔ Verified — performance is verified</li><li>📁 Traceable — all data in one place</li><li>📊 Managed — consistent management</li><li>🌱 Ready for Development</li></ul>
+        <p style="margin:6px 0 4px;font-weight:800;color:var(--g8)">BUSINESS OUTCOMES</p>
+        <ul class="chips" style="margin:0"><li>Better Decisions</li><li>₹ Lower Costs</li><li>Sustainability Reporting</li><li>Green Finance Readiness</li><li>Investment-Ready Projects</li><li>Carbon Programs*</li></ul>
+        <p class="note" style="margin:8px 0 0">*Where applicable</p>
       </div>
     </div>
-  </section>
+    <p class="center" style="margin-top:24px"><a class="btn js-cta" href="#register">Create My Environmental Asset Portfolio <span aria-hidden="true">→</span></a><br><span class="note">Take the first step toward a focused and future-ready portfolio.</span></p>
+  </div>
+</section>
 
-  <!-- 2. Impacts of  Problems Section -->
-  <section class="py-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Impacts </h2>
-        <p class="mt-4 text-lg text-gray-600">The growing cost of inaction and systemic climate gaps on our environment and economy.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-        <div class="bg-amber-50 p-6 rounded-xl border border-amber-100">
-          <div class="text-amber-600 font-semibold mb-2">Environmental Risks</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Increased Climate Disasters</h3>
-          <p class="text-gray-700 text-sm">Escalating frequencies of tsunamis, unseasonal rains, sea level rise, earthquakes, and extended heatwaves.</p>
-        </div>
-        <div class="bg-amber-50 p-6 rounded-xl border border-amber-100">
-          <div class="text-amber-600 font-semibold mb-2">Economic Stagnation</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Reduced Progress</h3>
-          <p class="text-gray-700 text-sm">Declining per-capita income and slower overall economic progress across vulnerable regions.</p>
-        </div>
-        <div class="bg-amber-50 p-6 rounded-xl border border-amber-100">
-          <div class="text-amber-600 font-semibold mb-2">Social Divide</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Widening Wealth Gap</h3>
-          <p class="text-gray-700 text-sm">Growing economic disparity between high- and low-income demographics impacted by climate volatility.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. What We Do & Solutions Section -->
-  <section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">What We Do </h2>
-        <p class="mt-4 text-lg text-gray-600">Comprehensive carbon management and monetization pathways tailored for sustainable impact.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 flex items-start space-x-4">
-          <div class="flex-shrink-0 text-green-600 font-bold text-lg">✓</div>
-          <div>
-            <h3 class="font-semibold text-gray-900 mb-1">Screening & Estimates</h3>
-            <p class="text-gray-600 text-sm">Screen low-carbon actions and prepare accurate primary estimates.</p>
-          </div>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 flex items-start space-x-4">
-          <div class="flex-shrink-0 text-green-600 font-bold text-lg">✓</div>
-          <div>
-            <h3 class="font-semibold text-gray-900 mb-1">Initiative Bundling</h3>
-            <p class="text-gray-600 text-sm">Bundle small and large-scale initiatives for streamlined registration.</p>
-          </div>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 flex items-start space-x-4">
-          <div class="flex-shrink-0 text-green-600 font-bold text-lg">✓</div>
-          <div>
-            <h3 class="font-semibold text-gray-900 mb-1">MRV & Audits</h3>
-            <p class="text-gray-600 text-sm">Facilitate MRV and independent third-party VVB audits.</p>
-          </div>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 flex items-start space-x-4">
-          <div class="flex-shrink-0 text-green-600 font-bold text-lg">✓</div>
-          <div>
-            <h3 class="font-semibold text-gray-900 mb-1">Monitoring & Issuance</h3>
-            <p class="text-gray-600 text-sm">Link project accounts to ongoing monitoring and credit issuance systems.</p>
-          </div>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 flex items-start space-x-4">
-          <div class="flex-shrink-0 text-green-600 font-bold text-lg">✓</div>
-          <div>
-            <h3 class="font-semibold text-gray-900 mb-1">Global Self-Reliance</h3>
-            <p class="text-gray-600 text-sm">Promote global self-reliance under a shared resource framework ("One Earth, One Family").</p>
-          </div>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100 flex items-start space-x-4">
-          <div class="flex-shrink-0 text-green-600 font-bold text-lg">✓</div>
-          <div>
-            <h3 class="font-semibold text-gray-900 mb-1">Stewardship Alignment</h3>
-            <p class="text-gray-600 text-sm">Align natural resource stewardship independent of political, geographic, or cultural boundaries.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. How We Do It (Process Steps) Section -->
-  <section class="py-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">How We Do It </h2>
-        <p class="mt-4 text-lg text-gray-600">A seamless 4-step pathway from project intake to carbon credit trading.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
-        <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-          <div class="text-indigo-600 font-extrabold text-2xl mb-3">01</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Initial Intake</h3>
-          <p class="text-gray-600 text-sm">Submit project details for free initial intake and eligibility review.</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-          <div class="text-indigo-600 font-extrabold text-2xl mb-3">02</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Baseline & Pathway</h3>
-          <p class="text-gray-600 text-sm">Receive baseline estimates and tailored conversion pathway.</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-          <div class="text-indigo-600 font-extrabold text-2xl mb-3">03</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Registration & Audit</h3>
-          <p class="text-gray-600 text-sm">Register project and complete rigorous verification audit.</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
-          <div class="text-indigo-600 font-extrabold text-2xl mb-3">04</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Issuance & Trade</h3>
-          <p class="text-gray-600 text-sm">Issue, monetize, and trade verified carbon credits.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Cost Comparison Section -->
-  <section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Cost Comparison</h2>
-        <p class="mt-4 text-lg text-gray-600">Risk-free entry with our performance-based pricing model.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 max-w-4xl mx-auto">
-        <div class="bg-gray-50 p-8 rounded-2xl shadow-sm border border-gray-200">
-          <div class="text-indigo-600 font-semibold text-sm uppercase tracking-wide mb-2">Upfront Cost</div>
-          <h3 class="text-3xl font-bold text-gray-900 mb-4">₹0</h3>
-          <p class="text-gray-600 text-sm mb-6">Zero upfront cost: Free initial intake and carbon potential screening with no financial commitment required to start.</p>
-          <ul class="space-y-3 text-sm text-gray-700">
-            <li class="flex items-center">✓ Free Initial Intake</li>
-            <li class="flex items-center">✓ Carbon Potential Screening</li>
-            <li class="flex items-center">✓ Eligibility Review</li>
-          </ul>
-        </div>
-        <div class="bg-indigo-900 text-white p-8 rounded-2xl shadow-lg border border-indigo-800">
-          <div class="text-indigo-300 font-semibold text-sm uppercase tracking-wide mb-2">Performance Model</div>
-          <h3 class="text-3xl font-bold mb-4">Success-Based</h3>
-          <p class="text-indigo-200 text-sm mb-6">Flexible per-tonne pricing applied only upon successful credit registration and issuance.</p>
-          <ul class="space-y-3 text-sm text-indigo-100">
-            <li class="flex items-center">✓ Pay only upon issuance</li>
-            <li class="flex items-center">✓ Aligned incentives</li>
-            <li class="flex items-center">✓ Fully transparent pass-throughs</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. Case Studies / Success Stories Section -->
-  <section class="py-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Case Studies </h2>
-        <p class="mt-4 text-lg text-gray-600">Proven results through consolidated verification and streamlined protocols.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 max-w-4xl mx-auto">
-        <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
-          <div class="inline-block px-3 py-1 bg-green-100 text-green-800 text-xs font-semibold rounded-full mb-4">Forestry</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">Regional Forestry Project</h3>
-          <p class="text-gray-600 text-sm mb-4">Monetized over 15,000 tCO2e by consolidating smallholder land parcels into a single verification stream.</p>
-          <div class="text-indigo-600 font-semibold text-sm">Result: 15,000+ tCO2e Monetized</div>
-        </div>
-        <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm">
-          <div class="inline-block px-3 py-1 bg-blue-100 text-blue-800 text-xs font-semibold rounded-full mb-4">Industrial</div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">Industrial Efficiency Drive</h3>
-          <p class="text-gray-600 text-sm mb-4">Registered 19,000 tCO2e across commercial infrastructure projects under streamlined CDM protocols.</p>
-          <div class="text-indigo-600 font-semibold text-sm">Result: 19,000 tCO2e Registered</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Hero Metric & Live KPIs Section -->
-  <section class="py-16 bg-gray-900 text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold sm:text-4xl"> Live Progress </h2>
-        <p class="mt-4 text-lg text-gray-400">Monetized 34,000 tCO2e across 22,000 contracts.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-6 sm:grid-cols-3 max-w-5xl mx-auto">
-        <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 text-center">
-          <div class="text-4xl font-extrabold text-indigo-400 mb-2">22,000</div>
-          <div class="text-gray-300 font-medium">Signed Contracts</div>
-        </div>
-        <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 text-center">
-          <div class="text-4xl font-extrabold text-green-400 mb-2">34,000</div>
-          <div class="text-gray-300 font-medium">Reduced tCO2e</div>
-        </div>
-        <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 text-center">
-          <div class="text-2xl font-bold text-amber-400 mb-2">Tracked per transaction</div>
-          <div class="text-gray-300 font-medium">Saved Rupees per Confirmation</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. Timeline  Section -->
-  <section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Timeline </h2>
-        <p class="mt-4 text-lg text-gray-600">A clear roadmap from initial screening to ongoing market placement.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-6 md:grid-cols-4">
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-indigo-600 font-bold mb-2">Month 1</div>
-          <h3 class="font-semibold text-gray-900 mb-1">Intake & Screening</h3>
-          <p class="text-gray-600 text-sm">Initial intake, screening, and conversion pathway proposal.</p>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-indigo-600 font-bold mb-2">Months 2–3</div>
-          <h3 class="font-semibold text-gray-900 mb-1">Baseline & MRV</h3>
-          <p class="text-gray-600 text-sm">Data collection, baseline estimation, and MRV framework setup.</p>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-indigo-600 font-bold mb-2">Months 4–5</div>
-          <h3 class="font-semibold text-gray-900 mb-1">Audit & Registration</h3>
-          <p class="text-gray-600 text-sm">Third-party VVB audit and official project registration.</p>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-indigo-600 font-bold mb-2">Month 6+</div>
-          <h3 class="font-semibold text-gray-900 mb-1">Issuance & Trading</h3>
-          <p class="text-gray-600 text-sm">Credit issuance, ongoing monitoring, and market placement.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Standards & Frameworks Section -->
-  <section class="py-16 bg-gray-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Standards & Frameworks</h2>
-        <p class="mt-4 text-lg text-gray-600">Aligned with leading global carbon standards and environmental protocols.</p>
-      </div>
-      <div class="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6 text-center">
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 font-medium text-gray-800">GHG Protocol</div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 font-medium text-gray-800">CDM</div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 font-medium text-gray-800">GRI</div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 font-medium text-gray-800">SBTi</div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 font-medium text-gray-800">CBAM</div>
-        <div class="bg-white p-4 rounded-lg shadow-sm border border-gray-100 font-medium text-gray-800">Net-Zero / Green</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. Risk Management & Compliance Assurances Section -->
-  <section class="py-16 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Risk Management & Compliance Assurances</h2>
-        <p class="mt-4 text-lg text-gray-600">Ensuring audit readiness and protecting project developers against market and regulatory risks.</p>
-      </div>
-      <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-indigo-600 font-semibold mb-2">Compliance</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Regulatory Compliance</h3>
-          <p class="text-gray-600 text-sm">Continuous monitoring of global standards (CBAM, SBTi, GHG Protocol) to ensure full audit alignment.</p>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-indigo-600 font-semibold mb-2">Accuracy</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Data Verification</h3>
-          <p class="text-gray-600 text-sm">Rigorous multi-layer MRV process to eliminate double-counting and tracking gaps.</p>
-        </div>
-        <div class="bg-gray-50 p-6 rounded-xl border border-gray-100">
-          <div class="text-indigo-600 font-semibold mb-2">Security</div>
-          <h3 class="font-bold text-gray-900 text-lg mb-2">Market Risk Mitigation</h3>
-          <p class="text-gray-600 text-sm">Flexible pricing models that protect project developers against carbon credit price volatility.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11. Frequently Asked Questions (FAQs) Section -->
-  <section class="py-16 bg-gray-50">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl">Frequently Asked Questions</h2>
-        <p class="mt-4 text-lg text-gray-600">Got questions? We have answers.</p>
-      </div>
-      <div class="space-y-6">
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-          <h3 class="font-bold text-gray-900 text-base mb-2">How long does the audit process take?</h3>
-          <p class="text-gray-600 text-sm">Typically between 4 to 8 weeks depending on project scope and documentation readiness.</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-          <h3 class="font-bold text-gray-900 text-base mb-2">Are there any upfront fees?</h3>
-          <p class="text-gray-600 text-sm">No, our initial screening and intake are completely free, with pricing tied to credit registration and issuance.</p>
-        </div>
-        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-          <h3 class="font-bold text-gray-900 text-base mb-2">Which carbon standards do you support?</h3>
-          <p class="text-gray-600 text-sm">We support major global frameworks including GHG Protocol, CDM, GRI, SBTi, and CBAM.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 12. Get Started Today (CTA) Section with Interactive Modal Trigger -->
-  <section id="contact" class="py-20 bg-indigo-900 text-white text-center">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-3xl font-extrabold sm:text-4xl mb-4">Get Started Today</h2>
-      <p class="text-lg text-indigo-200 mb-8 max-w-2xl mx-auto">Ready to turn your low-carbon initiatives into verified carbon credits? Submit your project details for a free initial intake and carbon potential screening.</p>
-      <button onclick="openModal()" class="inline-block bg-white text-indigo-900 font-semibold px-8 py-3 rounded-lg shadow-md hover:bg-indigo-50 transition duration-150 cursor-pointer">Submit Project Details</button>
-    </div>
-  </section>
-
-  <!-- Interactive Project Submission Modal -->
-  <div id="projectModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-lg w-full p-8 shadow-2xl relative text-left">
-      <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 font-bold text-xl">&times;</button>
-      <h3 class="text-2xl font-extrabold text-gray-900 mb-2">Free Initial Intake & Screening</h3>
-      <p class="text-sm text-gray-600 mb-6">Enter your project details below to receive your tailored conversion pathway.</p>
-      
-      <form id="projectForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+<!-- 3. Your Environmental Asset Portfolio (Step 1 complimentary) -->
+<section aria-labelledby="h-s3">
+  <div class="wrap">
+    <h2 id="h-s3">Your Environmental Asset <em>Portfolio</em></h2>
+    <p class="lead">Step 1 is complimentary. Share basic information and receive your preliminary portfolio.</p>
+    <div class="grid g2" style="grid-template-columns:minmax(0,1fr)">
+      <div class="grid" style="gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start">
         <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Project Name</label>
-          <input type="text" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none" placeholder="e.g. Regional Forestry Initiative">
+          <span class="tag" style="margin-bottom:10px">Step 1 (Complimentary)</span>
+          <ol class="steps"><li>Submit Basic Information</li><li>Receive Your Environmental Asset Portfolio</li><li>Review &amp; Decide Your Next Step</li></ol>
         </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Sector</label>
-          <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none">
-            <option>Energy</option>
-            <option>Water</option>
-            <option>Waste</option>
-            <option>Forestry</option>
-          </select>
+        <div class="pf" style="grid-column:span 1">
+          <h3>YOUR ENVIRONMENTAL ASSET PORTFOLIO</h3>
+          <div class="body">
+            <div class="idrow"><div>Portfolio ID <small class="note">(sample)</small><br><b>ECF-2026-000123</b></div><div>Portfolio Status<br><b>Preliminary Portfolio Created</b></div></div>
+            <p style="font-weight:800;color:var(--g8);margin:0 0 8px">LOW-CARBON &amp; NATURE-BASED ACTIONS</p>
+            <ul class="chips"><li>☀️ Solar</li><li>⚡ Energy Efficiency</li><li>💧 Water</li><li>♻️ Waste</li><li>🌳 Trees &amp; Biodiversity</li><li>🔥 Waste Heat Recovery</li><li>🚗 Electric Mobility</li><li>🏭 Process Improvements</li><li>➕ Future Environmental Assets</li></ul>
+            <p style="font-weight:800;color:var(--g8);margin:10px 0 8px">INITIAL PORTFOLIO SUMMARY</p>
+            <ul class="chips" style="margin:0"><li>Environmental Actions Organized</li><li>Asset Categories Identified</li><li>Portfolio ID Generated</li><li>Professional Assessment Recommended</li></ul>
+          </div>
         </div>
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
-          <input type="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-600 focus:outline-none" placeholder="info@earthcarbon.org">
-        </div>
-        <button type="submit" class="w-full bg-indigo-900 text-white font-semibold py-3 rounded-lg hover:bg-indigo-800 transition duration-150">Submit for Free Screening</button>
-      </form>
-      <div id="formSuccess" class="hidden text-center py-6">
-        <div class="text-green-600 font-bold text-xl mb-2">✓ Submission Successful!</div>
-        <p class="text-sm text-gray-600">Thank you. Our team will review your project details and contact you shortly.</p>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- 13. Footer Section -->
-  <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-        <div>
-          <h3 class="text-white font-bold text-lg mb-3">Earth Carbon Foundation</h3>
-          <p class="text-sm text-gray-400">CIN: U85300GJ2019NPL106818<br>Promoting global self-reliance under a shared resource framework ("One Earth, One Family").</p>
-        </div>
-        <div>
-          <h3 class="text-white font-bold text-lg mb-3">Calculators & Portals</h3>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#" class="hover:text-white transition">Carbon Footprint Calculator</a></li>
-            <li><a href="#" class="hover:text-white transition">Program Capacity Calculator</a></li>
-            <li><a href="#" class="hover:text-white transition">Credit Issuance Portal</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-white font-bold text-lg mb-3">Connect</h3>
-          <ul class="space-y-2 text-sm">
-            <li><a href="#" class="hover:text-white transition">Social Media Channels</a></li>
-            <li><a href="#" class="hover:text-white transition">Contact Information</a></li>
-            <li><a href="mailto:info@earthcarbon.org" class="hover:text-white transition">info@earthcarbon.org</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-gray-800 pt-6 text-center text-xs text-gray-500">
-        &copy; 2026 Earth Carbon Foundation. All rights reserved.
-      </div>
+<!-- 4. Professional Environmental Asset Development -->
+<section class="alt" aria-labelledby="h-s4">
+  <div class="wrap" style="max-width:760px">
+    <h2 id="h-s4">Professional <em>Environmental Asset Development</em></h2>
+    <ul class="checks">
+      <li>⚖️ Natural Resource Balance Sheet™</li><li>📊 Environmental Asset Dashboard</li><li>☁️ Estimated tCO₂e Potential</li><li>🎯 Resource Self-Reliance %</li>
+      <li>🧭 Net Zero Baseline</li><li>📋 Environmental Asset Register</li><li>🛣️ Development Roadmap</li><li>🛡️ Registry Readiness Assessment</li>
+    </ul>
+    <div class="outcome"><span class="tag" style="margin-bottom:8px">Outcome</span><br>One Verified Environmental Asset Portfolio Ready for Long-Term Development</div>
+  </div>
+</section>
+
+<!-- 5. I now know -->
+<section aria-labelledby="h-s5">
+  <div class="wrap know">
+    <h2 id="h-s5">I NOW <em>KNOW:</em></h2>
+    <p class="lead">Professional assessment gives me clarity, confidence and a clear path forward.</p>
+    <div class="grid g2">
+      <div class="card"><h3>☁️ My estimated tCO₂e reduction potential</h3><p>Understand the potential annual emissions reduction from my environmental actions.</p></div>
+      <div class="card"><h3>📜 My indicative CER opportunity</h3><p>See the indicative carbon credit (CER) potential available from my portfolio.</p></div>
+      <div class="card"><h3>₹ My environmental asset value</h3><p>Know the value of my environmental assets based on their performance and potential.</p></div>
+      <div class="card"><h3>🎯 My Net Zero baseline</h3><p>Establish a clear baseline to measure progress towards my Net Zero goals.</p></div>
+      <div class="card"><h3>🧭 My self-reliance score</h3><p>Know my resource self-reliance percentage for energy, water, waste and more.</p></div>
+      <div class="card"><h3>🛡️ Whether my portfolio is suitable for registry development</h3><p>Get clarity on the eligibility and suitability of my portfolio for registry-based programs.</p></div>
     </div>
-  </footer>
+    <div class="card" style="margin-top:14px"><h3>📋 What is required to proceed</h3><p>Receive a clear list of requirements, documentation and next steps to move forward with confidence.</p></div>
+    <div class="banner">Clarity today. Stronger impact tomorrow.<small>Make informed decisions. Maximize your environmental impact.</small></div>
+  </div>
+</section>
 
-  <!-- Interactive Modal JavaScript -->
-  <script>
-    const modal = document.getElementById('projectModal');
-    const form = document.getElementById('projectForm');
-    const successDiv = document.getElementById('formSuccess');
+<!-- 5c. Development journey (mockup: environment_asset_journey.png) -->
+<section class="alt" aria-labelledby="h-j">
+  <div class="wrap" style="max-width:860px">
+    <h2 id="h-j">Your <em>Development Journey</em></h2>
+    <div class="phase p1"><h3>PHASE 1 (COMPLIMENTARY)</h3><p style="margin:0 0 8px;font-weight:700">Environmental Asset Portfolio</p><ul><li>Portfolio ID</li><li>Initial Asset Portfolio</li><li>Basic Assessment</li><li>Recommendation</li></ul></div>
+    <div class="phase p2"><h3>PHASE 2 (PROFESSIONAL DEVELOPMENT)</h3><ul><li>Natural Resource Balance Sheet™</li><li>Environmental Dashboard</li><li>Estimated tCO₂e Potential</li><li>Carbon Credit Opportunity</li><li>Environmental Asset Register</li><li>Development Roadmap</li><li>Registry Readiness</li></ul></div>
+    <div class="phase p3"><h3>PHASE 3 (REGISTRY DEVELOPMENT &amp; MONITORING)</h3><ul><li>Registry Documentation</li><li>Programme of Activities (PoA)</li><li>Registry Submission Support</li><li>Monitoring Framework</li><li>Verification Support</li><li>Issuance Support (where applicable)</li></ul></div>
+    <div class="flow"><div>One Environmental Asset Portfolio</div><i>↓</i><div>One Structured Development Process</div><i>↓</i><div>One Long-Term Development Partner</div></div>
+    <div class="consult" style="margin-top:18px"><h3>Schedule Your Development Consultation</h3><p style="margin:0">✉️ <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a> &nbsp;·&nbsp; 📞 <a href="tel:+919824025431">+91 9824025431</a></p></div>
+  </div>
+</section>
 
-    function openModal() {
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+<!-- 6. Why organizations choose the portfolio approach -->
+<section aria-labelledby="h-s6">
+  <div class="wrap">
+    <h2 id="h-s6">Why Organizations Choose the <em>Environmental Asset Portfolio Approach</em></h2>
+    <p class="lead">Instead of developing one environmental project at a time, we bring together multiple existing low-carbon and nature-based actions into one structured Environmental Asset Portfolio, creating a stronger foundation for long-term environmental asset development.</p>
+    <div class="grid g2">
+      <div class="card"><h3 style="color:#fff;background:#4a4a4a;margin:-18px -18px 14px;padding:12px 16px;border-radius:var(--r) var(--r) 0 0">TRADITIONAL APPROACH</h3>
+        <ul class="chips"><li>☀️ Solar Project → Carbon Project → Ends</li><li>💧 Water Project → Separate Study → Ends</li><li>♻️ Waste Project → Separate Consultant → Ends</li></ul>
+        <p style="font-weight:800;margin:10px 0 6px">RESULT</p>
+        <ul class="x" style="margin:0;padding-left:20px"><li>Separate Projects</li><li>Separate Reports</li><li>Separate Costs</li><li>Limited Scale</li></ul></div>
+      <div class="card"><h3 style="color:#fff;background:var(--g6);margin:-18px -18px 14px;padding:12px 16px;border-radius:var(--r) var(--r) 0 0">ENVIRONMENTAL ASSET PORTFOLIO APPROACH</h3>
+        <ul class="chips"><li>☀️ Solar</li><li>💧 Water</li><li>♻️ Waste</li><li>🌳 Trees</li><li>💡 Efficiency</li><li>🚗 EV Fleet</li><li>🌿 Biodiversity</li><li>➕ Future Assets</li></ul>
+        <div class="hub">ONE ENVIRONMENTAL ASSET PORTFOLIO</div>
+        <div class="flow" style="margin-top:0"><div>Continuous Development</div><i>↓</i><div>Registry Ready</div><i>↓</i><div>Long-Term Monitoring</div></div></div>
+    </div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="tile">📁 One Portfolio</div><div class="tile">💧 Multiple Environmental Assets</div><div class="tile">🤝 One Long-Term Development Partner</div>
+    </div>
+    <p class="center" style="margin:18px auto;max-width:700px"><strong>A structured Environmental Asset Portfolio</strong> reduces fragmentation, improves visibility and provides a consistent foundation for long-term environmental asset development.</p>
+    <div class="ctaband"><h3>Ready to Build Your Environmental Asset Portfolio?</h3><a class="btn js-cta" href="#register">START YOUR ENVIRONMENTAL ASSET PORTFOLIO</a><p class="note" style="margin:10px 0 0">It's quick, easy and completely complimentary.</p></div>
+  </div>
+</section>
+
+<!-- 7. Start building today -->
+<section class="alt" aria-labelledby="h-s7">
+  <div class="wrap">
+    <h2 id="h-s7">Start Building Your <em>Environmental Asset Portfolio Today</em></h2>
+    <p class="lead">Complete your organization's basic information to receive a complimentary <strong>Environmental Asset Portfolio</strong> with a unique Portfolio ID and an initial assessment of your existing low-carbon and nature-based actions.</p>
+    <div class="grid g4 steps4">
+      <div class="card"><span class="n">1</span><h3>Complete Basic Information</h3></div>
+      <div class="card"><span class="n">2</span><h3>Receive Portfolio ID</h3></div>
+      <div class="card"><span class="n">3</span><h3>Receive Environmental Asset Portfolio</h3></div>
+      <div class="card"><span class="n">4</span><h3>Review Professional Development Opportunities</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- REGISTRATION + MULTI-ACTION INTAKE -->
+<section id="register" aria-labelledby="h-reg">
+  <div class="wrap">
+    <h2 id="h-reg">Create My <em>Environmental Asset Portfolio</em></h2>
+    <p class="lead">Tell us about your organization and add every low-carbon or nature-based action you already have. It's free.</p>
+
+    <div class="formcard" id="fallbackCard" hidden>
+      <p style="margin-top:0">Our online registration is being connected. Please use our intake form for now:</p>
+      <a class="btn" id="fallbackLink" href="https://forms.gle/NLixkew5AzoEs5zF8" rel="noopener">Open the intake form</a>
+    </div>
+
+    <form class="formcard" id="regForm" novalidate>
+      <fieldset>
+        <legend>1. Your organization</legend>
+        <div class="row c2">
+          <div><label for="orgName">Name / Organisation <span class="req">*</span></label><input id="orgName" name="orgName" maxlength="120" autocomplete="organization" required><div class="err" data-err="orgName"></div></div>
+          <div><label for="orgType">Participation type <span class="req">*</span></label>
+            <select id="orgType" name="orgType" required><option value="">Select…</option><option>Individual</option><option>Family</option><option>Community/Society</option><option>Gated Community</option><option>Institution/Campus</option><option>MSME/Business</option><option>Industry/Trade Association</option><option>Municipality/Local Body</option><option>Corporate/Anchor</option></select><div class="err" data-err="orgType"></div></div>
+        </div>
+        <div class="row c3" style="margin-top:12px">
+          <div><label for="contactName">Contact person <span class="req">*</span></label><input id="contactName" name="contactName" maxlength="80" autocomplete="name" required><div class="err" data-err="contactName"></div></div>
+          <div><label for="mobile">Mobile (India) <span class="req">*</span></label><input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="14" autocomplete="tel" placeholder="10-digit number" required><div class="err" data-err="mobile"></div></div>
+          <div><label for="email">Email <span class="req">*</span></label><input id="email" name="email" type="email" maxlength="120" autocomplete="email" required><div class="err" data-err="email"></div></div>
+        </div>
+        <div class="row c3" style="margin-top:12px">
+          <div><label for="state">State <span class="req">*</span></label><input id="state" name="state" maxlength="60" autocomplete="address-level1" placeholder="e.g. Gujarat" required><div class="err" data-err="state"></div></div>
+          <div><label for="district">District</label><input id="district" name="district" maxlength="60" placeholder="e.g. Ahmedabad"><div class="err" data-err="district"></div></div>
+          <div><label for="city">City / Village / Locality <span class="req">*</span></label><input id="city" name="city" maxlength="80" autocomplete="address-level2" required><div class="err" data-err="city"></div></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. Your low-carbon &amp; nature-based actions <span class="note" style="font-weight:400">(add as many as you have, up to 10)</span></legend>
+        <div id="actions"></div>
+        <div class="err" data-err="actions"></div>
+        <button type="button" class="btn ghost" id="addAction">+ Add another action</button>
+      </fieldset>
+
+      <label class="chk"><input type="checkbox" id="consent" name="consent" required><span>I agree to create an Earth Carbon Foundation Environmental Asset Portfolio and authorize communications about it. I confirm the information is correct to the best of my knowledge. Any tCO₂e figures I enter are my own estimates.</span></label>
+      <div class="err" data-err="consent"></div>
+
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <div style="margin-top:16px"><button class="btn" type="submit" id="submitBtn">Create My Environmental Asset Portfolio →</button></div>
+      <div id="formStatus" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer CTA + mission -->
+<section style="padding-top:0">
+  <div class="wrap"><div class="ctaband"><h2 style="font-size:clamp(1.4rem,4vw,2rem)">Ready to Organize Your Environmental Assets?</h2><a class="btn js-cta" href="#register">Create My Environmental Asset Portfolio →</a><p class="note" style="margin:10px 0 0">It's free. It's simple. It's your first step towards long-term environmental impact.</p></div></div>
+</section>
+<div class="mis"><div class="wrap"><span class="tag" style="background:transparent;color:#9be37f;border-color:#2f6b4a">Our Mission</span><p>Transform <b>100 Million tCO₂e</b> of existing environmental actions into structured Environmental Asset Portfolios by 2030.</p></div></div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="grid g3">
+      <div><h3>Earth Carbon Foundation</h3><p style="color:#8fd18f;margin:0 0 8px">Building Structured Environmental Asset Portfolios</p>
+        <address style="font-style:normal">358, Saraswatinagar,<br>Azad Society Road, Ambawadi<br>Ahmedabad – 380015<br>Gujarat, India</address></div>
+      <div><h3>Contact</h3><ul><li>✉️ <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a></li><li>📞 <a href="tel:+919824025431">+91 9824025431</a></li></ul></div>
+      <div><h3>What we do</h3><ul><li>Environmental Asset Portfolio</li><li>Professional Environmental Asset Development</li><li>Registry Development &amp; Monitoring</li></ul></div>
+    </div>
+    <div class="copy">© 2026 Earth Carbon Foundation. All Rights Reserved. · Developing Environmental Asset Portfolios for Long-Term Climate Action. · CIN U85300GJ2019NPL106818</div>
+  </div>
+</footer>
+
+<script>
+/* ============ CONFIG: the only values you should need to edit ============ */
+window.ECF_CONFIG = {
+  endpoint: "https://script.google.com/macros/s/AKfycbysQfbaSX1u06jgDFSK1pqL0Hi1sg3xRgoipZc_WDfowqKDoya-XObfvYPdP5CiE-lqrg/exec",                                // Paste the Apps Script Web App URL here (see DEPLOY.md). Empty = fallback to Google Form.
+  fallbackForm: "https://forms.gle/NLixkew5AzoEs5zF8",
+  missionTarget: 100000000,
+  maxActions: 10
+};
+/* ======================================================================== */
+(function(){
+  var C = window.ECF_CONFIG;
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var fmt = function(n){return Number(n).toLocaleString("en-IN",{maximumFractionDigits:0})};
+
+  var ACTION_TYPES = [["solar","Solar"],["energy_efficiency","Energy Efficiency"],["water","Water"],["waste","Waste"],["trees_biodiversity","Trees & Biodiversity"],["waste_heat","Waste Heat Recovery"],["e_mobility","Electric Mobility"],["process_improvement","Process Improvements"],["other","Other / Future Environmental Asset"]];
+  var UNITS = [["","Unit (optional)"],["kW","kW installed"],["kWh_yr","kWh per year"],["kl_yr","kL per year"],["t_yr","tonnes per year"],["trees","trees"],["vehicles","vehicles"],["units","units"],["other","other"]];
+  var STATUSES = [["existing","Already running"],["in_progress","Under development"],["planned","Planned"]];
+
+  /* ---- fallback when no backend is connected ---- */
+  if(!C.endpoint){
+    $("#regForm").hidden = true;
+    $("#fallbackCard").hidden = false;
+    $("#fallbackLink").href = C.fallbackForm;
+  }
+
+  /* ---- KPIs from real submissions ---- */
+  function renderKpis(d){
+    ["organisations","actions","estimatedTco2e"].forEach(function(k){
+      var el = $('[data-k="'+k+'"]'); if(el && typeof d[k]==="number") el.textContent = fmt(d[k]);
+    });
+    if(typeof d.estimatedTco2e==="number"){
+      var pct = d.estimatedTco2e / (d.missionTarget||C.missionTarget) * 100;
+      $("#missionBox").hidden = false;
+      $("#missionFill").style.width = Math.min(100,pct)+"%";
+      $(".track").setAttribute("aria-valuenow", pct.toFixed(4));
+      $("#missionPct").textContent = pct.toLocaleString("en-IN",{maximumFractionDigits:4})+"% of mission target submitted";
     }
+  }
+  if(C.endpoint){
+    fetch(C.endpoint+(C.endpoint.indexOf("?")>-1?"&":"?")+"action=kpis").then(function(r){return r.json()}).then(function(d){ if(d && d.ok) renderKpis(d); }).catch(function(){ /* leave placeholders */ });
+  }
 
-    function closeModal() {
-      modal.classList.remove('flex');
-      modal.classList.add('hidden');
-      form.reset();
-      form.classList.remove('hidden');
-      successDiv.classList.add('hidden');
-    }
+  /* ---- action rows ---- */
+  var box = $("#actions"), count = 0;
+  function opts(list){return list.map(function(o){return '<option value="'+o[0]+'">'+o[1]+'</option>'}).join("")}
+  function addAction(){
+    if($$(".act",box).length >= C.maxActions) return;
+    count++;
+    var d = document.createElement("div"); d.className = "act";
+    d.innerHTML =
+      '<header><span class="t">Action</span><button type="button" class="rm" aria-label="Remove this action">Remove</button></header>'+
+      '<div class="row c2"><div><label>Action type <span class="req">*</span></label><select data-f="type"><option value="">Select…</option>'+opts(ACTION_TYPES)+'</select><div class="err" data-ferr="type"></div></div>'+
+      '<div><label>Status</label><select data-f="status">'+opts(STATUSES)+'</select></div></div>'+
+      '<div class="row c3" style="margin-top:12px"><div><label>Scale / quantity</label><input data-f="qty" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 250"><div class="err" data-ferr="qty"></div></div>'+
+      '<div><label>Unit</label><select data-f="unit">'+opts(UNITS)+'</select></div>'+
+      '<div><label>Est. tCO₂e per year <span class="note">(optional)</span></label><input data-f="est" type="number" inputmode="decimal" min="0" step="any" placeholder="your own estimate"><div class="err" data-ferr="est"></div></div></div>'+
+      '<div style="margin-top:12px"><label>Short description</label><input data-f="desc" maxlength="200" placeholder="e.g. Rooftop solar on factory building"></div>';
+    box.appendChild(d); renumber();
+    $(".rm",d).addEventListener("click",function(){ if($$(".act",box).length>1){ box.removeChild(d); renumber(); } else { d.querySelectorAll("input,select").forEach(function(x){x.value = x.tagName==="SELECT"?x.options[0].value:""}); } });
+  }
+  function renumber(){
+    $$(".act",box).forEach(function(a,i){ $(".t",a).textContent = "Action "+(i+1); });
+    $("#addAction").hidden = $$(".act",box).length >= C.maxActions;
+  }
+  $("#addAction").addEventListener("click",addAction);
+  addAction();
 
-    function handleFormSubmit(event) {
-      event.preventDefault();
-      form.classList.add('hidden');
-      successDiv.classList.remove('hidden');
-      setTimeout(() => {
-        closeModal();
-      }, 3000);
-    }
-  </script>
+  /* ---- validation (mirrors server rules; server is the authority) ---- */
+  function clean(s){return String(s||"").replace(/\s+/g," ").trim()}
+  function normMobile(m){var d=String(m||"").replace(/[\s\-()]/g,""); d=d.replace(/^\+?91/,"").replace(/^0/,""); return d}
+  function collect(){
+    var acts = $$(".act",box).map(function(a){
+      var g=function(f){return $('[data-f="'+f+'"]',a).value};
+      return {type:g("type"),status:g("status"),qty:g("qty"),unit:g("unit"),est:g("est"),desc:clean(g("desc"))};
+    });
+    return {
+      orgName:clean($("#orgName").value), orgType:$("#orgType").value, contactName:clean($("#contactName").value),
+      mobile:normMobile($("#mobile").value), email:clean($("#email").value).toLowerCase(),
+      state:clean($("#state").value), district:clean($("#district").value), city:clean($("#city").value),
+      consent:$("#consent").checked, website:$("#website").value, actions:acts
+    };
+  }
+  function validate(p){
+    var e={}, r=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if(p.orgName.length<2) e.orgName="Enter your name or organisation.";
+    if(!p.orgType) e.orgType="Select a participation type.";
+    if(p.contactName.length<2) e.contactName="Enter a contact person.";
+    if(!/^[6-9]\d{9}$/.test(p.mobile)) e.mobile="Enter a valid 10-digit Indian mobile number.";
+    if(!r.test(p.email)) e.email="Enter a valid email address.";
+    if(p.state.length<2) e.state="Enter your state.";
+    if(p.city.length<2) e.city="Enter your city, village or locality.";
+    if(!p.consent) e.consent="Please accept to continue.";
+    var ae=[];
+    p.actions.forEach(function(a,i){
+      var x={};
+      if(!a.type) x.type="Select an action type.";
+      if(a.qty!=="" && !(Number(a.qty)>=0)) x.qty="Enter a number, 0 or more.";
+      if(a.est!=="" && !(Number(a.est)>=0)) x.est="Enter a number, 0 or more.";
+      ae[i]=x;
+    });
+    if(ae.some(function(x){return x && Object.keys(x).length})) e.actions=ae;
+    return e;
+  }
+  function showErrors(e){
+    $$("[data-err]").forEach(function(n){ var k=n.getAttribute("data-err"); n.textContent = (typeof e[k]==="string")?e[k]:(k==="actions"&&e.actions&&!Array.isArray(e.actions)?e.actions:""); var inp=document.getElementById(k); if(inp) inp.setAttribute("aria-invalid", typeof e[k]==="string"?"true":"false"); });
+    $$(".act",box).forEach(function(a,i){ var ae=(Array.isArray(e.actions)&&e.actions[i])||{}; $$("[data-ferr]",a).forEach(function(n){ n.textContent = ae[n.getAttribute("data-ferr")]||""; }); });
+    var first = $('[aria-invalid="true"]') || $$("[data-ferr]").filter(function(n){return n.textContent})[0];
+    if(first && first.scrollIntoView){ first.scrollIntoView({block:"center"}); if(first.focus) first.focus(); }
+  }
 
+  /* clear a field's error as soon as the user edits or corrects it */
+  function clearErr(ev){
+    var t=ev.target; if(!t||!t.closest) return;
+    if(t.id){ var m=document.querySelector('[data-err="'+t.id+'"]'); if(m) m.textContent=""; t.removeAttribute("aria-invalid"); }
+    var f=t.getAttribute&&t.getAttribute("data-f"); if(f){ var a=t.closest(".act"); var n=a&&a.querySelector('[data-ferr="'+f+'"]'); if(n) n.textContent=""; }
+    var s=document.getElementById("formStatus"); if(s&&s.className==="status bad"){ s.className=""; s.textContent=""; }
+  }
+  $("#regForm").addEventListener("input",clearErr);
+  $("#regForm").addEventListener("change",clearErr);
+
+  /* ---- submit (idempotent; double-click safe) ---- */
+  function key(){
+    try{ var k=sessionStorage.getItem("ecf_idem"); if(!k){ k=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2); sessionStorage.setItem("ecf_idem",k);} return k; }
+    catch(_){ window.__ecfk = window.__ecfk || (String(Date.now())+Math.random().toString(16).slice(2)); return window.__ecfk; }
+  }
+  var busy=false, st=$("#formStatus");
+  $("#regForm").addEventListener("submit",function(ev){
+    ev.preventDefault(); if(busy) return;
+    var p=collect(), e=validate(p); showErrors(e);
+    if(Object.keys(e).length){ st.className="status bad"; st.textContent="Please fix the highlighted fields."; return; }
+    p.idempotencyKey = key();
+    busy=true; var b=$("#submitBtn"); b.disabled=true; b.textContent="Submitting…"; st.className=""; st.textContent="";
+    fetch(C.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})
+      .then(function(r){return r.json()})
+      .then(function(d){
+        if(d && d.ok){
+          try{sessionStorage.removeItem("ecf_idem")}catch(_){}
+          $("#regForm").hidden = true;
+          var s=document.createElement("div"); s.className="formcard status ok"; s.setAttribute("role","status");
+          s.innerHTML='<p style="margin-top:0">✓ '+(d.duplicate?"We already have this submission.":"Your preliminary Environmental Asset Portfolio has been created.")+'</p><p class="note" style="margin:0">Your Portfolio ID</p><p class="pid"></p><p style="margin-bottom:0">Please save this ID. Our team will contact you at the email and mobile number you provided.</p>';
+          $(".pid",s).textContent = d.portfolioId || "";
+          $("#regForm").parentNode.appendChild(s); s.scrollIntoView({block:"center"});
+        } else {
+          if(d && d.errors) showErrors(d.errors);
+          throw new Error((d && d.message) || "Submission was not accepted.");
+        }
+      })
+      .catch(function(err){
+        st.className="status bad";
+        st.textContent = "We could not submit your details just now. Nothing was lost on this page, so please try again in a minute"+(C.fallbackForm?" or use our backup intake form: "+C.fallbackForm:"")+".";
+        b.disabled=false; b.textContent="Create My Environmental Asset Portfolio →"; busy=false;
+      });
+  });
+})();
+</script>
 </body>
 </html>
