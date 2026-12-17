@@ -79,6 +79,8 @@ hr.brk.m{margin:20px 0}
 /* inset, tags, grid */
 .inset{padding:15px;margin:25px 0;border-left:10px solid var(--border);clear:both}
 .inset>:last-child{margin-bottom:0}
+@media print{body{display:none!important}}
+.inset.prev{margin:0 0 20px;padding:10px 15px}
 .inset.blue{border-left-color:var(--link)}
 .inset.green{border-left-color:var(--green)}
 .tag{display:inline-block;padding:5px 8px 4px;font-size:16px;line-height:1;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:#d2e2f1;color:#144e81;margin-bottom:10px}
@@ -195,13 +197,13 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
 <div class="cols c3" id="kpis" aria-live="polite">
   <div class="kpi"><p class="kpi-n" data-k="organisations">—</p><span class="kpi-l">Organisations registered</span></div>
   <div class="kpi"><p class="kpi-n" data-k="actions">—</p><span class="kpi-l">Low-carbon actions submitted</span></div>
-  <div class="kpi"><p class="kpi-n" data-k="estimatedTco2e">—</p><span class="kpi-l">tCO₂e estimated by participants</span></div>
+  <div class="kpi"><p class="kpi-n" data-k="estimatedTco2e">—</p><span class="kpi-l">indicative tCO₂e per year</span></div>
 </div>
 <div id="missionBox" hidden>
   <div class="track" role="progressbar" aria-label="Progress towards 100 Million tCO2e" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="missionFill"></i></div>
   <p class="small sec" style="margin-bottom:0"><span id="missionPct"></span>. Target: 100 Million tCO₂e by 2030.</p>
 </div>
-<p class="small sec" style="margin-top:15px">Figures are counted from submissions on this site. Estimates are entered by participants and have not yet been professionally verified.</p>
+<p class="small sec" style="margin-top:15px">Figures are counted from submissions on this site. tCO₂e is an indicative estimate calculated from the quantities entered. The registry confirms the exact value after it reviews details such as installation date and validity.</p>
 
 <!-- 2. Why actions deliver less than expected -->
 <hr class="brk">
@@ -364,6 +366,7 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
   <fieldset>
     <legend class="m">2. Your low-carbon and nature-based actions</legend>
     <span class="hint">Add every action you have, up to 10. You can add more later.</span>
+    <div class="inset blue"><p class="small"><strong>Indicative estimate.</strong> We calculate tCO₂e for you from the quantity and unit, and show it when you submit your portfolio. The value is indicative. The registry determines the exact value after it reviews details such as installation date, validity and supporting evidence.</p></div>
     <div class="fg" id="actionsGroup"><span class="error-message" id="actions-e" data-err="actions"></span>
       <div id="actions"></div></div>
     <button type="button" class="btn sec2" id="addAction">Add another action</button>
@@ -377,7 +380,8 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
 
   <div class="hp" aria-hidden="true"><label>Leave this empty<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
 
-  <button class="btn" type="submit" id="submitBtn">Create my Environmental Asset Portfolio</button>
+  <p class="small sec" id="privacy">We use your details only to prepare your portfolio and to contact you about it. We do not sell or publish your personal details. Only totals are shown on this site.</p>
+    <button class="btn" type="submit" id="submitBtn">Create my Environmental Asset Portfolio</button>
 </form>
 
 <!-- Mission statement -->
@@ -450,15 +454,26 @@ window.ECF_CONFIG = {
       '<div class="hd"><h3 class="s t" style="margin:0">Action</h3><button type="button" class="linkbtn rm">Remove<span class="vh"> this action</span></button></div>'+
       row("Action type","type",'<select class="input w30" data-f="type"><option value="">Select</option>'+opts(ACTION_TYPES)+'</select>')+
       row("Status","status",'<select class="input w30" data-f="status">'+opts(STATUSES)+'</select>')+
-      row("Scale or quantity <span class=\"sec\">(optional)</span>","qty",'<input class="input w10" data-f="qty" type="number" inputmode="decimal" min="0" step="any">')+
-      row("Unit <span class=\"sec\">(optional)</span>","unit",'<select class="input w20" data-f="unit">'+opts(UNITS)+'</select>')+
-      row("Estimated tCO₂e per year <span class=\"sec\">(optional)</span>","est",'<input class="input w10" data-f="est" type="number" inputmode="decimal" min="0" step="any">',"Your own estimate. It will not be treated as verified.")+
+      row("Scale or quantity","qty",'<input class="input w10" data-f="qty" type="number" inputmode="decimal" min="0" step="any">',"For solar, the installed capacity in kW. For trees, the number of trees. For energy efficiency, the kWh saved per year.")+
+      row("Unit","unit",'<select class="input w20" data-f="unit">'+opts(UNITS)+'</select>')+
+      '<div class="inset prev" aria-live="polite"><p class="small" style="margin:0" data-prev></p></div>'+
       row("Short description <span class=\"sec\">(optional)</span>","desc",'<input class="input w30" data-f="desc" maxlength="200">');
     box.appendChild(d); renumber();
+    d.addEventListener("input",function(){upd(d)}); d.addEventListener("change",function(){upd(d)}); upd(d);
     $(".rm",d).addEventListener("click",function(){
       if($$(".act",box).length>1){ box.removeChild(d); renumber(); }
-      else { $$("input,select",d).forEach(function(x){x.value = x.tagName==="SELECT"?x.options[0].value:""}); }
+      else { $$("input,select",d).forEach(function(x){x.value = x.tagName==="SELECT"?x.options[0].value:""}); upd(d); }
     });
+  }
+  /* ---- indicative estimate (preview only; the server calculates the stored value) ---- */
+  var UNITS_FOR = {solar:["kW","kWh_yr"], energy_efficiency:["kWh_yr"], trees_biodiversity:["trees"]};
+  function upd(a){
+    var g=function(f){return $('[data-f="'+f+'"]',a)};
+    var type=g("type").value, us=g("unit"), allowed=UNITS_FOR[type];
+    Array.prototype.forEach.call(us.options,function(o){ o.hidden = !!(allowed && o.value && allowed.indexOf(o.value)<0); o.disabled = o.hidden; });
+    if(allowed && allowed.indexOf(us.value)<0) us.value = allowed.length===1 ? allowed[0] : "";
+    var p=$("[data-prev]",a);
+    p.textContent = (type && !UNITS_FOR[type]) ? "The registry will assess the tCO₂e for this type of action once it has your details." : "Your indicative tCO₂e will be shown after you submit your portfolio.";
   }
   function renumber(){
     $$(".act",box).forEach(function(a,i){
@@ -477,7 +492,7 @@ window.ECF_CONFIG = {
   function collect(){
     var acts = $$(".act",box).map(function(a){
       var g=function(f){return $('[data-f="'+f+'"]',a).value};
-      return {type:g("type"),status:g("status"),qty:g("qty"),unit:g("unit"),est:g("est"),desc:clean(g("desc"))};
+      return {type:g("type"),status:g("status"),qty:g("qty"),unit:g("unit"),desc:clean(g("desc"))};
     });
     return {
       orgName:clean($("#orgName").value), orgType:$("#orgType").value, contactName:clean($("#contactName").value),
@@ -501,7 +516,6 @@ window.ECF_CONFIG = {
       var x={};
       if(!a.type) x.type="Select an action type";
       if(a.qty!=="" && !(Number(a.qty)>=0)) x.qty="Scale or quantity must be a number, 0 or more";
-      if(a.est!=="" && !(Number(a.est)>=0)) x.est="Estimated tCO₂e must be a number, 0 or more";
       ae[i]=x;
     });
     if(ae.some(function(x){return x && Object.keys(x).length})) e.actions=ae;
@@ -585,11 +599,12 @@ window.ECF_CONFIG = {
           $("#regForm").hidden = true;
           var s=document.createElement("div"); s.setAttribute("role","status"); s.tabIndex=-1;
           s.innerHTML='<div class="panel"><h2 class="l"></h2><div class="body">Your Portfolio ID<strong class="pid"></strong></div></div>'+
-            '<p>Please save this ID. Our team will contact you at the email address and mobile number you provided.</p>'+
+            '<p class="est-line"></p><p>Please save this ID. Our team will contact you at the email address and mobile number you provided.</p>'+
             '<h3 class="m">What happens next</h3><ol><li>We review your submitted actions.</li><li>We contact you with your preliminary Environmental Asset Portfolio.</li><li>You review and decide your next step.</li></ol>'+
             '<button type="button" class="btn sec2" id="againBtn">Submit another portfolio</button>';
           $("h2",s).textContent = d.duplicate ? "We already have this submission" : "Portfolio created";
           $(".pid",s).textContent = d.portfolioId || "";
+          var el=$(".est-line",s); if(typeof d.estimatedTco2e==="number" && d.estimatedTco2e>0) el.textContent="Indicative estimate for your portfolio: about "+d.estimatedTco2e.toLocaleString("en-IN")+" tCO₂e per year. This is not a verified figure. The registry confirms the exact value after it reviews details such as installation date and validity."; else el.hidden=true;
           $("#regForm").parentNode.insertBefore(s,$("#regForm").nextSibling);
           s.scrollIntoView({block:"start"}); s.focus();
           $("#againBtn",s).addEventListener("click",function(){
