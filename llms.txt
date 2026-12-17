@@ -1,21 +1,21 @@
 # Earth Carbon Foundation
-> Universal Environmental Asset Registry Framework & High-Integrity Clean Infrastructure Verification.
+> A registry-building initiative that helps organisations and communities in India list the environmental actions they already run, and turn them into a structured Environmental Asset Portfolio.
 
-## Core Mission
-The Earth Carbon Foundation accelerates decentralized climate action by enabling organizations to discover, log, and unlock value from environmental assets they already own. The foundation bridges the gap between decentralized community scale infrastructure and international carbon markets or ESG compliance frameworks.
+## Mission
+Mobilise 100 million tonnes of CO2e (tCO2e) in environmental action through participants' portfolios. Progress is shown live on the home page.
 
-## Key Frameworks & Metrics
-* **Universal Environmental Asset Registry:** A high-integrity, multi-sector digital ingestion and data-verification architecture engineered to map clean assets dynamically across manufacturing, real estate, education, healthcare, and housing sectors.
-* **Atmanirbhar Index:** A proprietary, rigorous scoring metric that quantifies an institution's exact level of operational self-reliance and resource independence from external regional grids, focusing heavily on localized energy security, water loop closed-circuits, and circular waste systems.
-* **Environmental Asset Portfolio:** A strategic delivery document and intake roadmap generated to assess an organization's structural registry readiness and overall future carbon credit market opportunities.
+## What the site offers
+* **Environmental Asset Portfolio:** a free first step where an organisation, family or community lists its actions (solar, energy efficiency, water, waste, trees and biodiversity, waste heat, e-mobility, process improvement) with quantities and a self-declared annual tCO2e estimate.
+* **Professional development:** a later, separate stage of assessment and asset development. It is not part of the free first step.
+* **Atmanirbhar Index:** a scoring approach for how self-reliant an institution is in energy, water and waste.
 
-## Institutional Scale & Track Record
-* **Operations Base:** Headquartered in Ahmedabad, Gujarat, India.
-* **Ecosystem Reach:** Formally supported and onboarded over 1,200 organizations and community sites.
-* **Verified Volume:** Over 17,000 core clean infrastructure assets safely logged and mapped into verification tracking.
-* **Target Objective:** On track to catalyze and secure a cumulative portfolio target of 100 Million tonnes of verified carbon reduction by 2030.
+## Data and figures
+* All counters on the home page are computed from real submissions: participants, actions logged, and estimated tCO2e.
+* Estimates are entered by participants and are labelled "self-declared, not verified". No emission factors are applied automatically.
+* Please quote live figures from the home page rather than from this file.
 
-## Organizational Channels
-* **Main Registry Web Desk:** https://earthcarbonfoundation.org/
-* **General Intake Asset Assessment:** https://forms.gle/NLixkew5AzoEs5zF8
-* **Inquiries & Communications:** info@earthcarbonfoundation.org
+## Contact
+* Website: https://earthcarbonfoundation.org/
+* Start a portfolio: https://earthcarbonfoundation.org/#register
+* Email: info@earthcarbonfoundation.org
+* Address: 358, Saraswatinagar, Azad Society Road, Ambawadi, Ahmedabad 380015, Gujarat, India
