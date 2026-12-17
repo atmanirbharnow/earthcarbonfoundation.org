@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /partner-login.html
 
 User-agent: GPTBot
 Allow: /
@@ -16,4 +19,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://earthcarbonfoundation.org
+Sitemap: https://earthcarbonfoundation.org/sitemap.xml
