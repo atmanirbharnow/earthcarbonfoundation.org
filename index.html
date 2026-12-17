@@ -507,8 +507,21 @@ window.ECF_CONFIG = {
           try{sessionStorage.removeItem("ecf_idem")}catch(_){}
           $("#regForm").hidden = true;
           var s=document.createElement("div"); s.className="formcard status ok"; s.setAttribute("role","status");
-          s.innerHTML='<p style="margin-top:0">✓ '+(d.duplicate?"We already have this submission.":"Your preliminary Environmental Asset Portfolio has been created.")+'</p><p class="note" style="margin:0">Your Portfolio ID</p><p class="pid"></p><p style="margin-bottom:0">Please save this ID. Our team will contact you at the email and mobile number you provided.</p>';
+          s.innerHTML='<p style="margin-top:0">✓ '+(d.duplicate?"We already have this submission.":"Your preliminary Environmental Asset Portfolio has been created.")+'</p><p class="note" style="margin:0">Your Portfolio ID</p><p class="pid"></p><p style="margin-bottom:0">Please save this ID. Our team will contact you at the email and mobile number you provided.</p><p style="margin:14px 0 0"><button type="button" class="btn ghost" id="againBtn">Submit another portfolio</button></p>';
           $(".pid",s).textContent = d.portfolioId || "";
+          $("#againBtn",s).addEventListener("click",function(){
+            s.parentNode.removeChild(s);
+            $("#regForm").reset();
+            $$(".act",box).forEach(function(a){box.removeChild(a)});
+            addAction();
+            $$("[data-err],[data-ferr]").forEach(function(n){n.textContent=""});
+            $$("[aria-invalid]").forEach(function(n){n.removeAttribute("aria-invalid")});
+            st.className=""; st.textContent="";
+            var sb=$("#submitBtn"); sb.disabled=false; sb.textContent="Create My Environmental Asset Portfolio →";
+            busy=false;
+            $("#regForm").hidden=false;
+            $("#regForm").scrollIntoView({block:"start"});
+          });
           $("#regForm").parentNode.appendChild(s); s.scrollIntoView({block:"center"});
         } else {
           if(d && d.errors) showErrors(d.errors);
