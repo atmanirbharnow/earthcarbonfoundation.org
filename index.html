@@ -604,7 +604,7 @@ window.ECF_CONFIG = {
             '<button type="button" class="btn sec2" id="againBtn">Submit another portfolio</button>';
           $("h2",s).textContent = d.duplicate ? "We already have this submission" : "Portfolio created";
           $(".pid",s).textContent = d.portfolioId || "";
-          var el=$(".est-line",s); if(typeof d.estimatedTco2e==="number" && d.estimatedTco2e>0) el.textContent="Indicative estimate for your portfolio: about "+d.estimatedTco2e.toLocaleString("en-IN")+" tCO₂e per year. This is not a verified figure. The registry confirms the exact value after it reviews details such as installation date and validity."; else el.hidden=true;
+          $(".est-line",s).textContent="We will email you an acknowledgement with your Portfolio ID and the indicative tCO₂e estimate for your actions. Please check your spam folder if you do not see it.";
           $("#regForm").parentNode.insertBefore(s,$("#regForm").nextSibling);
           s.scrollIntoView({block:"start"}); s.focus();
           $("#againBtn",s).addEventListener("click",function(){
