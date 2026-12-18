@@ -22,6 +22,7 @@
 html{-webkit-text-size-adjust:100%;overflow-y:scroll;scroll-behavior:smooth;scroll-padding-top:12px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:#fff;color:var(--text);font-family:Arial,sans-serif;font-size:19px;line-height:25px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+[hidden]{display:none!important}
 .vh{position:absolute!important;width:1px!important;height:1px!important;margin:0!important;padding:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;border:0!important;white-space:nowrap!important}
 .hp{position:absolute!important;left:-9999px;height:0;overflow:hidden}
 
@@ -182,6 +183,17 @@ select.input{padding-right:30px;background:#fff url("data:image/svg+xml,%3Csvg x
 .tier dd{margin:0;font-size:16px;line-height:20px}
 .tier .btn{margin:auto 0 0;width:100%}
 .tier:target{outline:3px solid var(--focus)}
+.tier .price{margin:0 0 10px;font-size:19px;line-height:25px;font-weight:700}
+.tier .price small{display:block;font-size:16px;line-height:20px;font-weight:400;color:var(--secondary)}
+.dual{margin:30px 0}
+.dual .trk{margin:0 0 20px;padding:15px;border:1px solid var(--border);border-left:10px solid var(--link);background:#fff}
+.dual .trk.t2{border-left-color:var(--green)}
+.dual .trk h4{margin:0 0 10px;font-size:19px;line-height:25px}
+.flow{list-style:none;margin:0;padding:0;counter-reset:f}
+.flow li{position:relative;margin:0;padding:8px 0 8px 34px;font-size:16px;line-height:22px;counter-increment:f}
+.flow li::before{content:counter(f);position:absolute;left:0;top:8px;width:24px;height:24px;border-radius:50%;background:var(--text);color:#fff;font-size:14px;line-height:24px;text-align:center;font-weight:700}
+.flow li+li{border-top:1px dotted var(--border)}
+.kbg .note{margin:20px 0;padding:15px;border-left:10px solid #fff;background:#1d2021}
 .kbg{padding:20px;background:var(--text);border-left:10px solid var(--link);color:#fff}
 @media(min-width:641px){.kbg{padding:40px}}
 .kbg h2,.kbg label,.kbg h3{color:#fff}
@@ -272,38 +284,71 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
 <h2 class="l" id="membership-tiers" tabindex="-1">Choose your membership tier</h2>
 <p class="lead">Six tiers, from a household passbook to export compliance. Select a tier and it is chosen for you in the form below.</p>
 <ul class="tiers">
-  <li class="tier"><span class="tag green">Tier 1</span><h3 class="m">Basic Membership + Accounting</h3>
+  <li class="tier"><span class="tag green">Tier 1</span><h3 class="m">Basic Accounting</h3>
+    <p class="price">₹500/yr <small>Individual / Farmer, plus 18% GST</small></p><p class="price">₹1,500/yr <small>Society / MSME, plus 18% GST</small></p>
     <dl><dt>Scale</dt><dd>Sub-micro and grassroots (under 50 kW or under 100 tCO₂e a year)</dd>
-    <dt>Fee model</dt><dd>Nominal entry passbook, indicatively ₹500 to ₹1,500 a year</dd>
-    <dt>What you receive</dt><dd>Digital Earth Sarathi passbook ID, a baseline log and grouping into a sub-micro cluster pool</dd></dl>
+    <dt>Fee model</dt><dd>1-year portal fee, plus 18% GST</dd>
+    <dt>What you receive</dt><dd>1-year passbook, baseline log and sub-micro cluster pooling</dd></dl>
     <button type="button" class="btn tier-pick" data-tier="Tier 1">Select Tier<span class="vh"> 1</span></button></li>
-  <li class="tier"><span class="tag">Tier 2</span><h3 class="m">Membership + Revenue Sharing</h3>
-    <dl><dt>Scale</dt><dd>Sub-micro clusters, micro (up to 5 MW), small (5 to 15 MW) and large (over 15 MW)</dd>
-    <dt>Fee model</dt><dd>Scaled cohort fee plus an indicative 80% to 90% Sarathi revenue share on realisation. Designed so members do not pay separate audit or registry costs.</dd>
-    <dt>What you receive</dt><dd>Gold Standard, Verra or CCTS cohort bundling, project design document and audit handling, payouts on realisation, and post-registry options such as SDG labels, CORSIA and Article 6, where eligible</dd></dl>
+  <li class="tier"><span class="tag">Tier 2</span><h3 class="m">Revenue Sharing</h3>
+    <p class="price">₹1,000 to ₹40,000/yr <small>by scale, plus 18% GST</small></p>
+    <dl><dt>Scale</dt><dd>Sub-micro cluster, micro (up to 5 MW), small (5 to 15 MW) and large (over 15 MW)</dd>
+    <dt>Fee model</dt><dd>₹1,000/yr Sub-Micro Cluster; ₹5,000/yr Micro up to 5 MW; ₹15,000/yr Small 5–15 MW; ₹40,000/yr Large over 15 MW (each plus 18% GST), plus an indicative 80%–90% member revenue share on net credit realisation</dd>
+    <dt>What you receive</dt><dd>Registry-ready proposal for Gold Standard, Verra or Indian CCTS cohort bundling, and payouts on net credit realisation</dd></dl>
     <button type="button" class="btn tier-pick" data-tier="Tier 2">Select Tier<span class="vh"> 2</span></button></li>
-  <li class="tier"><span class="tag">Tier 3</span><h3 class="m">Membership + Certification Readiness</h3>
-    <dl><dt>Scale</dt><dd>Institutions, campuses, green buildings and MSMEs (500 kW to 2 MW and above)</dd>
-    <dt>Fee model</dt><dd>Moderate annual fee plus an indicative 85% Sarathi revenue share</dd>
-    <dt>What you receive</dt><dd>Readiness for SEBI BRSR, carbon footprint, green building (IGBC, GRIHA or LEED) or Atmanirbhar Green certification</dd></dl>
+  <li class="tier"><span class="tag">Tier 3</span><h3 class="m">Certification Readiness</h3>
+    <p class="price">₹25,000–₹50,000/yr <small>plus 18% GST, plus 85% credit revenue share</small></p>
+    <dl><dt>Scale</dt><dd>Institutions, campuses, green buildings and MSMEs</dd>
+    <dt>Fee model</dt><dd>1-year portal fee, plus an indicative 85% credit revenue share</dd>
+    <dt>What you receive</dt><dd>Readiness for SEBI BRSR, Carbon Footprint, Green Building (IGBC, GRIHA or LEED) or Atmanirbhar Green</dd></dl>
     <button type="button" class="btn tier-pick" data-tier="Tier 3">Select Tier<span class="vh"> 3</span></button></li>
-  <li class="tier"><span class="tag">Tier 4</span><h3 class="m">Membership + Target Setting</h3>
-    <dl><dt>Scale</dt><dd>Mid-sized corporates and supply chains (2 MW to 10 MW)</dd>
-    <dt>Fee model</dt><dd>Corporate retainer plus an indicative 85% to 90% Sarathi revenue share</dd>
+  <li class="tier"><span class="tag">Tier 4</span><h3 class="m">Target Setting</h3>
+    <p class="price">₹75,000–₹1,50,000/yr <small>plus 18% GST, plus 88% credit revenue share</small></p>
+    <dl><dt>Scale</dt><dd>Mid-sized corporates and supply chains</dd>
+    <dt>Fee model</dt><dd>1-year portal fee, plus an indicative 88% credit revenue share</dd>
     <dt>What you receive</dt><dd>Roadmaps aligned to SBTi, Indian CCTS and BEE PAT, or Net Zero 2070</dd></dl>
     <button type="button" class="btn tier-pick" data-tier="Tier 4">Select Tier<span class="vh"> 4</span></button></li>
-  <li class="tier"><span class="tag">Tier 5</span><h3 class="m">Membership + Standards Alignment</h3>
-    <dl><dt>Scale</dt><dd>Large enterprises and listed entities (10 MW and above)</dd>
-    <dt>Fee model</dt><dd>Enterprise retainer plus an indicative 90% Sarathi revenue share</dd>
-    <dt>What you receive</dt><dd>Scope 1, 2 and 3 alignment across ISO 14064 and 14067, BSI PAS 2060, Indian BIS and BEE, and GRI and CDP</dd></dl>
+  <li class="tier"><span class="tag">Tier 5</span><h3 class="m">Standards Alignment</h3>
+    <p class="price">₹1,75,000–₹3,00,000/yr <small>plus 18% GST, plus 90% credit revenue share</small></p>
+    <dl><dt>Scale</dt><dd>Large enterprises and listed entities</dd>
+    <dt>Fee model</dt><dd>1-year portal fee, plus an indicative 90% credit revenue share</dd>
+    <dt>What you receive</dt><dd>Alignment to ISO 14064 and 14067, BSI PAS 2060, BIS and BEE, and GRI and CDP</dd></dl>
     <button type="button" class="btn tier-pick" data-tier="Tier 5">Select Tier<span class="vh"> 5</span></button></li>
-  <li class="tier"><span class="tag grey">Tier 6</span><h3 class="m">Membership + CBAM &amp; Regulatory Alignment</h3>
+  <li class="tier"><span class="tag grey">Tier 6</span><h3 class="m">CBAM &amp; Regulatory Alignment</h3>
+    <p class="price">₹2,50,000–₹5,00,000+/yr <small>plus 18% GST, plus 90% offset share</small></p>
     <dl><dt>Scale</dt><dd>Global exporters (all capacities)</dd>
-    <dt>Fee model</dt><dd>Export compliance fee plus an indicative 90% Sarathi share on offset bundling</dd>
-    <dt>What you receive</dt><dd>SKU-level embedded emissions calculation and quarterly filings for EU and UK CBAM and other border mandates</dd></dl>
+    <dt>Fee model</dt><dd>1-year portal fee, plus an indicative 90% offset share</dd>
+    <dt>What you receive</dt><dd>SKU-level embedded emissions calculation and quarterly EU and UK CBAM filings</dd></dl>
     <button type="button" class="btn tier-pick" data-tier="Tier 6">Select Tier<span class="vh"> 6</span></button></li>
 </ul>
-<p class="small sec">Fees, revenue shares and services shown here are indicative. They depend on registry rules, credit realisation and the membership agreement you sign.</p>
+<p class="small sec">All fees are 1-year annual portal fees, plus 18% GST. Fees, revenue shares and services shown here are indicative. They depend on registry rules, credit realisation and the membership agreement you sign.</p>
+
+<section class="dual" id="dual-track" aria-labelledby="dual-h">
+  <h3 class="m" id="dual-h">How Our Dual-Track Model Works</h3>
+  <div class="inset blue"><p><strong>Step 1: Annual Portal Membership.</strong> Covers 12-month portal access, data screening, and preparation of a registry- or compliance-ready proposal.</p></div>
+  <div class="trk">
+    <h4>Track 1: Carbon Monetization (Tiers 1–2)</h4>
+    <ol class="flow">
+      <li>Annual Membership</li>
+      <li>Registry-Ready Proposal</li>
+      <li>100% Actuals Reimbursement (Registry/VVB/Issuance paid before submission)</li>
+      <li>Credit Issuance</li>
+      <li>Market Realization</li>
+      <li>80%–90% Member / 10%–20% ECF Revenue Share</li>
+    </ol>
+  </div>
+  <div class="trk t2">
+    <h4>Track 2: Opt-In Compliance (Tiers 3–6)</h4>
+    <ol class="flow">
+      <li>Annual Membership</li>
+      <li>Compliance-Ready Proposal</li>
+      <li>100% Actuals Reimbursement (Auditor/Authority fees paid before filing)</li>
+      <li>Certification / Filing Completion</li>
+      <li>Agreed % Execution Service Charge</li>
+    </ol>
+  </div>
+  <p class="small sec">Terms, reimbursements and revenue shares are set out in the membership agreement you sign, and depend on registry rules and credit realisation.</p>
+</section>
 
 <!-- 3. Your Environmental Asset Portfolio -->
 <hr class="brk">
@@ -398,7 +443,7 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
 <p class="lead">Tell us about your organisation and add every low-carbon or nature-based action you already have. Creating your portfolio is free. Membership fees, where they apply, are explained after we review it.</p>
 
 <div class="es" id="errSummary" role="alert" tabindex="-1" hidden>
-  <h2 class="m">There is a problem</h2>
+  <h2 class="m" id="errTitle"></h2>
   <ul id="errList"></ul>
 </div>
 
@@ -447,7 +492,7 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
     <span class="hint">Choose the tier that fits you best. You can change it later. Fees and services are set out in the membership agreement.</span>
     <div class="fg"><label for="tier">Preferred membership tier</label>
       <span class="error-message" id="tier-e" data-err="tier"></span>
-      <select class="input w30" id="tier" name="tier" aria-describedby="tier-e"><option value="">Select</option><option value="Tier 1">Tier 1: Basic Membership + Accounting</option><option value="Tier 2">Tier 2: Membership + Revenue Sharing</option><option value="Tier 3">Tier 3: Membership + Certification Readiness</option><option value="Tier 4">Tier 4: Membership + Target Setting</option><option value="Tier 5">Tier 5: Membership + Standards Alignment</option><option value="Tier 6">Tier 6: Membership + CBAM &amp; Regulatory Alignment</option></select></div>
+      <select class="input w30" id="tier" name="tier" aria-describedby="tier-e"><option value="">Select</option><option value="Tier 1">Tier 1: Basic Accounting</option><option value="Tier 2">Tier 2: Revenue Sharing</option><option value="Tier 3">Tier 3: Certification Readiness</option><option value="Tier 4">Tier 4: Target Setting</option><option value="Tier 5">Tier 5: Standards Alignment</option><option value="Tier 6">Tier 6: CBAM &amp; Regulatory Alignment</option></select></div>
     <div class="fg" id="tierChoiceWrap" hidden><label for="tierChoice" id="tierChoiceLabel">Option</label>
       <span class="error-message" id="tierChoice-e" data-err="tierChoice"></span>
       <select class="input w30" id="tierChoice" name="tierChoice" aria-describedby="tierChoice-e"></select></div>
@@ -478,6 +523,7 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
 <section class="kbg" id="kbg-executive-desk" aria-labelledby="kbg-h" tabindex="-1">
   <h2 class="l" id="kbg-h">Executive Desk for Key Business Groups, Corporate Buyers &amp; Institutional Anchors</h2>
   <p class="lead">Structure bulk vendor and supply-chain aggregation, forward carbon credit off-take, SEBI BRSR disclosures, EU and UK CBAM compliance, or CSR rural cluster co-financing directly with our Ahmedabad headquarters.</p>
+  <div class="note"><p><strong>Bulk vendor cohort bundles</strong> are available from an indicative ₹1,00,000 to ₹2,50,000, and multi-year memberships may qualify for an indicative 15% discount. Terms are confirmed in your agreement.</p></div>
   <form id="kbgForm" novalidate>
     <div class="fg"><label for="kbgInstitution">Business group or institution name</label>
       <span class="error-message" id="kbgInstitution-e" data-kerr="kbgInstitution"></span>
@@ -496,7 +542,7 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
     <p class="error-message" id="kbgFail" role="alert"></p>
     <button class="btn" type="submit" id="kbgSubmit">Request an executive callback</button>
   </form>
-  <div class="done" id="kbgDone" role="status" tabindex="-1" hidden>
+  <div class="done" id="kbgDone" role="status" tabindex="-1" hidden aria-live="polite">
     <h3 class="m">Request received</h3>
     <p>Reference <strong id="kbgRef"></strong>. Our Ahmedabad team will contact you shortly.</p>
   </div>
@@ -544,13 +590,13 @@ window.ECF_CONFIG = {
   var fmt = function(n){return Number(n).toLocaleString("en-IN",{maximumFractionDigits:0})};
 
   var ACTION_TYPES = [["solar","Solar"],["energy_efficiency","Energy efficiency"],["water","Water"],["waste","Waste"],["trees_biodiversity","Trees and biodiversity"],["waste_heat","Waste heat recovery"],["e_mobility","EV fleet / clean mobility"],["behavioral_circularity","Behavioral / circularity"],["process_improvement","Process improvements"],["other","Other or future environmental asset"]];
-  var TIER_NAMES = {"Tier 1":"Basic Membership + Accounting","Tier 2":"Membership + Revenue Sharing","Tier 3":"Membership + Certification Readiness","Tier 4":"Membership + Target Setting","Tier 5":"Membership + Standards Alignment","Tier 6":"Membership + CBAM & Regulatory Alignment"};
+  var TIER_NAMES = {"Tier 1":"Basic Accounting","Tier 2":"Revenue Sharing","Tier 3":"Certification Readiness","Tier 4":"Target Setting","Tier 5":"Standards Alignment","Tier 6":"CBAM & Regulatory Alignment"};
   var TIER_OPTS = {
-    "Tier 2":["Preferred registry",["Gold Standard","Verra","Indian CCTS","Recommend Best Fit"]],
-    "Tier 3":["Target certification",["SEBI BRSR","Carbon Footprint","Green Building IGBC/GRIHA","Atmanirbhar Green"]],
-    "Tier 4":["Target authority",["SBTi","Indian CCTS / BEE PAT","Net Zero 2070","Buyer Mandate"]],
-    "Tier 5":["Target standard",["ISO 14064/14067","British BSI/PAS 2060","Indian BIS/BEE","GRI/CDP"]],
-    "Tier 6":["Facing authority",["EU CBAM","UK CBAM","US Clean Competition","Domestic CCTS"]]
+    "Tier 2":["Registry Choice",["Gold Standard","Verra","Indian CCTS","Recommend Best Fit"]],
+    "Tier 3":["Certification Format",["SEBI BRSR","Carbon Footprint","Green Building IGBC/GRIHA","Atmanirbhar Green"]],
+    "Tier 4":["Target Authority",["SBTi","Indian CCTS / BEE PAT","Net Zero 2070","Buyer Mandate"]],
+    "Tier 5":["Standard Framework",["ISO 14064/14067","British BSI/PAS 2060","Indian BIS/BEE","GRI/CDP"]],
+    "Tier 6":["Border Mandate",["EU CBAM","UK CBAM","US Clean Competition","Domestic CCTS"]]
   };
   var UNITS = [["","Select a unit"],["kW","kW installed"],["kWh_yr","kWh per year"],["kl_yr","kL per year"],["t_yr","tonnes per year"],["trees","trees"],["vehicles","vehicles"],["units","units"],["other","other"]];
   var STATUSES = [["existing","Already running"],["in_progress","Under development"],["planned","Planned"]];
@@ -570,7 +616,7 @@ window.ECF_CONFIG = {
     }
   }
   if(C.endpoint){
-    fetch(C.endpoint+(C.endpoint.indexOf("?")>-1?"&":"?")+"action=kpis").then(function(r){return r.json()}).then(function(d){ if(d && d.ok) renderKpis(d); }).catch(function(){});
+    fetch(C.endpoint+(C.endpoint.indexOf("?")>-1?"&":"?")+"action=kpis&t="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){ if(d && d.ok) renderKpis(d); }).catch(function(){});
   }
 
   /* ---- repeatable action rows ---- */
@@ -639,6 +685,19 @@ window.ECF_CONFIG = {
   function clean(s){return String(s||"").replace(/\s+/g," ").trim()}
   /* Indian 10-digit mobile (optional +91 or 0) or international +country number. Returns the cleaned number, or "" if invalid. */
   function normPhone(raw){var s=String(raw||"").replace(/[\s\-().]/g,""); if(/^\+(?!91)[1-9]\d{6,14}$/.test(s)) return s; var d=s.replace(/^\+?91/,"").replace(/^0/,""); return /^[6-9]\d{9}$/.test(d)?d:""}
+  /* ---- auto scale tag: indicative tCO2e per year, used only to classify. Never shown on screen; the server recalculates and stores its own value. ---- */
+  var EF={grid:0.675,solarYield:1500,tree:0.01};
+  function indicative(a){
+    var q=Number(a.qty); if(!(q>0)) return 0;
+    if(a.type==="solar") return a.unit==="kW" ? q*EF.solarYield*EF.grid/1000 : (a.unit==="kWh_yr" ? q*EF.grid/1000 : 0);
+    if(a.type==="energy_efficiency") return a.unit==="kWh_yr" ? q*EF.grid/1000 : 0;
+    if(a.type==="trees_biodiversity") return a.unit==="trees" ? q*EF.tree : 0;
+    return 0;
+  }
+  function scaleOf(acts){
+    var t=acts.reduce(function(s,a){return s+indicative(a)},0);
+    return t>60000?"LARGE":t>20000?"SMALL":t>=100?"MICRO":"SUB-MICRO_CLUSTER";
+  }
   function collect(){
     var acts = $$(".act",box).map(function(a){
       var g=function(f){return $('[data-f="'+f+'"]',a).value};
@@ -650,7 +709,8 @@ window.ECF_CONFIG = {
       state:clean($("#state").value), district:clean($("#district").value), city:clean($("#city").value),
       tier:$("#tier").value, tierChoice:$("#tierChoice").value, fingerprint:clean($("#fingerprint").value),
       noDoubleCount:$("#noDoubleCount").checked,
-      consent:$("#consent").checked, website:$("#website").value, actions:acts
+      consent:$("#consent").checked, website:$("#website").value, actions:acts,
+      scaleBucketClient:scaleOf(acts)
     };
   }
   function validate(p){
@@ -695,6 +755,7 @@ window.ECF_CONFIG = {
       else li.textContent=it.msg;
       sumList.appendChild(li);
     });
+    $("#errTitle").textContent = items.length ? "There is a problem" : "";
     sum.hidden = items.length===0;
     if(items.length){ sum.scrollIntoView({block:"start"}); sum.focus(); }
   }
@@ -723,7 +784,7 @@ window.ECF_CONFIG = {
     var holder = m || (t.getAttribute("data-f") ? t.closest(".fg").querySelector("[data-ferr]") : null);
     if(holder){ setErr(holder,""); mark(t, holder.closest(".fg"), ""); }
     $$("li[data-for]",sumList).forEach(function(li){ if(li.getAttribute("data-for")===t.id) sumList.removeChild(li); });
-    if(!sumList.children.length) sum.hidden=true;
+    if(!sumList.children.length){ sum.hidden=true; $("#errTitle").textContent=""; }
   }
   $("#regForm").addEventListener("input",clearErr);
   $("#regForm").addEventListener("change",clearErr);
@@ -773,7 +834,7 @@ window.ECF_CONFIG = {
             $$(".act",box).forEach(function(a){box.removeChild(a)});
             addAction(); showErrors({});
             $$("[data-err]").forEach(function(n){setErr(n,"")}); $$(".fg--error").forEach(function(g){g.classList.remove("fg--error")});
-            sum.hidden=true;
+            sum.hidden=true; $("#errTitle").textContent="";
             var sb=$("#submitBtn"); sb.disabled=false; sb.textContent="Create My Earth Sarathi Portfolio";
             busy=false; $("#regForm").hidden=false;
             $("#portfolio-intake").scrollIntoView({block:"start"});
@@ -819,13 +880,13 @@ window.ECF_CONFIG = {
     fetch(C.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(p)})
       .then(function(r){return r.json()})
       .then(function(d){
-        if(d && d.ok){
+        if(d && d.ok && d.kbgId){
           try{sessionStorage.removeItem("ecf_kbg_idem")}catch(_){}
           kForm.hidden=true; $("#kbgRef").textContent=d.kbgId||""; var dn=$("#kbgDone"); dn.hidden=false; dn.focus();
         } else {
           var er=(d&&d.errors)||{}; var map={institution:"kbgInstitution",executive:"kbgExecutive",mandate:"kbgMandate",contact:"kbgContact"};
           Object.keys(map).forEach(function(k){ if(er[k]) kErr(map[k],er[k]); });
-          $("#kbgFail").textContent=(d&&d.message)||"Your request was not accepted.";
+          $("#kbgFail").textContent=(d&&d.ok&&!d.kbgId)?"We could not generate a reference for your request. Please call +91 98240 25431.":((d&&d.message)||"Your request was not accepted.");
           kb.disabled=false; kb.textContent="Request an executive callback"; kBusy=false;
         }
       })
