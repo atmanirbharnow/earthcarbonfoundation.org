@@ -366,7 +366,7 @@ footer .meta{border-top:1px solid var(--border);margin-top:25px;padding-top:25px
   <fieldset>
     <legend class="m">2. Your low-carbon and nature-based actions</legend>
     <span class="hint">Add every action you have, up to 10. You can add more later.</span>
-    <div class="inset blue"><p class="small"><strong>Indicative estimate.</strong> We calculate tCO₂e for you from the quantity and unit, and show it when you submit your portfolio. The value is indicative. The registry determines the exact value after it reviews details such as installation date, validity and supporting evidence.</p></div>
+    <div class="inset blue"><p class="small"><strong>Indicative estimate.</strong> We calculate tCO₂e for you from the quantity and unit, and email it to you in your acknowledgement after you submit your portfolio. The value is indicative. The registry determines the exact value after it reviews details such as installation date, validity and supporting evidence.</p></div>
     <div class="fg" id="actionsGroup"><span class="error-message" id="actions-e" data-err="actions"></span>
       <div id="actions"></div></div>
     <button type="button" class="btn sec2" id="addAction">Add another action</button>
@@ -473,7 +473,7 @@ window.ECF_CONFIG = {
     Array.prototype.forEach.call(us.options,function(o){ o.hidden = !!(allowed && o.value && allowed.indexOf(o.value)<0); o.disabled = o.hidden; });
     if(allowed && allowed.indexOf(us.value)<0) us.value = allowed.length===1 ? allowed[0] : "";
     var p=$("[data-prev]",a);
-    p.textContent = (type && !UNITS_FOR[type]) ? "The registry will assess the tCO₂e for this type of action once it has your details." : "Your indicative tCO₂e will be shown after you submit your portfolio.";
+    p.textContent = (type && !UNITS_FOR[type]) ? "The registry will assess the tCO₂e for this type of action once it has your details." : "Your indicative tCO₂e will be emailed to you after you submit your portfolio.";
   }
   function renumber(){
     $$(".act",box).forEach(function(a,i){
