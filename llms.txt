@@ -1,21 +1,365 @@
-# Earth Carbon Foundation
-> A registry-building initiative that helps organisations and communities in India list the environmental actions they already run, and turn them into a structured Environmental Asset Portfolio.
+/**
+ * ECF Environmental Asset Portfolio backend (Google Apps Script).
+ * Bind this script to a Google Sheet (Extensions > Apps Script), run setup() once,
+ * then Deploy > New deployment > Web app: Execute as "Me", access "Anyone".
+ *
+ * POST  (text/plain JSON body)  -> registers an organisation + its actions, returns Portfolio ID
+ * POST  with formType:'kbg'      -> Executive Desk callback request, tagged PRIORITY_KBG_ANCHOR
+ * GET   ?action=kpis            -> aggregate numbers only (never returns rows or personal data)
+ */
+var CFG = {
+  NOTIFY_EMAIL: 'earthcarbon.org@gmail.com',   // new-entry alert; several allowed, comma-separated, e.g. 'a@x.org,b@x.org'. Leave '' to turn off.
+  NOTIFY_KBG_EMAIL: 'info@earthcarbonfoundation.org',   // priority alert for the Executive Desk (Key Business Groups). Leave '' to turn off.
+  ACK_EMAIL: true,             // email each participant an acknowledgement with their Portfolio ID and indicative tCO2e
+  MISSION_TARGET: 100000000,
+  MAX_ACTIONS: 10,
+  DEDUPE_MINUTES: 10,          // same email + organisation within this window returns the existing ID
+  KPI_CACHE_SECONDS: 60,
+  // Indicative calculation factors (the browser only previews; this server computes the stored value).
+  // CHECK against the latest CEA "CO2 Baseline Database for the Indian Power Sector" before relying on these.
+  GRID_EF_TCO2_PER_MWH: 0.675,       // India grid weighted-average emission factor, tCO2 per MWh. Source: CEA CO2 Baseline Database v22.0 (Aug 2026), FY 2025-26, Table S. Review each year.
+  SOLAR_KWH_PER_KW_YEAR: 1500,       // typical annual yield of 1 kW of solar PV in India
+  TREE_TCO2E_PER_TREE_YEAR: 0.01     // conservative average uptake of 1 tree, tCO2e per year (10 kg)
+};
 
-## Mission
-Mobilise 100 million tonnes of CO2e (tCO2e) in environmental action through participants' portfolios. Progress is shown live on the home page.
+var ORG_TYPES = ['Individual','Family','Community/Society','Gated Community','Institution/Campus','MSME/Business','Industry/Trade Association','Municipality/Local Body','Corporate/Anchor'];
+var ACTION_TYPES = ['solar','energy_efficiency','water','waste','trees_biodiversity','waste_heat','e_mobility','behavioral_circularity','process_improvement','other'];
+var UNITS = ['', 'kW','kWh_yr','kl_yr','t_yr','trees','vehicles','units','other'];
+var STATUSES = ['existing','in_progress','planned'];
 
-## What the site offers
-* **Environmental Asset Portfolio:** a free first step where an organisation, family or community lists its actions (solar, energy efficiency, water, waste, trees and biodiversity, waste heat, e-mobility, process improvement) with quantities and units. An indicative annual tCO2e is calculated automatically for solar, energy efficiency and tree actions.
-* **Professional development:** a later, separate stage of assessment and asset development. It is not part of the free first step.
-* **Atmanirbhar Index:** a scoring approach for how self-reliant an institution is in energy, water and waste.
+var ORG_HEADERS = ['Timestamp','PortfolioID','Status','IdempotencyKey','Organisation','ParticipationType','ContactPerson','Mobile','Email','State','District','CityLocality','ActionCount','TotalEstTco2e','ConsentAt',
+  'MembershipTier','TierChoice','ScaleBucket','TotalKw','AssetFingerprint','NoDoubleCountAt'];   // columns 16-21 are added automatically to an existing sheet
+var KBG_HEADERS = ['Timestamp','KbgID','Tag','Status','IdempotencyKey','Institution','ExecutiveAndDesignation','PrimaryMandate','Contact'];
+var TIER_NAMES = {
+  'Tier 1': 'Basic Membership + Accounting',
+  'Tier 2': 'Membership + Revenue Sharing',
+  'Tier 3': 'Membership + Certification Readiness',
+  'Tier 4': 'Membership + Target Setting',
+  'Tier 5': 'Membership + Standards Alignment',
+  'Tier 6': 'Membership + CBAM & Regulatory Alignment'
+};
+var TIER_CHOICES = {
+  'Tier 1': [],
+  'Tier 2': ['Gold Standard','Verra','Indian CCTS','Recommend Best Fit'],
+  'Tier 3': ['SEBI BRSR','Carbon Footprint','Green Building IGBC/GRIHA','Atmanirbhar Green'],
+  'Tier 4': ['SBTi','Indian CCTS / BEE PAT','Net Zero 2070','Buyer Mandate'],
+  'Tier 5': ['ISO 14064/14067','British BSI/PAS 2060','Indian BIS/BEE','GRI/CDP'],
+  'Tier 6': ['EU CBAM','UK CBAM','US Clean Competition','Domestic CCTS']
+};
+var KBG_MANDATES = ['Bulk Supply-Chain Aggregation','Carbon Credit Off-Take / Pre-Purchase','EU CBAM & BRSR Compliance','CSR Rural Cluster Sponsorship'];
+var ACT_HEADERS = ['PortfolioID','No','ActionType','Description','Quantity','Unit','Status','EstTco2ePerYear','Timestamp'];
 
-## Data and figures
-* All counters on the home page are computed from real submissions: participants, actions logged, and estimated tCO2e.
-* tCO2e figures are indicative estimates calculated from the quantity and unit entered. They are not verified. The registry determines the exact value after reviewing details such as installation date and validity.
-* Please quote live figures from the home page rather than from this file.
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  [['Organisations', ORG_HEADERS], ['Actions', ACT_HEADERS], ['KBG', KBG_HEADERS]].forEach(function (t) {
+    var sh = ss.getSheetByName(t[0]) || ss.insertSheet(t[0]);
+    if (sh.getLastRow() === 0) { sh.appendRow(t[1]); sh.setFrozenRows(1); }
+    else ensureHeaders_(sh, t[1]);
+  });
+  var props = PropertiesService.getScriptProperties();
+  if (props.getProperty('seq') === null) props.setProperty('seq', '0');
+}
 
-## Contact
-* Website: https://earthcarbonfoundation.org/
-* Start a portfolio: https://earthcarbonfoundation.org/#register
-* Email: info@earthcarbonfoundation.org
-* Address: 358, Saraswatinagar, Azad Society Road, Ambawadi, Ahmedabad 380015, Gujarat, India
+/** Adds any missing header cells to the right of an existing header row (safe to run repeatedly). */
+function ensureHeaders_(sh, headers) {
+  var lastCol = sh.getLastColumn();
+  var have = lastCol > 0 ? sh.getRange(1, 1, 1, lastCol).getValues()[0] : [];
+  headers.forEach(function (h) {
+    if (have.indexOf(h) < 0) { sh.getRange(1, have.length + 1).setValue(h); have.push(h); }
+  });
+}
+
+/** Run once by hand ONLY before launch, when the Sheet has no real rows, to restart Portfolio IDs at 000001. */
+function resetPortfolioCounter() { PropertiesService.getScriptProperties().setProperty('seq', '0'); }
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var a = e && e.parameter && e.parameter.action;
+  if (a === 'kpis') return json_(kpis_());
+  return json_({ ok: true, service: 'ECF portfolio intake' });
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  try {
+    var raw = e && e.postData && e.postData.contents;
+    if (!raw || raw.length > 20000) return json_({ ok: false, message: 'Invalid request.' });
+    var p;
+    try { p = JSON.parse(raw); } catch (x) { return json_({ ok: false, message: 'Invalid request.' }); }
+
+    // Honeypot: bots fill the hidden field. Pretend success, store nothing.
+    if (p && p.website) return json_({ ok: true, portfolioId: 'ECF-PENDING' });
+
+    if (p && p.formType === 'kbg') return handleKbg_(p, lock);
+
+    var v = validate_(p);
+    if (v.hasErrors) return json_({ ok: false, message: 'Please check the highlighted fields.', errors: v.errors });
+    var c = v.clean;
+
+    lock.waitLock(20000);
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var orgs = ss.getSheetByName('Organisations');
+    var acts = ss.getSheetByName('Actions');
+    ensureHeaders_(orgs, ORG_HEADERS);
+
+    // Duplicate guard: exact retry (same idempotency key) or same email+org inside the window.
+    var dup = findDuplicate_(orgs, c);
+    if (dup) return json_({ ok: true, duplicate: true, portfolioId: dup.id, scaleBucket: dup.bucket || '', tier: c.tier });
+
+    // Asset fingerprint (meter serial, VIN, GPS pin, GSTIN): the same asset must not be registered twice.
+    if (c.fingerprint && fingerprintExists_(orgs, c.fingerprint)) {
+      return json_({ ok: false, message: 'Please check the highlighted fields.', errors: { fingerprint: 'This asset fingerprint is already registered. If it is yours, please contact info@earthcarbonfoundation.org.' } });
+    }
+
+    var props = PropertiesService.getScriptProperties();
+    var seq = parseInt(props.getProperty('seq') || '0', 10) + 1;
+    var now = new Date();
+    var pid = 'ECF-ES-' + now.getFullYear() + '-' + ('000000' + seq).slice(-6);
+
+    var total = 0, totalKw = 0;
+    c.actions.forEach(function (a) {
+      total += a.est || 0;
+      if (a.type === 'solar' && a.unit === 'kW' && a.qty) totalKw += a.qty;
+    });
+    total = Math.round(total * 100) / 100;
+    var bucket = classify_(totalKw, total);
+
+    var actRows = c.actions.map(function (a, i) {
+      return [pid, i + 1, a.type, safe_(a.desc), a.qty === null ? '' : a.qty, a.unit, a.status, a.est === null ? '' : a.est, now];
+    });
+    // Write actions first, then the organisation row (the KPI source of truth), then bump the counter.
+    acts.getRange(acts.getLastRow() + 1, 1, actRows.length, ACT_HEADERS.length).setValues(actRows);
+    orgs.appendRow([now, pid, 'Preliminary Portfolio Created', c.idempotencyKey, safe_(c.orgName), c.orgType, safe_(c.contactName), "'" + c.mobile, safe_(c.email), safe_(c.state), safe_(c.district), safe_(c.city), c.actions.length, total, now,
+      c.tier, c.tierChoice, bucket, totalKw, safe_(c.fingerprint), now]);
+    props.setProperty('seq', String(seq));
+    CacheService.getScriptCache().remove('kpis');
+
+    var tierLine = c.tier + ' - ' + TIER_NAMES[c.tier] + (c.tierChoice ? ' (' + c.tierChoice + ')' : '');
+    if (CFG.NOTIFY_EMAIL) {
+      try {
+        // No phone or email of the participant is put in the alert; open the Sheet for full details.
+        var alert = 'A new portfolio was submitted on the ECF website.\n\n' +
+          'Portfolio ID: ' + pid + '\n' +
+          'Organisation: ' + c.orgName + ' (' + c.orgType + ')\n' +
+          'Location: ' + c.city + ', ' + c.state + '\n' +
+          'Preferred tier: ' + tierLine + '\n' +
+          'Scale bucket (indicative): ' + bucket + '\n' +
+          'Actions: ' + c.actions.length + '\n' +
+          'Asset fingerprint given: ' + (c.fingerprint ? 'yes' : 'no') + '\n' +
+          'Total indicative tCO2e/year (calculated from quantity; the registry confirms the exact value): ' + total + '\n\n' +
+          'Open the Sheet: ' + ss.getUrl();
+        MailApp.sendEmail(CFG.NOTIFY_EMAIL, 'New ECF portfolio ' + pid + ' - ' + c.orgName, alert);
+      } catch (m) {}
+    }
+    if (CFG.ACK_EMAIL && c.email) {
+      try {
+        var lines = c.actions.map(function (x, i) {
+          return (i + 1) + '. ' + x.type.replace(/_/g, ' ') + (x.qty !== null ? ', ' + x.qty + ' ' + x.unit.replace(/_/g, ' ') : '') + ' - ' +
+            (x.est !== null ? 'indicative ' + x.est + ' tCO2e per year' : 'to be assessed by the registry');
+        });
+        var msg = 'Dear ' + c.contactName + ',\n\n' +
+          'Thank you for creating an Earth Sarathi Environmental Asset Portfolio with the Earth Carbon Foundation.\n\n' +
+          'Portfolio ID: ' + pid + '\n' +
+          'Organisation: ' + c.orgName + '\n' +
+          'Preferred membership tier: ' + tierLine + '\n' +
+          'Indicative scale group: ' + bucket + '\n\n' +
+          'Your actions:\n' + lines.join('\n') + '\n\n' +
+          'Total indicative estimate: ' + total + ' tCO2e per year\n\n' +
+          'This estimate and scale group are indicative only. The registry determines the exact values after it reviews details such as installation date, validity and supporting evidence. Membership fees, revenue share and services are set out in the membership agreement.\n\n' +
+          'Next steps: we review your submitted actions, contact you with your preliminary portfolio, and you decide your next step.\n\n' +
+          'Earth Carbon Foundation | Earth Sarathi Initiative\ninfo@earthcarbonfoundation.org\nhttps://earthcarbonfoundation.org/';
+        MailApp.sendEmail(c.email, 'Your Earth Sarathi Portfolio ID ' + pid, msg, { name: 'Earth Carbon Foundation', replyTo: 'info@earthcarbonfoundation.org' });
+      } catch (m2) {}
+    }
+    return json_({ ok: true, portfolioId: pid, estimatedTco2e: total, scaleBucket: bucket, tier: c.tier });
+  } catch (err) {
+    return json_({ ok: false, message: 'Server busy. Please try again.' });
+  } finally {
+    try { lock.releaseLock(); } catch (z) {}
+  }
+}
+
+/** Scale bucket from the portfolio's total solar kW and total indicative tCO2e per year. The larger of the two measures decides. */
+function classify_(kw, tco2e) {
+  if (kw > 15000 || tco2e > 60000) return 'LARGE_SCALE';
+  if (kw > 5000 || tco2e > 20000) return 'SMALL_SCALE';
+  if (kw >= 50 || tco2e >= 100) return 'MICRO_SCALE';
+  return 'SUB-MICRO_CLUSTER';
+}
+
+/** Executive Desk (Key Business Groups, corporate buyers, institutional anchors): tagged and alerted immediately. */
+function handleKbg_(p, lock) {
+  var e = {}, c = {};
+  c.institution = str_(p.institution, 120); if (c.institution.length < 2) e.institution = 'Enter the business group or institution name.';
+  c.executive = str_(p.executive, 160); if (c.executive.length < 2) e.executive = 'Enter the authorised executive name and designation.';
+  c.mandate = str_(p.mandate, 80); if (KBG_MANDATES.indexOf(c.mandate) < 0) e.mandate = 'Select a primary mandate.';
+  c.contact = str_(p.contact, 120);
+  var asEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.contact);
+  var asPhone = normPhone_(c.contact);
+  if (!asEmail && !asPhone) e.contact = 'Enter a mobile number or a corporate email address.';
+  else if (!asEmail) c.contact = asPhone;
+  else c.contact = c.contact.toLowerCase();
+  c.idempotencyKey = str_(p.idempotencyKey, 64);
+  if (!/^[A-Za-z0-9\-_.]{8,64}$/.test(c.idempotencyKey)) e.idempotencyKey = 'Missing request key.';
+  if (Object.keys(e).length) return json_({ ok: false, message: 'Please check the highlighted fields.', errors: e });
+
+  lock.waitLock(20000);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('KBG') || ss.insertSheet('KBG');
+  if (sh.getLastRow() === 0) { sh.appendRow(KBG_HEADERS); sh.setFrozenRows(1); }
+  var last = sh.getLastRow();
+  if (last > 1) {
+    var from = Math.max(2, last - 99);
+    var rows = sh.getRange(from, 1, last - from + 1, KBG_HEADERS.length).getValues();
+    var cutoff = Date.now() - CFG.DEDUPE_MINUTES * 60000;
+    for (var i = rows.length - 1; i >= 0; i--) {
+      var r = rows[i], t = r[0] instanceof Date ? r[0].getTime() : 0;
+      if (r[4] === c.idempotencyKey || (t >= cutoff && String(r[5]).toLowerCase() === c.institution.toLowerCase() && String(r[8]) === c.contact)) {
+        return json_({ ok: true, duplicate: true, kbgId: r[1] });
+      }
+    }
+  }
+  var props = PropertiesService.getScriptProperties();
+  var seq = parseInt(props.getProperty('kbgseq') || '0', 10) + 1;
+  var now = new Date();
+  var id = 'ECF-KBG-' + now.getFullYear() + '-' + ('000000' + seq).slice(-6);
+  sh.appendRow([now, id, 'PRIORITY_KBG_ANCHOR', 'New - callback requested', c.idempotencyKey, safe_(c.institution), safe_(c.executive), c.mandate, safe_(c.contact)]);
+  props.setProperty('kbgseq', String(seq));
+
+  if (CFG.NOTIFY_KBG_EMAIL) {
+    try {
+      MailApp.sendEmail(CFG.NOTIFY_KBG_EMAIL, 'PRIORITY_KBG_ANCHOR ' + id + ' - ' + c.institution,
+        'Executive Desk callback request (PRIORITY_KBG_ANCHOR)\n\n' +
+        'Reference: ' + id + '\n' +
+        'Institution: ' + c.institution + '\n' +
+        'Executive: ' + c.executive + '\n' +
+        'Primary mandate: ' + c.mandate + '\n' +
+        'Contact: ' + c.contact + '\n\n' +
+        'Please call back. Sheet: ' + ss.getUrl());
+    } catch (m) {}
+  }
+  if (CFG.ACK_EMAIL && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.contact)) {
+    try {
+      MailApp.sendEmail(c.contact, 'Earth Sarathi Executive Desk: request ' + id,
+        'Dear ' + c.executive + ',\n\nThank you for contacting the Earth Sarathi Executive Desk at the Earth Carbon Foundation about: ' + c.mandate + '.\n\n' +
+        'Reference: ' + id + '\nOur Ahmedabad team will contact you shortly.\n\nEarth Carbon Foundation | Earth Sarathi Initiative\ninfo@earthcarbonfoundation.org\nTelephone +91 98240 25431',
+        { name: 'Earth Carbon Foundation', replyTo: 'info@earthcarbonfoundation.org' });
+    } catch (m2) {}
+  }
+  return json_({ ok: true, kbgId: id });
+}
+
+/** Indian 10-digit mobile (with optional +91 or 0) or an international +country number. Returns the cleaned number or ''. */
+function normPhone_(raw) {
+  var s = String(raw || '').replace(/[\s\-().]/g, '');
+  if (/^\+(?!91)[1-9]\d{6,14}$/.test(s)) return s;                 // international, e.g. +447911123456
+  var d = s.replace(/^\+?91/, '').replace(/^0/, '');
+  return /^[6-9]\d{9}$/.test(d) ? d : '';
+}
+
+function fingerprintExists_(orgs, fp) {
+  var col = ORG_HEADERS.indexOf('AssetFingerprint') + 1, last = orgs.getLastRow();
+  if (last < 2) return false;
+  var vals = orgs.getRange(2, col, last - 1, 1).getValues(), want = String(fp).toLowerCase();
+  for (var i = 0; i < vals.length; i++) {
+    var v = String(vals[i][0]).replace(/^'/, '').toLowerCase();
+    if (v && v === want) return true;
+  }
+  return false;
+}
+
+function findDuplicate_(orgs, c) {
+  var last = orgs.getLastRow();
+  if (last < 2) return null;
+  var from = Math.max(2, last - 299);
+  var rows = orgs.getRange(from, 1, last - from + 1, ORG_HEADERS.length).getValues();
+  var cutoff = Date.now() - CFG.DEDUPE_MINUTES * 60000;
+  for (var i = rows.length - 1; i >= 0; i--) {
+    var r = rows[i];
+    if (r[3] && r[3] === c.idempotencyKey) return { id: r[1], bucket: r[17] };
+    var t = r[0] instanceof Date ? r[0].getTime() : 0;
+    if (t >= cutoff && String(r[8]).toLowerCase() === c.email && String(r[4]).toLowerCase() === c.orgName.toLowerCase()) return { id: r[1], bucket: r[17] };
+  }
+  return null;
+}
+
+function kpis_() {
+  var cache = CacheService.getScriptCache();
+  var hit = cache.get('kpis');
+  if (hit) return JSON.parse(hit);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var orgs = ss.getSheetByName('Organisations'), acts = ss.getSheetByName('Actions');
+  var nOrg = Math.max(0, orgs.getLastRow() - 1), nAct = Math.max(0, acts.getLastRow() - 1);
+  var est = 0;
+  if (nAct > 0) acts.getRange(2, 8, nAct, 1).getValues().forEach(function (r) { var n = Number(r[0]); if (n > 0) est += n; });
+  var out = { ok: true, organisations: nOrg, actions: nAct, estimatedTco2e: Math.round(est), missionTarget: CFG.MISSION_TARGET, updatedAt: new Date().toISOString() };
+  cache.put('kpis', JSON.stringify(out), CFG.KPI_CACHE_SECONDS);
+  return out;
+}
+
+/* ---------- validation (authoritative; mirrors the browser rules) ---------- */
+function str_(v, max) { return String(v === undefined || v === null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max); }
+function numOrNull_(v, max) {
+  if (v === '' || v === null || v === undefined) return null;
+  var n = Number(v);
+  if (!isFinite(n) || n < 0 || n > max) return NaN;
+  return n;
+}
+// Indicative annual tCO2e for the action types that have a transparent, simple factor.
+// Returns null when no estimate applies (the registry assesses those actions later).
+function calc_(type, unit, qty) {
+  if (qty === null || !(qty > 0)) return null;
+  var kwh = null;
+  if (type === 'solar' && unit === 'kW') kwh = qty * CFG.SOLAR_KWH_PER_KW_YEAR;
+  else if ((type === 'solar' || type === 'energy_efficiency') && unit === 'kWh_yr') kwh = qty;
+  if (kwh !== null) return Math.round(kwh / 1000 * CFG.GRID_EF_TCO2_PER_MWH * 100) / 100;
+  if (type === 'trees_biodiversity' && unit === 'trees') return Math.round(qty * CFG.TREE_TCO2E_PER_TREE_YEAR * 100) / 100;
+  return null;
+}
+function safe_(s) { s = String(s); return /^[=+\-@\t\r]/.test(s) ? "'" + s : s; }   // blocks spreadsheet formula injection
+
+function validate_(p) {
+  var e = {}, c = {};
+  p = p || {};
+  c.orgName = str_(p.orgName, 120); if (c.orgName.length < 2) e.orgName = 'Enter your name or organisation.';
+  c.orgType = str_(p.orgType, 60); if (ORG_TYPES.indexOf(c.orgType) < 0) e.orgType = 'Select a participation type.';
+  c.contactName = str_(p.contactName, 80); if (c.contactName.length < 2) e.contactName = 'Enter a contact person.';
+  c.mobile = normPhone_(str_(p.mobile, 24));
+  if (!c.mobile) e.mobile = 'Enter a valid 10-digit Indian mobile number, or an international number starting with +.';
+  c.email = str_(p.email, 120).toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c.email)) e.email = 'Enter a valid email address.';
+  c.state = str_(p.state, 60); if (c.state.length < 2) e.state = 'Enter your state.';
+  c.district = str_(p.district, 60);
+  c.city = str_(p.city, 80); if (c.city.length < 2) e.city = 'Enter your city, village or locality.';
+  if (p.consent !== true) e.consent = 'Please accept to continue.';
+  if (p.noDoubleCount !== true) e.noDoubleCount = 'Please confirm that these actions are not double-counted.';
+  c.tier = str_(p.tier, 10); if (!TIER_NAMES[c.tier]) e.tier = 'Select a preferred membership tier.';
+  c.tierChoice = str_(p.tierChoice, 60);
+  if (TIER_NAMES[c.tier]) {
+    var allowed = TIER_CHOICES[c.tier];
+    if (allowed.length === 0) c.tierChoice = '';
+    else if (allowed.indexOf(c.tierChoice) < 0) e.tierChoice = 'Select one option for this tier.';
+  } else c.tierChoice = '';
+  c.fingerprint = str_(p.fingerprint, 60);
+  c.idempotencyKey = str_(p.idempotencyKey, 64);
+  if (!/^[A-Za-z0-9\-_.]{8,64}$/.test(c.idempotencyKey)) e.idempotencyKey = 'Missing request key.';
+
+  var list = Array.isArray(p.actions) ? p.actions : [];
+  if (list.length < 1 || list.length > CFG.MAX_ACTIONS) { e.actions = 'Add between 1 and ' + CFG.MAX_ACTIONS + ' actions.'; list = []; }
+  var ae = [], bad = false;
+  c.actions = list.map(function (a, i) {
+    a = a || {}; var x = {};
+    var o = { type: str_(a.type, 40), status: str_(a.status || 'existing', 20), unit: str_(a.unit, 20), desc: str_(a.desc, 200) };
+    if (ACTION_TYPES.indexOf(o.type) < 0) x.type = 'Select an action type.';
+    if (STATUSES.indexOf(o.status) < 0) x.status = 'Invalid status.';
+    if (UNITS.indexOf(o.unit) < 0) x.unit = 'Invalid unit.';
+    o.qty = numOrNull_(a.qty, 1e12); if (o.qty !== null && isNaN(o.qty)) x.qty = 'Enter a number, 0 or more.';
+    o.est = Object.keys(x).length ? null : calc_(o.type, o.unit, o.qty);   // any value sent by the browser is ignored
+    if (Object.keys(x).length) { bad = true; ae[i] = x; }
+    return o;
+  });
+  if (bad) e.actions = ae;
+  return { hasErrors: Object.keys(e).length > 0, errors: e, clean: c };
+}
