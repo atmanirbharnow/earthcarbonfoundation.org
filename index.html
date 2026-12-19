@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -269,6 +269,47 @@ hr.brk{border-bottom-color:#d6d8d9}
 .hdr .brand{text-align:center}
 .hdr .brand small{margin-top:6px}
 .hdr nav{justify-content:center}
+
+/* Module comparison + FAQ */
+.mc-cards{display:grid;gap:26px;margin:30px 0 20px}
+.mc-table{display:none}
+.mc-card{position:relative;padding:20px;border:1px solid #d6d8d9;border-radius:var(--r);background:#fff;box-shadow:var(--soft)}
+.mc-card.pop{border:2px solid var(--ok)}
+.mc-card h3{margin:0 0 10px}.mc-card h3 span{font-weight:400;color:#586166}
+.mc-k{margin:0 0 4px;font-size:14px;line-height:18px;font-weight:700;letter-spacing:.12em;color:var(--ok)}
+.mc-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:var(--ok);color:#fff;font-size:14px;line-height:18px;font-weight:600}
+.mc-card .mc-badge{position:absolute;top:-13px;left:16px}
+.mc-fl{margin:8px 0 4px;font-size:14px;line-height:18px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#586166}
+.mc-fee{list-style:none;margin:0 0 6px;padding:0}
+.mc-fee li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 4px;font-size:16px;line-height:22px}
+.mc-fee strong{font-size:19px;white-space:nowrap}.mc-fee small{font-size:13px;font-weight:400;color:#586166}
+.mc-dl{margin:14px 0 18px;padding-top:12px;border-top:1px solid #e5e6e7}
+.mc-dl div{margin-bottom:12px}.mc-dl dt{font-size:13px;line-height:18px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#586166}
+.mc-dl dd{margin:2px 0 0;font-size:16px;line-height:22px}
+.mc-none{color:#8a9094}
+.mc-card .btn{margin:0;width:100%;min-height:48px}
+.faq{margin:0 0 10px;border:1px solid #d6d8d9;border-radius:var(--r-sm);background:#fff}
+.faq[open]{border-color:var(--ok)}
+.faq summary{list-style:none;cursor:pointer;min-height:48px;padding:12px 44px 12px 16px;position:relative;font-weight:600;font-size:17px;line-height:23px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:16px;top:10px;font-size:24px;line-height:28px;color:var(--ok);transition:transform .15s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0;padding:0 16px 16px;font-size:16px;line-height:23px;color:#383f43}
+@media(min-width:800px){
+ .mc-cards{display:none}.mc-table{display:block;margin-top:34px;padding-top:16px;overflow:visible}
+ .mc-table table{border-collapse:separate;border-spacing:0;font-size:15px;line-height:21px}
+ .mc-table th,.mc-table td{padding:14px 16px;border-bottom:1px solid #e5e6e7;text-align:left;vertical-align:top}
+ .mc-table thead th,.mc-table thead td{border-bottom:0;padding-top:26px}
+ .mc-table thead th{position:relative}
+ .mc-table thead th strong{display:block;font-size:19px}.mc-table thead th span:not(.mc-k):not(.mc-badge){display:block;font-weight:400;color:#586166}
+ .mc-table tbody th{width:15%;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#586166}
+ .mc-table .pop{background:#eef7f2;border-left:2px solid var(--ok);border-right:2px solid var(--ok)}
+ .mc-table thead th.pop{border-top:2px solid var(--ok);border-radius:var(--r) var(--r) 0 0}
+ .mc-table .mc-act td{border-bottom:0}.mc-table .mc-act td.pop{border-bottom:2px solid var(--ok);border-radius:0 0 var(--r) var(--r)}
+ .mc-table .mc-badge{position:absolute;top:-13px;left:14px}
+ .mc-table .btn{width:100%;margin:0;min-height:48px}
+ .mc-table .mc-fee li{gap:10px}
+}
 </style>
 </head>
 <body>
@@ -285,10 +326,10 @@ hr.brk{border-bottom-color:#d6d8d9}
 
 <!-- 1. Hero -->
 <p class="eyebrow">Earth Sarathi - Climate Change Initiative with Cooperative Hands</p>
-<h1 class="xl">Turn your idle green actions into focused carbon income.</h1>
-<p class="lead">Over 92% of global low-carbon actions go unaccounted for, Earth Sarathi collects fragmented actions from Residential communities,Industrial , agriculture, education and government/service organizations under our 100 Million tCO2e by 2030 program—bundling them through a Programme of Activities (PoA) to slash monetization costs and time for small contributors.</p>
+<h1 class="xl">Turn the low-carbon actions you already take into one structured Environmental Asset Portfolio, and a path to direct carbon income</h1>
+<p class="lead">Earth Carbon Foundation estimates that over 92% of low-carbon actions across India go unaccounted. We pool individuals, farmers, EV fleets, housing societies and businesses into Earth Sarathi. We are working to transform 100 Million tCO₂e of existing actions into structured, registry-ready assets by 2030, designed so grassroots members do not pay separate audit costs.</p>
 <div class="btnrow">
-<a class="btn start js-cta" href="#portfolio-intake" ro.le="button" draggable="false">Create My Earth Sarathi Portfolio
+<a class="btn start js-cta" href="#portfolio-intake" role="button" draggable="false">Create My Earth Sarathi Portfolio
   <svg width="19" height="18" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg></a>
 <a class="btn sec2 start" href="#kbg-executive-desk" role="button" draggable="false" style="padding-right:15px">Executive Desk for Business Groups</a>
 </div>
@@ -324,27 +365,27 @@ hr.brk{border-bottom-color:#d6d8d9}
 
 <!-- Membership tiers -->
 <hr class="brk">
-<h2 class="l" id="membership-tiers" tabindex="-1">Membeship is free</h2>
-<p class="lead">Each membership brings distinct benefits. Pick the one that fits you.</p>
-<ul class="tiers">
-  <li class="tier"><span class="tag green">M1</span><h3 class="m">M1 — Track: Climate Passbook</h3>
-    <p class="price">₹500 to ₹1,500/yr <small>plus 18% GST. ₹500 Individual / Farmer · ₹1,500 Society / MSME</small></p>
-    <dl><dt>Scale</dt><dd>Sub-micro grassroots actions (under 50 kW or under 100 tCO₂e/year)</dd>
-    <dt>What you receive</dt><dd><ul style="margin:0;padding-left:18px"><li><strong>Accounting Only:</strong> Digital Passbook ID and emission baseline logging.</li><li><strong>Cluster Pooling:</strong> Sub-micro aggregation into organized cohorts.</li><li><strong>Journey Entry:</strong> The first step of every Earth Sarathi journey.</li></ul></dd></dl>
-    <button type="button" class="btn tier-pick" data-tier="M1">Start with M1</button></li>
-  <li class="tier"><span class="tag">M2</span><h3 class="m">M2 — Earn: Carbon Income</h3>
-    <p class="price">₹1,000 to ₹40,000/yr <small>by scale, plus 18% GST</small></p>
-    <dl><dt>Includes</dt><dd>Everything in M1, plus Registry Readiness &amp; Revenue Share</dd>
-    <dt>Fee by scale (each plus 18% GST)</dt><dd><ul style="margin:0;padding-left:18px"><li>Sub-Micro Cluster: ₹1,000/yr</li><li>Micro (up to 5 MW): ₹5,000/yr</li><li>Small (5–15 MW): ₹15,000/yr</li><li>Large (over 15 MW): ₹40,000/yr</li></ul></dd>
-    <dt>What you receive</dt><dd><ul style="margin:0;padding-left:18px"><li><strong>PDD &amp; Bundling:</strong> PDD preparation and Gold Standard / Verra / CCTS cohort bundling.</li><li><strong>Revenue Share:</strong> Indicative 80%–90% net revenue share upon credit realization.</li><li><strong>Third-Party Costs:</strong> Actual registry and VVB fees are reimbursed 100% before submission.</li></ul></dd></dl>
-    <button type="button" class="btn tier-pick" data-tier="M2">Choose M2</button></li>
-  <li class="tier"><span class="tag grey">M3</span><h3 class="m">M3 — Comply (Expert-Guided Add-ons)</h3>
-    <p class="price">₹25,000/yr <small>plus 18% GST. Base membership. Add-ons quoted separately.</small></p>
-    <dl><dt>Includes</dt><dd><ul style="margin:0;padding-left:18px"><li><strong>Full M1 + M2 Services:</strong> Accounting and revenue-share proposal stay as is.</li><li><strong>Expert Add-on Eligibility:</strong> Access climate professionals and sector specialists for your specific needs.</li><li><strong>Tailor-Made Proposals:</strong> Custom quotes issued once your membership is active and data is processed.</li></ul></dd>
-    <dt>Optional add-on areas</dt><dd><ul style="margin:0;padding-left:18px"><li><strong>Certification &amp; ESG:</strong> ESG, BRSR, Carbon Footprint, Green Building, Atmanirbhar readiness</li><li><strong>Target &amp; Net Zero:</strong> SBTi, Indian CCTS / BEE PAT, Net Zero 2070</li><li><strong>Standards:</strong> ISO 14064/14067, BSI PAS 2060, BIS/BEE, GRI/CDP</li><li><strong>CBAM &amp; Border:</strong> SKU embedded emissions, quarterly EU/UK CBAM filings</li><li><strong>Global Commitments:</strong> Portal project submissions, international covenants &amp; pledging</li></ul></dd></dl>
-    <button type="button" class="btn tier-pick" data-tier="M3">Activate M3 Membership</button></li>
-</ul>
-<p class="small sec">All fees are 1-year annual portal fees, plus 18% GST. Fees, revenue shares and services shown here are indicative. They depend on registry rules, credit realisation and the membership agreement you sign.</p>
+<h2 class="l" id="membership-tiers" tabindex="-1">Turn your idle green actions into focused carbon income.</h2>
+<p class="lead">Selection is free. Three modules, distinct benefits—choose yours.</p>
+<div class="mc-cards">
+<article class="mc-card"><p class="mc-k">M1</p><h3 class="m">Track <span>(Climate Passbook)</span></h3>
+<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>Individual / Farmer</span><strong>₹500<small>/yr</small></strong></li><li><span>Society / MSME</span><strong>₹1,500<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Up to 50 kW · &lt;100 tCO₂e/yr</dd></div><div><dt>Accounting</dt><dd>Digital Passbook ID, baseline logging &amp; bundled PoA proposal</dd></div><div><dt>Registry / Revenue share</dt><dd><span class="mc-none" aria-label="Not included">—</span></dd></div><div><dt>Expert add-ons</dt><dd><span class="mc-none" aria-label="Not included">—</span></dd></div></dl><button type="button" class="btn tier-pick sec2" data-tier="M1">Start with M1</button></article>
+<article class="mc-card pop"><span class="mc-badge">Most popular · best for carbon income</span><p class="mc-k">M2</p><h3 class="m">Earn <span>(Carbon Income)</span></h3>
+<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>Sub-Micro</span><strong>₹1,000<small>/yr</small></strong></li><li><span>Micro (≤5 MW)</span><strong>₹5,000<small>/yr</small></strong></li><li><span>Small (5–15 MW)</span><strong>₹15,000<small>/yr</small></strong></li><li><span>Large (&gt;15 MW)</span><strong>₹40,000<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Sub-micro clusters to &gt;15 MW</dd></div><div><dt>Accounting</dt><dd>Everything in M1 included</dd></div><div><dt>Registry / Revenue share</dt><dd>PDD prep, Gold Standard / Verra / CCTS bundling. Indicative 80%–90% net revenue share. Actual registry &amp; VVB fees reimbursed 100% before submission.</dd></div><div><dt>Expert add-ons</dt><dd><span class="mc-none" aria-label="Not included">—</span></dd></div></dl><button type="button" class="btn tier-pick" data-tier="M2">Choose M2</button></article>
+<article class="mc-card"><p class="mc-k">M3</p><h3 class="m">Comply <span>(Expert-Guided Add-ons)</span></h3>
+<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>base · add-ons quoted separately</span><strong>₹25,000<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Any scale needing compliance beyond accounting &amp; revenue share</dd></div><div><dt>Accounting</dt><dd>Full M1 + M2 included</dd></div><div><dt>Registry / Revenue share</dt><dd>Revenue-share proposal stays as is</dd></div><div><dt>Expert add-ons</dt><dd>Tailor-made post-activation proposals: ESG/BRSR, SBTi/Net Zero 2070, ISO/BSI/GRI/CDP, CBAM, specialized portal submissions &amp; international covenants/pledging</dd></div></dl><button type="button" class="btn tier-pick sec2" data-tier="M3">Activate M3 Membership</button></article>
+</div>
+<div class="mc-table tw"><table>
+<caption class="vh">Comparison of modules M1, M2 and M3</caption>
+<thead><tr><td></td><th scope="col" class=""><span class="mc-k">M1</span><strong>Track</strong><span>Climate Passbook</span></th><th scope="col" class="pop"><span class=mc-badge>Most popular</span><span class="mc-k">M2</span><strong>Earn</strong><span>Carbon Income</span></th><th scope="col" class=""><span class="mc-k">M3</span><strong>Comply</strong><span>Expert-Guided Add-ons</span></th></tr></thead>
+<tbody><tr><th scope="row">Fee (+ 18% GST)</th><td class=""><ul class="mc-fee"><li><span>Individual / Farmer</span><strong>₹500<small>/yr</small></strong></li><li><span>Society / MSME</span><strong>₹1,500<small>/yr</small></strong></li></ul></td><td class="pop"><ul class="mc-fee"><li><span>Sub-Micro</span><strong>₹1,000<small>/yr</small></strong></li><li><span>Micro (≤5 MW)</span><strong>₹5,000<small>/yr</small></strong></li><li><span>Small (5–15 MW)</span><strong>₹15,000<small>/yr</small></strong></li><li><span>Large (&gt;15 MW)</span><strong>₹40,000<small>/yr</small></strong></li></ul></td><td class=""><ul class="mc-fee"><li><span>base · add-ons quoted separately</span><strong>₹25,000<small>/yr</small></strong></li></ul></td></tr><tr><th scope="row">Scale</th><td class="">Up to 50 kW · &lt;100 tCO₂e/yr</td><td class="pop">Sub-micro clusters to &gt;15 MW</td><td class="">Any scale needing compliance beyond accounting &amp; revenue share</td></tr><tr><th scope="row">Accounting</th><td class="">Digital Passbook ID, baseline logging &amp; bundled PoA proposal</td><td class="pop">Everything in M1 included</td><td class="">Full M1 + M2 included</td></tr><tr><th scope="row">Registry / Revenue share</th><td class=""><span class="mc-none" aria-label="Not included">—</span></td><td class="pop">PDD prep, Gold Standard / Verra / CCTS bundling. Indicative 80%–90% net revenue share. Actual registry &amp; VVB fees reimbursed 100% before submission.</td><td class="">Revenue-share proposal stays as is</td></tr><tr><th scope="row">Expert add-ons</th><td class=""><span class="mc-none" aria-label="Not included">—</span></td><td class="pop"><span class="mc-none" aria-label="Not included">—</span></td><td class="">Tailor-made post-activation proposals: ESG/BRSR, SBTi/Net Zero 2070, ISO/BSI/GRI/CDP, CBAM, specialized portal submissions &amp; international covenants/pledging</td></tr><tr class="mc-act"><td></td><td class=""><button type="button" class="btn tier-pick sec2" data-tier="M1">Start with M1</button></td><td class="pop"><button type="button" class="btn tier-pick" data-tier="M2">Choose M2</button></td><td class=""><button type="button" class="btn tier-pick sec2" data-tier="M3">Activate M3 Membership</button></td></tr></tbody></table></div>
+<p class="small sec">All fees are annual and exclude 18% GST. Fees, revenue shares and services shown here are indicative. They depend on registry rules, credit realisation and the membership agreement you sign.</p>
+<h3 class="m" style="margin-top:30px">Quick answers</h3>
+<details class="faq"><summary>Is choosing a module really free?</summary><p>Yes. Exploring and selecting M1, M2 or M3 is completely free. Membership fees (+ 18% GST) apply only when you activate.</p></details>
+<details class="faq"><summary>Can I upgrade from M1 to M2 or M3 later?</summary><p>Yes. Your Digital Passbook ID, baseline data and accounting carry over. Any M2 revenue-share proposal stays intact if you add M3.</p></details>
+<details class="faq"><summary>Are registry, VVB and add-on costs included in the membership fee?</summary><p>No. Under M2, actual third-party registry and VVB fees are reimbursed 100% before submission. Under M3, expert add-on services are quoted in a separate tailor-made proposal after your membership is active and your data is processed.</p></details>
+<details class="faq"><summary>Is GST included in the listed prices?</summary><p>No. 18% GST applies additionally to all annual membership fees.</p></details>
+
 
 <section class="dual" id="dual-track" aria-labelledby="dual-h">
   <h3 class="m" id="dual-h">How Our Dual-Track Model Works</h3>
