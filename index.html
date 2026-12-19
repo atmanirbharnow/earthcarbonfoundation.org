@@ -320,6 +320,75 @@ hr.brk{border-bottom-color:#d6d8d9}
 .phase{padding:20px;border:1px solid #d6d8d9;border-radius:var(--r);background:#fff;box-shadow:var(--soft)}
 .phase .tag{line-height:1.35;border-radius:14px;letter-spacing:.04em}.phase h3{margin:0 0 8px}.phase p{margin:0;font-size:16px;line-height:23px}
 @media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:14px}.steps li{height:100%}.phases{grid-template-columns:repeat(3,1fr);gap:20px}}
+
+/* Visual explainers */
+.ticker{overflow:hidden;margin:18px 0 6px;border-top:1px solid #e5e6e7;border-bottom:1px solid #e5e6e7;padding:10px 0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.ticker div{display:inline-block;padding-left:100%;animation:tk 38s linear infinite;font-size:16px;line-height:22px;color:#383f43}
+.ticker:hover div{animation-play-state:paused}
+.ticker b{color:var(--ok);margin:0 14px}
+@keyframes tk{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:0;white-space:normal}.ticker{white-space:normal;-webkit-mask-image:none;mask-image:none}}
+.trust{margin:6px 0 0;font-size:16px;line-height:22px;color:#383f43}
+.fig{margin:0 0 24px}
+.fig figcaption{margin-top:8px;font-size:14px;line-height:20px;color:#586166}
+.donut{display:flex;align-items:center;gap:18px;margin:0 0 18px}
+.donut svg{flex:none;width:130px;height:130px}
+.donut p{margin:0;font-size:16px;line-height:22px}
+.vs{display:grid;gap:16px;margin:10px 0 18px}
+.vs>div{padding:18px;border:1px solid #d6d8d9;border-radius:var(--r);background:#fff}
+.vs h4{margin:0 0 12px;font-size:17px}
+.vs .bad li{list-style:none;margin:0 0 8px;padding:8px 10px 8px 34px;position:relative;border-radius:8px;background:var(--err-bg);font-size:15px;line-height:21px}
+.vs .bad li::before{content:"✕";position:absolute;left:11px;top:8px;color:#b02a14;font-weight:700}
+.vs .bad{padding:0;margin:0 0 10px}
+.vs .good svg{display:block;width:100%;height:auto;max-width:380px;margin:0 auto}
+.vs .note{margin:8px 0 0;font-size:15px;line-height:21px;color:#383f43}
+@media(min-width:800px){.vs{grid-template-columns:1fr 1fr}}
+.nest{margin:0 0 22px;padding:14px;border:2px solid #6f777b;border-radius:16px;background:#f4f5f5}
+.nest .l3{display:block;font-weight:600;margin:0 0 10px;font-size:15px;line-height:20px}
+.nest .l2{padding:12px;border:2px solid var(--link);border-radius:12px;background:var(--info-bg)}
+.nest .l2>span{display:block;font-weight:600;margin:0 0 10px;font-size:15px;line-height:20px}
+.nest .l1{padding:10px 12px;border:2px solid var(--ok);border-radius:10px;background:var(--ok-bg);font-weight:600;font-size:15px;line-height:20px}
+.bars{margin:0 0 22px}
+.bars div{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:10px;margin-bottom:8px;font-size:15px;line-height:20px}
+.bars i{display:block;height:24px;border-radius:6px;background:var(--ok);min-width:6px;position:relative}
+.bars i b{font-style:normal;position:absolute;left:calc(100% + 8px);top:2px;font-weight:600;white-space:nowrap;color:var(--text)}
+.bars .track2{position:relative;padding-right:80px}
+@media(max-width:520px){.bars div{grid-template-columns:1fr;gap:2px}}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:6px 0 6px;font-size:14px;font-weight:600;color:#fff}
+.split span{display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.split .sm{width:80%;background:var(--ok)}
+.split .sv{width:10%;background:repeating-linear-gradient(45deg,var(--ok),var(--ok) 6px,#4b9b72 6px,#4b9b72 12px)}
+.split .se{width:10%;background:#586166}
+.legend{margin-bottom:18px!important;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 6px;font-size:14px;line-height:20px;color:#383f43}
+.flowh{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:8px}
+.flowh li{position:relative;margin:0;padding:10px 12px;border:1px solid #d6d8d9;border-radius:10px;background:#fff;font-size:15px;line-height:20px}
+.flowh li:not(:last-child)::after{content:"↓";position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);color:var(--ok);font-weight:700;font-size:18px;line-height:20px;z-index:1}
+.flowh li:not(:last-child){margin-bottom:12px}
+.flowh .money{background:var(--ok-bg);border-color:var(--ok)}
+@media(min-width:900px){.flowh{grid-auto-flow:column;grid-auto-columns:1fr;gap:18px}.flowh li:not(:last-child)::after{content:"→";left:auto;right:-16px;bottom:auto;top:50%;transform:translateY(-50%)}.flowh li:not(:last-child){margin-bottom:0}}
+.fprog{display:grid;gap:8px;list-style:none;margin:0 0 20px;padding:0;font-size:15px;line-height:20px}
+.fprog li{display:flex;align-items:center;gap:10px;margin:0;padding:8px 12px;border:1px solid #d6d8d9;border-radius:999px;background:#fff}
+.fprog span{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ok);color:#fff;text-align:center;line-height:24px;font-weight:600;font-size:13px}
+@media(min-width:700px){.fprog{grid-template-columns:repeat(3,1fr)}}
+.phases{position:relative}
+@media(min-width:800px){.phase:not(:last-child)::after{content:"→";position:absolute;right:-18px;top:50%;font-size:22px;color:var(--ok);font-weight:700}.phase{position:relative}}
+.sticky-cta{display:none}
+@media(max-width:799px){
+ .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid #d6d8d9;box-shadow:0 -4px 14px rgba(11,12,12,.08);transform:translateY(0);transition:transform .2s}
+ .sticky-cta.off{transform:translateY(110%)}
+ .sticky-cta .btn{margin:0;width:100%;min-height:48px}
+ body{padding-bottom:76px}
+}
+abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 16px;padding:0}
+.chips li{margin:0;padding:6px 12px 6px 30px;position:relative;border-radius:999px;background:var(--err-bg);font-size:15px;line-height:20px;font-weight:600}
+.chips.bad li::before{content:"✕";position:absolute;left:11px;top:6px;color:#b02a14;font-weight:700}
+.tiles{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.tiles li{display:flex;align-items:center;gap:12px;margin:0;padding:12px 14px;border:1px solid #d6d8d9;border-radius:var(--r);background:#fff;font-size:16px;line-height:22px;font-weight:600}
+.tiles svg{flex:none}
+@media(min-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
@@ -350,6 +419,8 @@ hr.brk{border-bottom-color:#d6d8d9}
 </div>
 
 <p class="small sec" style="margin-top:-10px">Quick and free.</p>
+<p class="trust"><strong>18,000+</strong> Green Sarathis and projects onboarded (as reported by Earth Carbon Foundation). Questions? Call <a href="tel:+919824025431">+91 98240 25431</a>.</p>
+<div class="ticker" role="group" aria-label="Actions you can add"><div aria-hidden="false">Solar<b>•</b>Energy efficiency<b>•</b>Water<b>•</b>Waste<b>•</b>Trees and biodiversity<b>•</b>Waste heat recovery<b>•</b>Electric mobility<b>•</b>Process improvements<b>•</b>Future environmental assets<b>•</b></div></div>
 
 <hr class="brk">
 <h2 class="l" id="progress">Earth Sarathi impact</h2>
@@ -377,8 +448,9 @@ hr.brk{border-bottom-color:#d6d8d9}
 <div class="cols">
   <div>
     <h3 class="m">The 92% accounting gap</h3>
-    <p>Scattered rooftop solar, EV fleets, biogas, water, waste and industrial efficiency projects lack standardised baselines. Earth Carbon Foundation estimates that 92% of such actions go uncounted, disconnected from carbon revenue and from national Net Zero targets.</p>
-    <div class="inset"><p><strong>Problem:</strong> uncounted actions, no baseline, no carbon revenue.</p></div>
+    <figure class="donut" role="img" aria-label="Estimated 92% of low-carbon actions in India go unaccounted; 8% are accounted"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e5e6e7" stroke-width="6"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#d4351c" stroke-width="6" stroke-dasharray="92 8" transform="rotate(-90 21 21)"/><text x="21" y="22.5" text-anchor="middle" font-size="8" font-weight="700" fill="#0b0c0c">92%</text></svg><figcaption style="margin:0;font-size:16px;line-height:22px;color:#383f43">of low-carbon actions across India go unaccounted, as estimated by Earth Carbon Foundation.</figcaption></figure>
+    <p>Scattered solar, EV fleets, biogas, water, waste and efficiency projects lack standardised baselines, so they stay disconnected from carbon revenue and national Net Zero targets.</p>
+    <ul class="chips bad" aria-label="Problem"><li>Uncounted actions</li><li>No baseline</li><li>No carbon revenue</li></ul>
   </div>
   <div>
     <h3 class="m">One Earth Sarathi portfolio</h3>
@@ -390,7 +462,22 @@ hr.brk{border-bottom-color:#d6d8d9}
     <div class="inset green"><p><strong>Solution:</strong> one structured Environmental Asset Portfolio.</p></div>
   </div>
 </div>
-<a class="btn js-cta" href="#portfolio-intake" role="button" draggable="false">Create My Earth Sarathi Portfolio</a>
+<h3 class="m" style="margin-top:30px">One portfolio instead of separate projects</h3>
+<p>Instead of developing one environmental project at a time, we bring together multiple existing low-carbon and nature-based actions into one structured Environmental Asset Portfolio. This reduces fragmentation, improves visibility and creates a consistent foundation for long-term environmental asset development.</p>
+<div class="vs">
+ <div><h4>Separate projects</h4>
+  <ul class="bad"><li>Solar project, then a carbon project, then it ends</li><li>Water project, then a separate study, then it ends</li><li>Waste project, then a separate consultant, then it ends</li></ul>
+  <p class="note"><strong>Result:</strong> separate projects, reports and costs. Limited scale.</p></div>
+ <div><h4>One Environmental Asset Portfolio</h4>
+  <figure class="fig good" style="margin:0" role="img" aria-label="Solar, water, waste, trees, efficiency, EV fleet and biodiversity all connected to one portfolio">
+  <svg viewBox="-8 0 356 250" aria-hidden="true" font-family="Arial,sans-serif" font-size="13">
+   <g stroke="#00703c" stroke-width="2"><line x1="170" y1="125" x2="170" y2="30"/><line x1="170" y1="125" x2="70" y2="55"/><line x1="170" y1="125" x2="270" y2="55"/><line x1="170" y1="125" x2="45" y2="135"/><line x1="170" y1="125" x2="295" y2="135"/><line x1="170" y1="125" x2="85" y2="215"/><line x1="170" y1="125" x2="255" y2="215"/></g>
+   <circle cx="170" cy="125" r="42" fill="#00703c"/><text x="170" y="121" text-anchor="middle" fill="#fff" font-weight="700">One</text><text x="170" y="137" text-anchor="middle" fill="#fff" font-weight="700">portfolio</text>
+   <g fill="#e6f2ec" stroke="#00703c" stroke-width="1.5"><rect x="130" y="12" width="80" height="26" rx="13"/><rect x="25" y="40" width="90" height="26" rx="13"/><rect x="225" y="40" width="90" height="26" rx="13"/><rect x="0" y="122" width="90" height="26" rx="13"/><rect x="250" y="122" width="90" height="26" rx="13"/><rect x="35" y="202" width="100" height="26" rx="13"/><rect x="205" y="202" width="100" height="26" rx="13"/></g>
+   <g text-anchor="middle" fill="#0b0c0c"><text x="170" y="29">Solar</text><text x="70" y="57">Water</text><text x="270" y="57">Waste</text><text x="45" y="139">Trees</text><text x="295" y="139">Efficiency</text><text x="85" y="219">EV fleet</text><text x="255" y="219">Biodiversity</text></g>
+  </svg></figure>
+  <p class="note"><strong>Result:</strong> continuous development and long-term monitoring under one portfolio, with one partner and registry-ready cohorts.</p></div>
+</div>
 
 <!-- 3. Your Environmental Asset Portfolio (free first step) -->
 <hr class="brk">
@@ -413,52 +500,44 @@ hr.brk{border-bottom-color:#d6d8d9}
 <div class="inset"><h3 class="s">Schedule your development consultation</h3>
   <p>Email <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a><br>Telephone <a href="tel:+919824025431">+91 9824025431</a></p></div>
 
-<!-- 6. Why organisations choose the portfolio approach -->
-<hr class="brk">
-<h2 class="l">Why organisations choose the Environmental Asset Portfolio approach</h2>
-<p class="lead">Instead of developing one environmental project at a time, we bring together multiple existing low-carbon and nature-based actions into one structured Environmental Asset Portfolio. This creates a stronger foundation for long-term environmental asset development.</p>
-<div class="tw"><table>
-  <caption class="vh">Traditional approach compared with the Environmental Asset Portfolio approach</caption>
-  <thead><tr><th scope="col">Traditional approach</th><th scope="col">Environmental Asset Portfolio approach</th></tr></thead>
-  <tbody>
-    <tr><td>One-off: solar, then water, then waste</td><td>All combined: solar, water, waste, trees, efficiency, EV &amp; biodiversity</td></tr>
-    <tr><td>Stops after a single study or report</td><td>Continuous development and long-term monitoring</td></tr>
-    <tr><td>Multiple consultants, higher costs, limited scale</td><td>One partner, registry-ready cohorts</td></tr>
-  </tbody></table></div>
-<p>A structured Environmental Asset Portfolio reduces fragmentation, improves visibility and provides a consistent foundation for long-term environmental asset development.</p>
-
 <!-- 5. I now know -->
 <hr class="brk">
 <h2 class="l">I now know</h2>
 <p class="lead">Professional assessment gives me clarity, confidence and a clear path forward.</p>
-<div class="cols">
-  <div><h3 class="s">My estimated tCO₂e reduction potential</h3><p>Understand the potential annual emissions reduction from my environmental actions.</p></div>
-  <div><h3 class="s">My indicative CER opportunity</h3><p>See the indicative carbon credit (CER) potential available from my portfolio.</p></div>
-  <div><h3 class="s">My environmental asset value</h3><p>Know the value of my environmental assets based on their performance and potential.</p></div>
-  <div><h3 class="s">My Net Zero baseline</h3><p>Establish a clear baseline to measure progress towards my Net Zero goals.</p></div>
-  <div><h3 class="s">My self-reliance score</h3><p>Know my resource self-reliance percentage for energy, water, waste and more.</p></div>
-  <div><h3 class="s">Whether my portfolio is suitable for registry development</h3><p>Get clarity on the eligibility and suitability of my portfolio for registry-based programmes.</p></div>
-</div>
-<h3 class="s">What is required to proceed</h3>
-<p>Receive a clear list of requirements, documentation and next steps to move forward with confidence.</p>
+<ul class="tiles"><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>My estimated tCO₂e reduction potential</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 010 3h-3"/></svg><span>My indicative CER opportunity</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 6-8 12L4 9z"/><path d="M4 9h16"/></svg><span>My environmental asset value</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M5 18l5-6 4 3 5-9"/></svg><span>My Net Zero baseline</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-6"/></svg><span>My self-reliance score</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Whether my portfolio is suitable for registry development</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg><span>What is required to proceed: requirements, documents and next steps</span></li></ul>
 <div class="inset blue"><p><strong>Clarity today. Stronger impact tomorrow.</strong><br>Make informed decisions. Maximise your environmental impact.</p></div>
+<p><a class="btn js-cta" href="#portfolio-intake" role="button" draggable="false">Create My Earth Sarathi Portfolio</a></p>
 
 <!-- 4. Membership -->
 <hr class="brk">
 <h2 class="l" id="membership-tiers" tabindex="-1">Choose your module</h2>
 <p class="lead">Selection is free. Pick the tier that fits your goal.</p>
+<div class="nest" role="img" aria-label="M3 includes M2, and M2 includes M1"><span class="l3">M3 Comply: adds expert-guided add-ons</span><div class="l2"><span>M2 Earn: adds registry readiness and revenue share</span><div class="l1">M1 Track: accounting, Climate Passbook</div></div></div>
 <div class="mc-cards">
 <article class="mc-card"><p class="mc-k">M1</p><h3 class="m">Track <span>(Climate Passbook)</span></h3>
-<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>Individual / Farmer</span><strong>₹500<small>/yr</small></strong></li><li><span>Society / MSME</span><strong>₹1,500<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Up to 50 kW · &lt;100 tCO₂e/yr</dd></div><div><dt>Result</dt><dd>Digital Passbook ID, baseline logging and bundled PoA proposal.</dd></div></dl><button type="button" class="btn tier-pick sec2" data-tier="M1">Start with M1</button></article>
+<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>Individual / Farmer</span><strong>₹500<small>/yr</small></strong></li><li><span>Society / MSME</span><strong>₹1,500<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Up to 50 kW · &lt;100 tCO₂e/yr</dd></div><div><dt>Result</dt><dd>Digital Passbook ID, baseline logging and bundled <abbr title="Programme of Activities">PoA</abbr> proposal.</dd></div></dl><button type="button" class="btn tier-pick sec2" data-tier="M1">Start with M1</button></article>
 <article class="mc-card pop"><span class="mc-badge">Most popular</span><p class="mc-k">M2</p><h3 class="m">Earn <span>(Carbon Income)</span></h3>
-<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>Sub-Micro</span><strong>₹1,000<small>/yr</small></strong></li><li><span>Micro (≤5 MW)</span><strong>₹5,000<small>/yr</small></strong></li><li><span>Small (5–15 MW)</span><strong>₹15,000<small>/yr</small></strong></li><li><span>Large (&gt;15 MW)</span><strong>₹40,000<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Sub-micro clusters to &gt;15 MW</dd></div><div><dt>Result</dt><dd>Everything in M1, plus PDD prep, Gold Standard / Verra / CCTS bundling, and indicative 80%–90% net revenue share.</dd></div></dl><button type="button" class="btn tier-pick" data-tier="M2">Choose M2</button></article>
+<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>Sub-Micro</span><strong>₹1,000<small>/yr</small></strong></li><li><span>Micro (≤5 MW)</span><strong>₹5,000<small>/yr</small></strong></li><li><span>Small (5–15 MW)</span><strong>₹15,000<small>/yr</small></strong></li><li><span>Large (&gt;15 MW)</span><strong>₹40,000<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Sub-micro clusters to &gt;15 MW</dd></div><div><dt>Result</dt><dd>Everything in M1, plus <abbr title="Project Design Document">PDD</abbr> prep, Gold Standard / Verra / <abbr title="Carbon Credit Trading Scheme (India)">CCTS</abbr> bundling, and indicative 80%–90% net revenue share.</dd></div></dl><button type="button" class="btn tier-pick" data-tier="M2">Choose M2</button></article>
 <article class="mc-card"><p class="mc-k">M3</p><h3 class="m">Comply <span>(Expert-Guided Add-ons)</span></h3>
-<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>base · add-ons quoted separately</span><strong>₹25,000<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Any scale needing compliance beyond accounting &amp; revenue share</dd></div><div><dt>Result</dt><dd>Full M1 + M2, plus tailor-made post-activation proposals for ESG/BRSR, SBTi/Net Zero 2070, ISO/BSI/GRI/CDP, CBAM, portal submissions, and international covenants/pledging.</dd></div></dl><button type="button" class="btn tier-pick sec2" data-tier="M3">Activate M3</button></article>
+<p class="mc-fl">Fee (+ 18% GST)</p><ul class="mc-fee"><li><span>base · add-ons quoted separately</span><strong>₹25,000<small>/yr</small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Any scale needing compliance beyond accounting &amp; revenue share</dd></div><div><dt>Result</dt><dd>Full M1 + M2, plus tailor-made post-activation proposals for ESG/<abbr title="Business Responsibility and Sustainability Report">BRSR</abbr>, SBTi/Net Zero 2070, ISO/BSI/GRI/CDP, <abbr title="Carbon Border Adjustment Mechanism">CBAM</abbr>, portal submissions, and international covenants/pledging.</dd></div></dl><button type="button" class="btn tier-pick sec2" data-tier="M3">Activate M3</button></article>
 </div>
 <div class="mc-table tw"><table>
 <caption class="vh">Comparison of modules M1, M2 and M3</caption>
 <thead><tr><td></td><th scope="col" class=""><span class="mc-k">M1</span><strong>Track</strong><span>Climate Passbook</span></th><th scope="col" class="pop"><span class=mc-badge>Most popular</span><span class="mc-k">M2</span><strong>Earn</strong><span>Carbon Income</span></th><th scope="col" class=""><span class="mc-k">M3</span><strong>Comply</strong><span>Expert-Guided Add-ons</span></th></tr></thead>
-<tbody><tr><th scope="row">Fee (+ 18% GST)</th><td class=""><ul class="mc-fee"><li><span>Individual / Farmer</span><strong>₹500<small>/yr</small></strong></li><li><span>Society / MSME</span><strong>₹1,500<small>/yr</small></strong></li></ul></td><td class="pop"><ul class="mc-fee"><li><span>Sub-Micro</span><strong>₹1,000<small>/yr</small></strong></li><li><span>Micro (≤5 MW)</span><strong>₹5,000<small>/yr</small></strong></li><li><span>Small (5–15 MW)</span><strong>₹15,000<small>/yr</small></strong></li><li><span>Large (&gt;15 MW)</span><strong>₹40,000<small>/yr</small></strong></li></ul></td><td class=""><ul class="mc-fee"><li><span>base · add-ons quoted separately</span><strong>₹25,000<small>/yr</small></strong></li></ul></td></tr><tr><th scope="row">Scale</th><td class="">Up to 50 kW · &lt;100 tCO₂e/yr</td><td class="pop">Sub-micro clusters to &gt;15 MW</td><td class="">Any scale needing compliance beyond accounting &amp; revenue share</td></tr><tr><th scope="row">Result</th><td class="">Digital Passbook ID, baseline logging and bundled PoA proposal.</td><td class="pop">Everything in M1, plus PDD prep, Gold Standard / Verra / CCTS bundling, and indicative 80%–90% net revenue share.</td><td class="">Full M1 + M2, plus tailor-made post-activation proposals for ESG/BRSR, SBTi/Net Zero 2070, ISO/BSI/GRI/CDP, CBAM, portal submissions, and international covenants/pledging.</td></tr><tr class="mc-act"><td></td><td class=""><button type="button" class="btn tier-pick sec2" data-tier="M1">Start with M1</button></td><td class="pop"><button type="button" class="btn tier-pick" data-tier="M2">Choose M2</button></td><td class=""><button type="button" class="btn tier-pick sec2" data-tier="M3">Activate M3</button></td></tr></tbody></table></div>
+<tbody><tr><th scope="row">Fee (+ 18% GST)</th><td class=""><ul class="mc-fee"><li><span>Individual / Farmer</span><strong>₹500<small>/yr</small></strong></li><li><span>Society / MSME</span><strong>₹1,500<small>/yr</small></strong></li></ul></td><td class="pop"><ul class="mc-fee"><li><span>Sub-Micro</span><strong>₹1,000<small>/yr</small></strong></li><li><span>Micro (≤5 MW)</span><strong>₹5,000<small>/yr</small></strong></li><li><span>Small (5–15 MW)</span><strong>₹15,000<small>/yr</small></strong></li><li><span>Large (&gt;15 MW)</span><strong>₹40,000<small>/yr</small></strong></li></ul></td><td class=""><ul class="mc-fee"><li><span>base · add-ons quoted separately</span><strong>₹25,000<small>/yr</small></strong></li></ul></td></tr><tr><th scope="row">Scale</th><td class="">Up to 50 kW · &lt;100 tCO₂e/yr</td><td class="pop">Sub-micro clusters to &gt;15 MW</td><td class="">Any scale needing compliance beyond accounting &amp; revenue share</td></tr><tr><th scope="row">Result</th><td class="">Digital Passbook ID, baseline logging and bundled <abbr title="Programme of Activities">PoA</abbr> proposal.</td><td class="pop">Everything in M1, plus <abbr title="Project Design Document">PDD</abbr> prep, Gold Standard / Verra / <abbr title="Carbon Credit Trading Scheme (India)">CCTS</abbr> bundling, and indicative 80%–90% net revenue share.</td><td class="">Full M1 + M2, plus tailor-made post-activation proposals for ESG/<abbr title="Business Responsibility and Sustainability Report">BRSR</abbr>, SBTi/Net Zero 2070, ISO/BSI/GRI/CDP, <abbr title="Carbon Border Adjustment Mechanism">CBAM</abbr>, portal submissions, and international covenants/pledging.</td></tr><tr class="mc-act"><td></td><td class=""><button type="button" class="btn tier-pick sec2" data-tier="M1">Start with M1</button></td><td class="pop"><button type="button" class="btn tier-pick" data-tier="M2">Choose M2</button></td><td class=""><button type="button" class="btn tier-pick sec2" data-tier="M3">Activate M3</button></td></tr></tbody></table></div>
+<div class="mc-viz">
+<h3 class="m" style="margin-top:26px">M2 annual fee by scale <span class="sec" style="font-weight:400">(+ 18% GST)</span></h3>
+<div class="bars" role="img" aria-label="M2 fee: Sub-Micro 1,000 rupees, Micro 5,000, Small 15,000, Large 40,000 per year">
+<div><span>Sub-Micro</span><span class="track2"><i style="width:2.5%"><b>₹1,000</b></i></span></div>
+<div><span>Micro (≤5 MW)</span><span class="track2"><i style="width:12.5%"><b>₹5,000</b></i></span></div>
+<div><span>Small (5–15 MW)</span><span class="track2"><i style="width:37.5%"><b>₹15,000</b></i></span></div>
+<div><span>Large (&gt;15 MW)</span><span class="track2"><i style="width:100%;max-width:calc(100% - 0px)"><b style="left:auto;right:8px;color:#fff">₹40,000</b></i></span></div>
+</div>
+<h3 class="m">M2 credit revenue split <span class="sec" style="font-weight:400">(indicative)</span></h3>
+<div class="split" role="img" aria-label="Member receives 80 to 90 percent and Earth Carbon Foundation 10 to 20 percent of net revenue"><span class="sm">Member 80%</span><span class="sv">+10%</span><span class="se">ECF 10%</span></div>
+<p class="legend"><span><strong>Member:</strong> 80%–90%</span><span><strong>ECF:</strong> 10%–20%</span><span>Hatched share goes to either side, as set in your agreement.</span></p>
+</div>
+<p><a class="btn js-cta" href="#portfolio-intake" role="button" draggable="false">Create My Earth Sarathi Portfolio</a></p>
 <p class="small sec">All fees are annual. Fees, revenue shares and services shown here are indicative and set out in the membership agreement you sign.</p>
 
 <!-- 5. FAQ -->
@@ -466,33 +545,15 @@ hr.brk{border-bottom-color:#d6d8d9}
 <details class="faq"><summary>Can I upgrade later?</summary><p>Yes. Your Portfolio/Passbook ID, baseline data, and M2 revenue-share terms carry over seamlessly.</p></details>
 <details class="faq"><summary>What is excluded from the membership fee?</summary><p>18% GST, actual third-party registry/VVB fees (M2, reimbursed 100% before submission), and optional M3 add-on proposals (quoted after activation and data review).</p></details>
 
-<section class="dual" id="dual-track" aria-labelledby="dual-h">
-  <h3 class="m" id="dual-h">How Our Dual-Track Model Works</h3>
-  <div class="inset blue"><p><strong>Step 1: Annual Portal Membership.</strong> Covers 12-month portal access, data screening, and preparation of a registry- or compliance-ready proposal.</p></div>
-  <div class="trk">
-    <h4>Track 1: Carbon Monetization (Modules M1–M2)</h4>
-    <ol class="flow">
-      <li>Annual Membership</li>
-      <li>Registry-Ready Proposal</li>
-      <li>100% Actuals Reimbursement (Registry/VVB/Issuance paid before submission)</li>
-      <li>Credit Issuance</li>
-      <li>Market Realization</li>
-      <li>80%–90% Member / 10%–20% ECF Revenue Share</li>
-    </ol>
-  </div>
-  <div class="trk t2">
-    <h4>Track 2: Opt-In Compliance (M3 add-on packs)</h4>
-    <ol class="flow">
-      <li>Annual Membership</li>
-      <li>Compliance-Ready Proposal</li>
-      <li>100% Actuals Reimbursement (Auditor/Authority fees paid before filing)</li>
-      <li>Certification / Filing Completion</li>
-      <li>Agreed % Execution Service Charge</li>
-    </ol>
-    <p class="small sec" style="margin:10px 0 0">Add-on services start only after you agree a separate add-on proposal with our team and expert professionals. Your accounting and revenue-share proposal is unaffected.</p>
-  </div>
-  <p class="small sec">Terms, reimbursements and revenue shares are set out in the membership agreement you sign, and depend on registry rules and credit realisation.</p>
-</section>
+<details class="faq" id="dual-track"><summary>How do the two tracks work?</summary><div style="padding:0 16px 16px">
+<p><strong>Annual Portal Membership</strong> covers 12-month portal access, data screening, and preparation of a registry- or compliance-ready proposal.</p>
+<h4 style="margin:14px 0 10px">Track 1: Carbon Monetization (Modules M1–M2)</h4>
+<ol class="flowh"><li>Annual Membership</li><li>Registry-Ready Proposal</li><li class="money">100% Actuals Reimbursement (Registry/VVB/Issuance paid before submission)</li><li>Credit Issuance</li><li>Market Realization</li><li class="money">80%–90% Member / 10%–20% ECF Revenue Share</li></ol>
+<h4 style="margin:22px 0 10px">Track 2: Opt-In Compliance (M3 add-on packs)</h4>
+<ol class="flowh"><li>Annual Membership</li><li>Compliance-Ready Proposal</li><li class="money">100% Actuals Reimbursement (Auditor/Authority fees paid before filing)</li><li>Certification / Filing Completion</li><li>Agreed % Execution Service Charge</li></ol>
+<p class="small sec" style="margin:14px 0 0">Add-on services start only after you agree a separate add-on proposal with our team and expert professionals. Your accounting and revenue-share proposal is unaffected. Terms, reimbursements and revenue shares are set out in the membership agreement you sign, and depend on registry rules and credit realisation.</p></div></details>
+<details class="faq"><summary>What do the short terms mean?</summary><p><strong>PDD:</strong> Project Design Document. <strong>PoA:</strong> Programme of Activities, which bundles many small actions. <strong>VVB:</strong> Validation and Verification Body, the independent auditor. <strong>CCTS:</strong> India's Carbon Credit Trading Scheme. <strong>BRSR:</strong> Business Responsibility and Sustainability Report. <strong>CBAM:</strong> Carbon Border Adjustment Mechanism (EU/UK). <strong>tCO₂e:</strong> tonnes of carbon dioxide equivalent. <strong>GST:</strong> Goods and Services Tax.</p></details>
+
 
 <!-- Registration and multi-action intake -->
 <hr class="brk">
@@ -500,6 +561,8 @@ hr.brk{border-bottom-color:#d6d8d9}
 <h2 class="l" id="portfolio-intake" tabindex="-1">Create My Earth Sarathi Portfolio</h2>
 <p class="lead">Tell us about your organisation and add every low-carbon or nature-based action you already have. Creating your portfolio is free. Membership fees, where they apply, are explained after we review it.</p>
 
+<div class="inset blue"><p class="small"><strong>What you will need:</strong> your name, mobile number, email, and at least one action with its size (for example, 5 kW of solar). It takes about two minutes.</p></div>
+<ol class="fprog" aria-label="Form steps"><li><span>1</span>Your organisation</li><li><span>2</span>Your actions</li><li><span>3</span>Your module, then submit</li></ol>
 <div class="es" id="errSummary" role="alert" tabindex="-1" hidden>
   <h2 class="m" id="errTitle"></h2>
   <ul id="errList"></ul>
@@ -510,28 +573,28 @@ hr.brk{border-bottom-color:#d6d8d9}
     <legend class="m">1. Your organisation</legend>
     <div class="fg"><label for="orgName">Name or organisation</label>
       <span class="error-message" id="orgName-e" data-err="orgName"></span>
-      <input class="input w30" id="orgName" name="orgName" maxlength="120" autocomplete="organization" aria-describedby="orgName-e"></div>
+      <input class="input w30" id="orgName" name="orgName" placeholder="e.g. Green Valley Housing Society" maxlength="120" autocomplete="organization" aria-describedby="orgName-e"></div>
     <div class="fg"><label for="orgType">Participation type</label>
       <span class="error-message" id="orgType-e" data-err="orgType"></span>
       <select class="input w30" id="orgType" name="orgType" aria-describedby="orgType-e"><option value="">Select</option><option>Individual</option><option>Family</option><option>Community/Society</option><option>Gated Community</option><option>Institution/Campus</option><option>MSME/Business</option><option>Industry/Trade Association</option><option>Municipality/Local Body</option><option>Corporate/Anchor</option></select></div>
     <div class="fg"><label for="contactName">Contact person</label>
       <span class="error-message" id="contactName-e" data-err="contactName"></span>
-      <input class="input w20" id="contactName" name="contactName" maxlength="80" autocomplete="name" aria-describedby="contactName-e"></div>
+      <input class="input w20" id="contactName" name="contactName" placeholder="e.g. Asha Patel" maxlength="80" autocomplete="name" aria-describedby="contactName-e"></div>
     <div class="fg"><label for="mobile">Mobile number</label>
       <span class="hint" id="mobile-h">10-digit Indian mobile number, for example 98765 43210. For an international number, start with + and the country code.</span>
       <span class="error-message" id="mobile-e" data-err="mobile"></span>
-      <input class="input w20" id="mobile" name="mobile" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="mobile-h mobile-e"></div>
+      <input class="input w20" id="mobile" name="mobile" placeholder="e.g. 98765 43210" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" aria-describedby="mobile-h mobile-e"></div>
     <div class="fg"><label for="email">Email address</label>
       <span class="error-message" id="email-e" data-err="email"></span>
-      <input class="input w30" id="email" name="email" type="email" maxlength="120" autocomplete="email" spellcheck="false" aria-describedby="email-e"></div>
+      <input class="input w30" id="email" name="email" placeholder="e.g. name@example.com" type="email" maxlength="120" autocomplete="email" spellcheck="false" aria-describedby="email-e"></div>
     <div class="fg"><label for="state">State</label>
       <span class="error-message" id="state-e" data-err="state"></span>
-      <input class="input w20" id="state" name="state" maxlength="60" autocomplete="address-level1" aria-describedby="state-e"></div>
+      <input class="input w20" id="state" name="state" placeholder="e.g. Gujarat" maxlength="60" autocomplete="address-level1" aria-describedby="state-e"></div>
     <div class="fg"><label for="district">District <span class="sec">(optional)</span></label>
-      <input class="input w20" id="district" name="district" maxlength="60"></div>
+      <input class="input w20" id="district" name="district" placeholder="e.g. Ahmedabad" maxlength="60"></div>
     <div class="fg"><label for="city">City, village or locality</label>
       <span class="error-message" id="city-e" data-err="city"></span>
-      <input class="input w20" id="city" name="city" maxlength="80" autocomplete="address-level2" aria-describedby="city-e"></div>
+      <input class="input w20" id="city" name="city" placeholder="e.g. Satellite or your village" maxlength="80" autocomplete="address-level2" aria-describedby="city-e"></div>
   </fieldset>
 
   <hr class="brk m">
@@ -561,7 +624,7 @@ hr.brk{border-bottom-color:#d6d8d9}
     <div class="fg"><label for="fingerprint">Asset fingerprint <span class="sec">(optional now)</span></label>
       <span class="hint" id="fingerprint-h">Meter serial number, vehicle VIN, GPS pin or GSTIN. You can add it now or in step 2. It stops the same asset being entered twice.</span>
       <span class="error-message" id="fingerprint-e" data-err="fingerprint"></span>
-      <input class="input w30" id="fingerprint" name="fingerprint" maxlength="60" autocomplete="off" aria-describedby="fingerprint-h fingerprint-e"></div>
+      <input class="input w30" id="fingerprint" name="fingerprint" placeholder="e.g. meter serial number" maxlength="60" autocomplete="off" aria-describedby="fingerprint-h fingerprint-e"></div>
   </fieldset>
 
   <hr class="brk m">
@@ -697,10 +760,10 @@ window.ECF_CONFIG = {
       '<div class="hd"><h3 class="s t" style="margin:0">Action</h3><button type="button" class="linkbtn rm">Remove<span class="vh"> this action</span></button></div>'+
       row("Action type","type",'<select class="input w30" data-f="type"><option value="">Select</option>'+opts(ACTION_TYPES)+'</select>')+
       row("Status","status",'<select class="input w30" data-f="status">'+opts(STATUSES)+'</select>')+
-      row("Scale or quantity","qty",'<input class="input w10" data-f="qty" type="number" inputmode="decimal" min="0" step="any">',"For solar, the installed capacity in kW. For trees, the number of trees. For energy efficiency, the kWh saved per year.")+
+      row("Scale or quantity","qty",'<input class="input w10" data-f="qty" placeholder="e.g. 5" type="number" inputmode="decimal" min="0" step="any">',"For solar, the installed capacity in kW. For trees, the number of trees. For energy efficiency, the kWh saved per year.")+
       row("Unit","unit",'<select class="input w20" data-f="unit">'+opts(UNITS)+'</select>')+
       '<div class="inset prev" aria-live="polite"><p class="small" style="margin:0" data-prev></p></div>'+
-      row("Short description <span class=\"sec\">(optional)</span>","desc",'<input class="input w30" data-f="desc" maxlength="200">');
+      row("Short description <span class=\"sec\">(optional)</span>","desc",'<input class="input w30" data-f="desc" maxlength="200" placeholder="e.g. Rooftop solar on society building">');
     box.appendChild(d); renumber();
     d.addEventListener("input",function(){upd(d)}); d.addEventListener("change",function(){upd(d)}); upd(d);
     $(".rm",d).addEventListener("click",function(){
@@ -971,6 +1034,13 @@ window.ECF_CONFIG = {
       });
   });
 })();
+</script>
+<div class="sticky-cta" id="stickyCta"><a class="btn js-cta" href="#portfolio-intake" role="button" draggable="false">Create My Earth Sarathi Portfolio</a></div>
+<script>
+(function(){try{var bar=document.getElementById("stickyCta");if(!bar||!("IntersectionObserver" in window))return;
+var seen={};function upd(){var any=false;for(var k in seen){if(seen[k])any=true;}bar.classList.toggle("off",any);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});upd();});
+["regForm","kbgForm"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}catch(e){}})();
 </script>
 </body>
 </html>
