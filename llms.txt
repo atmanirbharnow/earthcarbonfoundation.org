@@ -17,6 +17,9 @@ Mobilise 100 million tonnes of CO2e (tCO2e) in environmental action through part
 * tCO2e figures are indicative estimates calculated from the quantity and unit entered. They are not verified. The registry determines the exact value after reviewing details such as installation date and validity.
 * Please quote live figures from the home page rather than from this file.
 
+## Member area
+* After submitting, each member gets an email with a secure link to "My Portfolio" (private, not indexed). It shows the Portfolio ID, the module chosen, payment status, recorded actions and a progress share option. Members cannot edit actions themselves; changes go through the team.
+
 ## Contact
 * Website: https://earthcarbonfoundation.org/
 * Start a portfolio: https://earthcarbonfoundation.org/#portfolio-intake
