@@ -408,7 +408,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <header class="hdr">
   <div class="wc">
     <a class="brand" href="#main-content">Earth Carbon Foundation<small>Earth Sarathi Initiative</small></a>
-    <nav aria-label="Main"><a href="#membership-tiers">Modules</a><a href="#kbg-executive-desk">Executive Desk</a><a class="js-cta" href="#portfolio-intake">Create my portfolio</a></nav>
+    <nav aria-label="Main"><a href="#membership-tiers">Modules</a><a href="#kbg-executive-desk">Executive Desk</a><a class="js-cta" href="#portfolio-intake">Create my portfolio</a><a href="portfolio.html">My Portfolio</a></nav>
   </div>
 </header>
 
@@ -1037,7 +1037,7 @@ window.ECF_CONFIG = {
             '<button type="button" class="btn sec2" id="againBtn">Submit another portfolio</button>';
           $("h2",s).textContent = d.duplicate ? "We already have this submission" : "Portfolio created";
           $(".pid",s).textContent = d.portfolioId || "";
-          $(".est-line",s).textContent="We will email you an acknowledgement with your Portfolio ID. Please check your spam folder if you do not see it.";
+          $(".est-line",s).textContent="We will email you an acknowledgement with your Portfolio ID and a secure link to My Portfolio, where you can follow your progress and share it. Please check your spam folder if you do not see it.";
           var ml=p.module+": "+MODULES[p.module]+(p.addOn?" with "+p.addOn+" add-on guidance":""), tl=ml+(p.tierChoice?" ("+p.tierChoice+")":"");
           var pm=pickPricing(p,d), okLink=!!pm && /^https:\/\/(rzp\.io|pages\.razorpay\.com|razorpay\.com)\//.test(pm.razorpayUrl);
           $(".tier-line",s).textContent = p.module==="FREE" ? "You chose the free record. It is recorded, not verified, and you can upgrade at any time with the same Portfolio ID." : (tl ? ("Your preferred module is "+tl+". Your proposal with the tCO₂e calculation follows from our team. Fees and services are set out in the membership agreement."+(okLink?" Complete your annual membership payment below to activate your portfolio:":"")) : "");
