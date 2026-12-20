@@ -1142,9 +1142,10 @@ window.ECF_CONFIG = {
 <div class="sticky-cta" id="stickyCta"><a class="btn js-cta" href="#portfolio-intake" role="button" draggable="false">Create My Earth Sarathi Account</a></div>
 <script>
 (function(){try{var bar=document.getElementById("stickyCta");if(!bar||!("IntersectionObserver" in window))return;
-var seen={};function upd(){var any=false;for(var k in seen){if(seen[k])any=true;}bar.classList.toggle("off",any);}
+var seen={};var rf=document.getElementById("regForm");function upd(){var any=!!(rf&&rf.hidden);for(var k in seen){if(seen[k])any=true;}bar.classList.toggle("off",any);}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});upd();});
-["regForm","kbgForm"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});}catch(e){}})();
+["regForm","kbgForm"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
+if(rf&&"MutationObserver" in window)new MutationObserver(upd).observe(rf,{attributes:true,attributeFilter:["hidden"]});}catch(e){}})();
 </script>
 </body>
 </html>
