@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Portfolio | Earth Sarathi</title>
+<title>My Account | Earth Sarathi</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b0c0c">
@@ -394,7 +394,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 .band-l li{margin:0;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-size:16px;line-height:22px;font-weight:600}
 @media(min-width:800px){.band{padding:28px 32px}.band-h{font-size:32px;line-height:38px}.band-l{grid-template-columns:repeat(4,1fr);gap:12px}}
 
-/* My Portfolio page */
+/* My Account page */
 .mp-grid{display:grid;gap:16px;grid-template-columns:1fr;margin:0 0 28px}
 @media(min-width:760px){.mp-grid{grid-template-columns:1fr 1fr}}
 .mp-card{border:1px solid #d6d8d9;border-radius:var(--r);padding:18px;background:#fff;box-shadow:var(--soft)}
@@ -420,20 +420,20 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <header class="hdr">
   <div class="wc">
     <a class="brand" href="/">Earth Carbon Foundation<small>Earth Sarathi Initiative</small></a>
-    <nav aria-label="Main"><a href="/#membership-tiers">Modules</a><a href="/#portfolio-intake">Create my portfolio</a></nav>
+    <nav aria-label="Main"><a href="/#membership-tiers">Modules</a><a href="/#portfolio-intake">Create my account</a></nav>
   </div>
 </header>
 <main class="wc" id="main-content">
-<h1 class="xl">My Portfolio</h1>
+<h1 class="xl">My Account</h1>
 
-<div id="mpLoading" role="status"><p class="lead">Opening your portfolio…</p></div>
+<div id="mpLoading" role="status"><p class="lead">Opening your account…</p></div>
 
 <section id="mpSignin" hidden>
   <p class="lead" id="mpSigninMsg">Use the secure link in your acknowledgement email. If it has expired or you cannot find it, we can send a new one.</p>
   <form id="mpLinkForm" novalidate class="mp-card" style="max-width:560px">
     <div class="fg"><label for="mpEmail">Email address you used</label>
       <input class="input" id="mpEmail" type="email" autocomplete="email" placeholder="e.g. asha@example.com" maxlength="120"></div>
-    <div class="fg"><label for="mpPid">Portfolio ID</label>
+    <div class="fg"><label for="mpPid">Account ID</label>
       <input class="input w20" id="mpPid" placeholder="ECF-ES-2026-000123" maxlength="30" autocapitalize="characters"></div>
     <p class="mp-note" id="mpLinkMsg" role="status"></p>
     <button class="btn" type="submit" id="mpLinkBtn">Email me a new link</button>
@@ -442,7 +442,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 
 <div id="mpApp" hidden>
   <div class="mp-top"><p class="mp-note" style="margin:0">Signed in with your secure link.</p><button type="button" id="mpOut">Close this session</button></div>
-  <div class="panel"><h2 id="mpOrg"></h2><div class="body">Your Portfolio ID<strong id="mpId"></strong></div></div>
+  <div class="panel"><h2 id="mpOrg"></h2><div class="body">Your Account ID<strong id="mpId"></strong></div></div>
   <p class="mp-note" id="mpMeta"></p>
 
   <h2 class="m">Your progress</h2>
@@ -462,17 +462,17 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
           <button class="btn sec2" type="submit">Send payment reference</button>
         </form>
       </div>
-      <div id="mpUp" hidden><p>You can move to a paid module at any time with the same Portfolio ID.</p><a class="btn sec2" href="/#membership-tiers">See the modules</a></div>
+      <div id="mpUp" hidden><p>You can move to a paid module at any time with the same Account ID.</p><a class="btn sec2" href="/#membership-tiers">See the modules</a></div>
     </section>
     <section class="mp-card" aria-labelledby="mpActH"><h2 class="m" id="mpActH">Your recorded actions</h2>
       <ul class="mp-acts" id="mpActs"></ul>
-      <p class="mp-note" style="margin-top:12px">To change or remove an action, write to <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a> with your Portfolio ID. Changes go through our team so that no action is counted twice.</p>
+      <p class="mp-note" style="margin-top:12px">To change or remove an action, write to <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a> with your Account ID. Changes go through our team so that no action is counted twice.</p>
     </section>
   </div>
 
   <section class="mp-card" aria-labelledby="mpShH"><h2 class="m" id="mpShH">Share your progress</h2>
     <p class="mp-quote" id="mpQuote"></p>
-    <p class="mp-note">The message carries no Portfolio ID, name or private link, only the public address of the website.</p>
+    <p class="mp-note">The message carries no Account ID, name or private link, only the public address of the website.</p>
     <div class="mp-share" id="mpShare"></div>
     <p class="mp-note" id="mpShMsg" role="status"></p>
   </section>
@@ -484,7 +484,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       <div><h2>Earth Carbon Foundation</h2><p>Earth Sarathi: cooperative climate stewardship</p>
         <address style="font-style:normal">358, Saraswatinagar<br>Azad Society Road, Ambawadi<br>Ahmedabad 380015<br>Gujarat, India</address></div>
       <div><h2>Contact</h2><ul class="plain"><li>Email <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a></li><li>Telephone <a href="tel:+919824025431">+91 9824025431</a></li></ul></div>
-      <div><h2>What we do</h2><ul class="plain"><li>Earth Sarathi Portfolio</li><li>Professional Environmental Asset Development</li><li>Registry development and monitoring</li></ul></div>
+      <div><h2>What we do</h2><ul class="plain"><li>Earth Sarathi Account</li><li>Professional Environmental Asset Development</li><li>Registry development and monitoring</li></ul></div>
     </div>
     <div class="meta"><p class="small" style="margin:0">© 2026 Earth Carbon Foundation | Earth Sarathi Initiative | Registered Section 8 Non-Profit Company (CIN: U85300GJ2019NPL106818) | 358, Saraswatinagar, Azad Society Road, Ambawadi, Ahmedabad 380015, Gujarat, India.</p></div>
   </div>
@@ -526,7 +526,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
   function steps(d){
     var paid=d.level!=="FREE", payOk=d.paymentStatus==="Paid";
     var list=[
-      {t:"Portfolio recorded",s:"Your Portfolio ID is issued and your actions are on file.",done:true},
+      {t:"Account recorded",s:"Your Account ID is issued and your actions are on file.",done:true},
       {t:"Module selected",s:"You chose "+LEVELS[d.level]+".",done:true}
     ];
     if(paid) list.push({t:"Payment",s:payOk?"Payment confirmed by our team.":d.paymentStatus==="Reported"?"Payment reference received. Our team is confirming it.":"Pay the annual membership fee to activate your module.",done:payOk});
@@ -536,8 +536,8 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
   }
   function stageText(d){
     var n=d.actions.length, a=n+" climate action"+(n===1?"":"s");
-    if(d.level!=="FREE"&&d.paymentStatus==="Paid") return "My Earth Sarathi Portfolio is active: "+a+" recorded and a membership with Earth Carbon Foundation. Record your own climate actions, free:";
-    return "I have recorded "+a+" in my Earth Sarathi Portfolio with Earth Carbon Foundation. Record yours, free:";
+    if(d.level!=="FREE"&&d.paymentStatus==="Paid") return "My Earth Sarathi Account is active: "+a+" recorded and a membership with Earth Carbon Foundation. Record your own climate actions, free:";
+    return "I have recorded "+a+" in my Earth Sarathi Account with Earth Carbon Foundation. Record yours, free:";
   }
   function render(d){
     DATA=d; show("#mpApp");
@@ -557,7 +557,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     if(d.level==="FREE"){ $("#mpMemTxt").textContent="Your actions are recorded, not verified, and no carbon figure is calculated at this level."; up.hidden=false; }
     else if(d.paymentStatus==="Paid"){ $("#mpMemTxt").textContent="Your membership is active. Our team will send your proposal by email."; }
     else {
-      $("#mpMemTxt").textContent=d.paymentStatus==="Reported"?"We have your payment reference and are confirming it.":"Complete your annual membership payment to activate your portfolio.";
+      $("#mpMemTxt").textContent=d.paymentStatus==="Reported"?"We have your payment reference and are confirming it.":"Complete your annual membership payment to activate your account.";
       if(pm){ pay.hidden=false; $("#mpFee").textContent=pm.tier+" · "+pm.band+": "+inr(pm.baseInr)+"/yr + 18% GST ("+inr(pm.gstInr)+") = "+inr(pm.totalInr)+" per year.";
         var b=$("#mpPayBtn"); b.href=pm.razorpayUrl; b.textContent="Pay "+inr(pm.totalInr)+" now via Razorpay"; }
     }
@@ -579,12 +579,12 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     if(!TOK){ show("#mpSignin"); return; }
     fetch(API+"?action=me&t="+encodeURIComponent(TOK)).then(function(r){return r.json()}).then(function(d){
       if(d&&d.ok) render(d);
-      else { try{sessionStorage.removeItem("ecf_t")}catch(_){} TOK=""; $("#mpSigninMsg").textContent=(d&&d.expired)?"Your link has expired. Enter your details and we will email a new one.":"We could not open that portfolio. Enter your details to get a new link."; show("#mpSignin"); }
+      else { try{sessionStorage.removeItem("ecf_t")}catch(_){} TOK=""; $("#mpSigninMsg").textContent=(d&&d.expired)?"Your link has expired. Enter your details and we will email a new one.":"We could not open that account. Enter your details to get a new link."; show("#mpSignin"); }
     }).catch(function(){ show("#mpSignin"); $("#mpSigninMsg").textContent="We could not reach the server. Please try again in a moment."; });
   }
   $("#mpLinkForm").addEventListener("submit",function(ev){ev.preventDefault();
     var em=$("#mpEmail").value.trim(), pid=$("#mpPid").value.trim().toUpperCase(), m=$("#mpLinkMsg");
-    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!/^ECF-ES-\d{4}-\d{6}$/.test(pid)){ m.textContent="Enter the email address you used and your Portfolio ID, for example ECF-ES-2026-000123."; return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)||!/^ECF-ES-\d{4}-\d{6}$/.test(pid)){ m.textContent="Enter the email address you used and your Account ID, for example ECF-ES-2026-000123."; return; }
     var b=$("#mpLinkBtn"); b.disabled=true; m.textContent="Sending…";
     post({formType:"member",op:"newlink",email:em,portfolioId:pid}).then(function(d){m.textContent=(d&&d.message)||"If those details match, a new link has been emailed."}).catch(function(){m.textContent="Could not send. Please try again."}).then(function(){b.disabled=false});
   });
