@@ -395,6 +395,11 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 .pillars li{counter-increment:pl;position:relative;margin:0 0 12px;padding:14px 14px 14px 58px;border:1px solid #d6d8d9;border-radius:var(--r);background:#fff}
 .pillars li::before{content:counter(pl);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;font-weight:600;text-align:center;line-height:30px}
 .pillars h4{margin:0 0 4px;font-size:17px;line-height:23px}.pillars p{margin:0;font-size:16px;line-height:23px}
+.band{margin:26px 0 8px;padding:22px 20px;border-radius:var(--r);background:var(--ok);color:#fff;text-align:center;box-shadow:var(--soft)}
+.band-h{margin:0 0 14px;font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.01em}
+.band-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.band-l li{margin:0;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-size:16px;line-height:22px;font-weight:600}
+@media(min-width:800px){.band{padding:28px 32px}.band-h{font-size:32px;line-height:38px}.band-l{grid-template-columns:repeat(4,1fr);gap:12px}}
 </style>
 </head>
 <body>
@@ -450,30 +455,33 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 
 <!-- 2. Why scattered actions miss targets -->
 <hr class="brk">
-<h2 class="l">From Scattered Actions to Collective Values</h2>
+<h2 class="l">Why scattered actions miss their targets</h2>
 <div class="cols">
   <div>
     <h3 class="m">The 92% accounting gap</h3>
     <figure class="donut" role="img" aria-label="Estimated 92% of low-carbon actions in India go unaccounted; 8% are accounted"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e5e6e7" stroke-width="6"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#d4351c" stroke-width="6" stroke-dasharray="92 8" transform="rotate(-90 21 21)"/><text x="21" y="22.5" text-anchor="middle" font-size="8" font-weight="700" fill="#0b0c0c">92%</text></svg><figcaption style="margin:0;font-size:16px;line-height:22px;color:#383f43">of low-carbon actions across India go unaccounted, as estimated by Earth Carbon Foundation.</figcaption></figure>
-    <p>Scattered solar, EV fleets, biogas, water, waste and efficiency projects lack standardised baselines, so they stay disconnected from carbon revenue and national Net Zero targets.</p>
-    <ul class="chips bad" aria-label="Problem"><li>Uncounted actions</li><li>No baseline</li><li>No carbon revenue</li></ul>
+    <p>Scattered solar, EV fleets, biogas, water, waste and efficiency projects typically end up with:</p>
+    <ul class="chips bad" aria-label="Problem"><li>No standardised baseline</li><li>No carbon revenue</li><li>No link to national Net Zero targets</li></ul>
   </div>
   <div>
     <h3 class="m">One Earth Sarathi Portfolio</h3>
     <ol class="pillars">
-      <li><h4>Collective Scale – Local to Global</h4><p>Bringing together small and large environmental actions. Bundling micro-actions that would otherwise remain unaccounted for into larger, eligible carbon projects.</p></li>
+      <li><h4>Collective Scale – Local to Global</h4><p>Bringing together small and large environmental actions. Micro-actions are bundled into larger, eligible carbon projects.</p></li>
       <li><h4>Transparent Governance – Non-Profit Model</h4><p>Section 8 governance, digital records, transparent revenue sharing and direct participant benefits.</p></li>
       <li><h4>End-to-End Value – From Action to Income</h4><p>From recording environmental actions to carbon credit issuance and retirement, financial savings and responsible use of natural resources.</p></li>
     </ol>
-    <div class="inset green"><p><strong>One Portfolio. Collective Impact. Shared Revenue. Sustainable Resources.</strong></p></div>
   </div>
 </div>
+<div class="band" role="group" aria-label="Affordable participation">
+  <p class="band-h">Affordable Participation. Collective Carbon Revenue.</p>
+  <ul class="band-l"><li>One-time project development.</li><li>Collective participation.</li><li>Shared verification costs.</li><li>Recurring carbon revenue opportunities.</li></ul>
+</div>
 <h3 class="m" style="margin-top:30px">One portfolio instead of separate projects</h3>
-<p>Instead of developing one environmental project at a time, we bring together multiple existing low-carbon and nature-based actions into one structured Environmental Asset Portfolio. This reduces fragmentation, improves visibility and creates a consistent foundation for long-term environmental asset development.</p>
+<p>Instead of developing one environmental project at a time, one structured Environmental Asset Portfolio reduces fragmentation, improves visibility and gives long-term environmental asset development a consistent foundation.</p>
 <div class="vs">
  <div><h4>Separate projects</h4>
   <ul class="bad"><li>Solar project, then a carbon project, then it ends</li><li>Water project, then a separate study, then it ends</li><li>Waste project, then a separate consultant, then it ends</li></ul>
-  <p class="note"><strong>Result:</strong> separate projects, reports and costs. Limited scale.</p></div>
+  <p class="note"><strong>Result:</strong> separate reports and costs. Limited scale.</p></div>
  <div><h4>One Environmental Asset Portfolio</h4>
   <figure class="fig good" style="margin:0" role="img" aria-label="Solar, water, waste, trees, efficiency, EV fleet and biodiversity all connected to one portfolio">
   <svg viewBox="-8 0 356 250" aria-hidden="true" font-family="Arial,sans-serif" font-size="13">
@@ -482,7 +490,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
    <g fill="#e6f2ec" stroke="#00703c" stroke-width="1.5"><rect x="130" y="12" width="80" height="26" rx="13"/><rect x="25" y="40" width="90" height="26" rx="13"/><rect x="225" y="40" width="90" height="26" rx="13"/><rect x="0" y="122" width="90" height="26" rx="13"/><rect x="250" y="122" width="90" height="26" rx="13"/><rect x="35" y="202" width="100" height="26" rx="13"/><rect x="205" y="202" width="100" height="26" rx="13"/></g>
    <g text-anchor="middle" fill="#0b0c0c"><text x="170" y="29">Solar</text><text x="70" y="57">Water</text><text x="270" y="57">Waste</text><text x="45" y="139">Trees</text><text x="295" y="139">Efficiency</text><text x="85" y="219">EV fleet</text><text x="255" y="219">Biodiversity</text></g>
   </svg></figure>
-  <p class="note"><strong>Result:</strong> continuous development and long-term monitoring under one portfolio, with one partner and registry-ready cohorts.</p></div>
+  <p class="note"><strong>Result:</strong> continuous development and long-term monitoring, with one partner and registry-ready cohorts.</p></div>
 </div>
 
 <!-- 3. Your Environmental Asset Portfolio (free first step) -->
