@@ -720,14 +720,34 @@ window.ECF_CONFIG = {
   fallbackForm: "https://forms.gle/NLixkew5AzoEs5zF8",
   missionTarget: 100000000,
   maxActions: 10,
-  /* Optional Razorpay payment links, created by you in Razorpay. Only the public link is needed, never a key.
-     Use "Tier 2" for one link per tier, or "Tier 2|MICRO_SCALE" for one per tier and scale. Leave empty to send links by email instead.
-     Example: "Tier 1": "https://rzp.io/l/your-link" */
-  paymentLinks: {}
+  /* Live Razorpay Payment Links (public URLs only, never a key). One entry per module and size band.
+     baseInr + gstInr = totalInr. To change a price or link, edit the matching line. */
+  PRICING_MATRIX: {
+    "M1|IND":   {tier:"M1", band:"Individual / Farmer",        baseInr:500,   gstInr:90,   totalInr:590,   razorpayUrl:"https://rzp.io/rzp/WwYon4vN"},
+    "M1|SOC":   {tier:"M1", band:"Society / MSME (up to 50 kW)", baseInr:1500,  gstInr:270,  totalInr:1770,  razorpayUrl:"https://rzp.io/rzp/vwLT3QZ"},
+    "M2|SUB":   {tier:"M2", band:"Sub-Micro",                  baseInr:1000,  gstInr:180,  totalInr:1180,  razorpayUrl:"https://rzp.io/rzp/d38lHlx"},
+    "M2|MICRO": {tier:"M2", band:"Micro (up to 5 MW)",         baseInr:5000,  gstInr:900,  totalInr:5900,  razorpayUrl:"https://rzp.io/rzp/GLb5cLO"},
+    "M2|SMALL": {tier:"M2", band:"Small (5 to 15 MW)",         baseInr:15000, gstInr:2700, totalInr:17700, razorpayUrl:"https://rzp.io/rzp/V9tjUvtF"},
+    "M2|LARGE": {tier:"M2", band:"Large (above 15 MW)",        baseInr:40000, gstInr:7200, totalInr:47200, razorpayUrl:"https://rzp.io/rzp/vUpTmj8f"},
+    "M3|BASE":  {tier:"M3", band:"Comply (base retainer)",     baseInr:25000, gstInr:4500, totalInr:29500, razorpayUrl:"https://rzp.io/rzp/MC7CKkp0"}
+  }
 };
 /* ======================================================================== */
 (function(){
   var C = window.ECF_CONFIG;
+  function pickPricing(p,d){
+    var M=C.PRICING_MATRIX||{};
+    if(p.module==="M1") return M[(p.orgType==="Individual"||p.orgType==="Family")?"M1|IND":"M1|SOC"]||null;
+    if(p.module==="M3") return M["M3|BASE"]||null;
+    if(p.module==="M2"){
+      var b=(d&&d.scaleBucket)||"";
+      if(!b){ var kw=0; (p.actions||[]).forEach(function(a){ if(a.type==="solar") kw+=Number(a.qty)||0; });
+        b = kw>15000?"LARGE_SCALE":kw>5000?"SMALL_SCALE":kw>=50?"MICRO_SCALE":"SUB-MICRO_CLUSTER"; }
+      var k={"SUB-MICRO_CLUSTER":"SUB","MICRO_SCALE":"MICRO","SMALL_SCALE":"SMALL","LARGE_SCALE":"LARGE"}[b]||"SUB";
+      return M["M2|"+k]||null;
+    }
+    return null;
+  }
   var $ = function(s,r){return (r||document).querySelector(s)};
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var fmt = function(n){return Number(n).toLocaleString("en-IN",{maximumFractionDigits:0})};
@@ -1019,10 +1039,28 @@ window.ECF_CONFIG = {
           $(".pid",s).textContent = d.portfolioId || "";
           $(".est-line",s).textContent="We will email you an acknowledgement with your Portfolio ID. Please check your spam folder if you do not see it.";
           var ml=p.module+": "+MODULES[p.module]+(p.addOn?" with "+p.addOn+" add-on guidance":""), tl=ml+(p.tierChoice?" ("+p.tierChoice+")":"");
-          var links=C.paymentLinks||{}, link=links[p.tier+"|"+(d.scaleBucket||"")]||links[p.tier]||"";
-          var okLink=/^https:\/\/(rzp\.io|pages\.razorpay\.com|razorpay\.com)\//.test(link);
-          $(".tier-line",s).textContent = p.module==="FREE" ? "You chose the free record. It is recorded, not verified, and you can upgrade at any time with the same Portfolio ID." : (tl ? ("Your preferred module is "+tl+". Your proposal with the tCO₂e calculation follows from our team. Fees and services are set out in the membership agreement."+(okLink?"":" Our team will send your payment link after reviewing your portfolio.")) : "");
-          if(okLink){ var pa=document.createElement("a"); pa.className="btn"; pa.href=link; pa.rel="noopener"; pa.setAttribute("role","button"); pa.textContent="Pay your "+p.module+" membership"; $(".pay",s).appendChild(pa); }
+          var pm=pickPricing(p,d), okLink=!!pm && /^https:\/\/(rzp\.io|pages\.razorpay\.com|razorpay\.com)\//.test(pm.razorpayUrl);
+          $(".tier-line",s).textContent = p.module==="FREE" ? "You chose the free record. It is recorded, not verified, and you can upgrade at any time with the same Portfolio ID." : (tl ? ("Your preferred module is "+tl+". Your proposal with the tCO₂e calculation follows from our team. Fees and services are set out in the membership agreement."+(okLink?" Complete your annual membership payment below to activate your portfolio:":"")) : "");
+          if(okLink){
+            var inr=function(n){return "₹"+n.toLocaleString("en-IN")};
+            var pa=document.createElement("a"); pa.className="btn"; pa.href=pm.razorpayUrl; pa.target="_blank"; pa.rel="noopener noreferrer"; pa.setAttribute("role","button"); pa.textContent="Pay "+inr(pm.totalInr)+" now via Razorpay";
+            var pn=document.createElement("p"); pn.className="note"; pn.textContent=pm.tier+" · "+pm.band+": "+inr(pm.baseInr)+"/yr + 18% GST ("+inr(pm.gstInr)+") = "+inr(pm.totalInr)+" total per year.";
+            var cd=document.createElement("p"); cd.className="note"; cd.setAttribute("aria-live","polite");
+            $(".pay",s).appendChild(pn); $(".pay",s).appendChild(pa); $(".pay",s).appendChild(cd);
+            if(window.console&&console.info) console.info("ecf_checkout",{tier:pm.tier,band:pm.band,totalInr:pm.totalInr,razorpayUrl:pm.razorpayUrl});
+            if(!d.duplicate){
+              var n=3, stopped=false, tmr=null;
+              var stop=document.createElement("a"); stop.href="#"; stop.textContent="Stop redirect";
+              var tick=function(){
+                if(stopped) return;
+                if(n>0){ cd.textContent="Opening Razorpay in "+n+" seconds. "; cd.appendChild(stop); n--; tmr=setTimeout(tick,1000); }
+                else { var w=null; try{w=window.open(pm.razorpayUrl,"_blank","noopener,noreferrer")}catch(_){}
+                  cd.textContent = w ? "Razorpay opened in a new tab. If you do not see it, use the button above." : "Your browser blocked the new tab. Please use the button above to pay."; }
+              };
+              stop.addEventListener("click",function(e){e.preventDefault(); stopped=true; clearTimeout(tmr); cd.textContent="Redirect stopped. Use the button above when you are ready to pay."});
+              tick();
+            }
+          }
           $("#regForm").parentNode.insertBefore(s,$("#regForm").nextSibling);
           s.scrollIntoView({block:"start"}); s.focus();
           $("#againBtn",s).addEventListener("click",function(){
