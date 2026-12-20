@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Earth Sarathi | Cooperative Climate Action</title>
-<meta name="description" content="Join Earth Sarathi, Earth Carbon Foundation's 100 Million tCO₂e by 2030 Programme. Bringing together individuals, cooperatives, businesses, government departments, NGOs and service providers to turn green actions into carbon credits, financial savings and new revenue streams.">
+<meta name="description" content="Join Earth Sarathi by Earth Carbon Foundation (Section 8 non-profit). Uniting landowners, cooperative organisations, businesses, and industries to turn green actions into tangible carbon income. Target: 100 Million tCO₂e by 2030.">
 <link rel="canonical" href="https://earthcarbonfoundation.org/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Earth Sarathi | Cooperative Climate Action">
@@ -391,6 +391,10 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 @media(min-width:900px){.tiles{grid-template-columns:repeat(3,1fr)}}
 .calc{margin:12px 0 4px;padding:14px;border:1px solid #d6d8d9;border-radius:var(--r-sm);background:#f8f8f8}
 .linkbtn.calc-open{font-size:16px}
+.pillars{list-style:none;counter-reset:pl;margin:0 0 16px;padding:0}
+.pillars li{counter-increment:pl;position:relative;margin:0 0 12px;padding:14px 14px 14px 58px;border:1px solid #d6d8d9;border-radius:var(--r);background:#fff}
+.pillars li::before{content:counter(pl);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;font-weight:600;text-align:center;line-height:30px}
+.pillars h4{margin:0 0 4px;font-size:17px;line-height:23px}.pillars p{margin:0;font-size:16px;line-height:23px}
 </style>
 </head>
 <body>
@@ -407,8 +411,8 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 
 <!-- 1. Hero -->
 <p class="eyebrow">Earth Sarathi - Climate Change Initiative with Cooperative Hands</p>
-<h1 class="xl">Turn your low-carbon actions into revenue-generating carbon assets and cost savings.</h1>
-<p class="lead">Earth Sarathi brings individuals, farmers, industries and communities together to reduce emissions, create carbon assets and generate revenue. Our goal is to achieve and account for 100 Million tCO₂e in emission reductions by 2030 through collective participation and lower audit costs.</p>
+<h1 class="xl">Turn the low-carbon actions you already take into one structured Environmental Asset Portfolio, and a path to direct carbon income</h1>
+<p class="lead">Earth Carbon Foundation estimates that over 92% of low-carbon actions across India go unaccounted. We pool individuals, farmers, EV fleets, housing societies and businesses into Earth Sarathi. We are working to transform 100 Million tCO₂e of existing actions into structured, registry-ready assets by 2030, designed so grassroots members do not pay separate audit costs.</p>
 <ol class="steps">
 <li><span>1</span>Submit basic info</li>
 <li><span>2</span>Get Portfolio ID &amp; preliminary portfolio</li>
@@ -446,7 +450,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 
 <!-- 2. Why scattered actions miss targets -->
 <hr class="brk">
-<h2 class="l">From Scattered Actions to Collective Value</h2>
+<h2 class="l">Why scattered actions miss their targets</h2>
 <div class="cols">
   <div>
     <h3 class="m">The 92% accounting gap</h3>
@@ -455,13 +459,13 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     <ul class="chips bad" aria-label="Problem"><li>Uncounted actions</li><li>No baseline</li><li>No carbon revenue</li></ul>
   </div>
   <div>
-    <h3 class="m">One Earth Sarathi portfolio</h3>
-    <ul>
-      <li><strong>Sub-micro to large aggregation:</strong> pools small households, FPOs, EV fleets and MSMEs into cohorts for registries such as Gold Standard, Verra and Indian CCTS, where eligible.</li>
-      <li><strong>Section 8 cooperative governance:</strong> designed for no middlemen, a transparent digital ledger and direct payouts when credits are realised.</li>
-      <li><strong>Complete compliance continuity:</strong> a route from accounting to carbon monetisation, certification readiness, Net Zero targets, international standards and EU CBAM compliance.</li>
-    </ul>
-    <div class="inset green"><p><strong>Solution:</strong> one structured Environmental Asset Portfolio.</p></div>
+    <h3 class="m">One Earth Sarathi Portfolio</h3>
+    <ol class="pillars">
+      <li><h4>Collective Scale – Local to Global</h4><p>Bringing together small and large environmental actions. Bundling micro-actions that would otherwise remain unaccounted for into larger, eligible carbon projects.</p></li>
+      <li><h4>Transparent Governance – Non-Profit Model</h4><p>Section 8 governance, digital records, transparent revenue sharing and direct participant benefits.</p></li>
+      <li><h4>End-to-End Value – From Action to Income</h4><p>From recording environmental actions to carbon credit issuance and retirement, financial savings and responsible use of natural resources.</p></li>
+    </ol>
+    <div class="inset green"><p><strong>One Portfolio. Collective Impact. Shared Revenue. Sustainable Resources.</strong></p></div>
   </div>
 </div>
 <h3 class="m" style="margin-top:30px">One portfolio instead of separate projects</h3>
@@ -732,7 +736,7 @@ window.ECF_CONFIG = {
   var M2_OPT = ["Registry Choice",["Gold Standard","Verra","Indian CCTS","Recommend Best Fit"]];
   function serverTier(m,addon){ return m==="FREE"?"Free":m==="M1"?"Tier 1":m==="M2"?"Tier 2":(m==="M3"&&ADDONS[addon]?ADDONS[addon][0]:""); }
   function choiceOpts(m,addon){ return m==="M2"?M2_OPT:(m==="M3"&&ADDONS[addon]?[ADDONS[addon][1],ADDONS[addon][2]]:null); }
-  var UNITS = [["","Select a unit"],["kW","kW installed"],["kWh_yr","kWh per year"],["kl_yr","kL per year"],["t_yr","tonnes per year"],["trees","trees"],["vehicles","vehicles"],["units","units"],["other","other"]];
+  var UNITS = [["","Select a unit"],["kW","kW installed"],["kWh_yr","kWh per year"],["kl_yr","kL per year"],["t_yr","tonnes per year"],["trees","trees"],["m2","square metres (m²)"],["ha","hectares"],["kg_day","kg per day"],["kl_day","kL per day"],["vehicles","vehicles"],["units","units"],["other","other"]];
   var BANDS = [["","Select a size"],["lt1","Less than 1 kW"],["3","About 1–5 kW"],["7.5","About 5–10 kW"],["30","About 10–50 kW"],["75","About 50–100 kW"],["300","About 100–500 kW"],["750","About 500 kW to 1 MW"],["3000","About 1–5 MW"],["10000","About 5–15 MW"],["32500","About 15–50 MW"],["75000","About 50–100 MW"],["300000","About 100–500 MW"],["750000","About 500–1,000 MW"],["1000000","Over 1,000 MW (we will contact you)"],["unsure","I am not sure"],["exact","I know the exact size"]];
   var STATUSES = [["existing","Already running"],["in_progress","Under development"],["planned","Planned"]];
 
@@ -773,7 +777,7 @@ window.ECF_CONFIG = {
         '<div class="fg" style="margin-top:10px"><label class="small" data-c="la" for="ca">Number of panels</label><input class="input w10" data-c="a" id="ca" type="number" inputmode="decimal" min="0" step="any"></div>'+
         '<div class="fg" data-c="bw"><label class="small" for="cb">Watts printed on each panel, for example 540</label><input class="input w10" data-c="b" id="cb" type="number" inputmode="decimal" min="0" step="any"></div>'+
         '<p class="small" data-c="out" aria-live="polite" style="margin:0 0 8px"></p><button type="button" class="btn sec2 calc-use" style="margin:0" disabled>Use this size</button></div>')+
-      row("Scale or quantity","qty",'<input class="input w10" data-f="qty" placeholder="e.g. 5" type="number" inputmode="decimal" min="0" step="any">',"For solar, the installed capacity in kW. For trees, the number of trees. For energy efficiency, the kWh saved per year.")+
+      row("Scale or quantity","qty",'<input class="input w10" data-f="qty" placeholder="e.g. 5" type="number" inputmode="decimal" min="0" step="any">',"Enter the size and pick the unit you measure it in, for example tonnes per year for waste, kL for water, or square metres for area.")+
       row("Unit","unit",'<select class="input w20" data-f="unit">'+opts(UNITS)+'</select>')+
       '<div class="inset prev" aria-live="polite"><p class="small" style="margin:0" data-prev></p></div>'+
       row("Short description <span class=\"sec\">(optional)</span>","desc",'<input class="input w30" data-f="desc" maxlength="200" placeholder="e.g. Rooftop solar on society building">');
@@ -785,7 +789,8 @@ window.ECF_CONFIG = {
     });
   }
   /* ---- indicative estimate (preview only; the server calculates the stored value) ---- */
-  var UNITS_FOR = {solar:["kW","kWh_yr"], energy_efficiency:["kWh_yr"], trees_biodiversity:["trees"]};
+  var UNITS_FOR = {solar:["kW","kWh_yr"], energy_efficiency:["kWh_yr","units","other"], water:["kl_yr","kl_day","m2","other"], waste:["t_yr","kg_day","units","other"], trees_biodiversity:["trees","m2","ha"], waste_heat:["kWh_yr","units","other"], e_mobility:["vehicles","units","other"], behavioral_circularity:["units","other"], process_improvement:["kWh_yr","t_yr","units","other"]};
+  var ESTIMABLE = {solar:1, energy_efficiency:1, trees_biodiversity:1};
   function upd(a){
     var g=function(f){return $('[data-f="'+f+'"]',a)};
     var type=g("type").value, us=g("unit"), allowed=UNITS_FOR[type];
@@ -803,7 +808,7 @@ window.ECF_CONFIG = {
       else g("qty").value = "";
     }
     var p=$("[data-prev]",a);
-    p.textContent = (type && !UNITS_FOR[type]) ? "The registry will assess this type of action once it has your details." : "This action will be recorded in your portfolio. A carbon estimate comes with the M1 proposal.";
+    p.textContent = (type && !ESTIMABLE[type]) ? "The registry will assess this type of action once it has your details." : "This action will be recorded in your portfolio. A carbon estimate comes with the M1 proposal.";
   }
   function calcInit(a){
     var open=$(".calc-open",a), box2=$(".calc",a), m=$('[data-c="m"]',a), A=$('[data-c="a"]',a), B=$('[data-c="b"]',a), la=$('[data-c="la"]',a), bw=$('[data-c="bw"]',a), out=$('[data-c="out"]',a), use=$(".calc-use",a), kw=0;
