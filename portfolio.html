@@ -454,7 +454,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       <p id="mpMemTxt"></p>
       <div id="mpPay" hidden>
         <p class="mp-note" id="mpFee"></p>
-        <p class="mp-note" id="mpBand" hidden>Your fee band is based on the total capacity of all your actions together. Our team confirms it and will adjust if needed.</p>
+        <p class="mp-note" id="mpBand" hidden>Your slab follows the total capacity of all your actions grouped together. Our team confirms it. The membership fee covers one main account and is not refundable. It secures your place and starts ECF's screening and proposal preparation. A community or faith group pays about ₹25 per added member with the same technology and location, which ECF may revise after evaluation. A different location or technology is charged at the actual extra cost, shared at submission.</p>
         <a class="btn" id="mpPayBtn" target="_blank" rel="noopener noreferrer" role="button"></a>
         <form id="mpRefForm" novalidate>
           <div class="fg"><label for="mpRef">Already paid? Enter your Razorpay payment reference</label>
@@ -463,6 +463,9 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
           <button class="btn sec2" type="submit">Send payment reference</button>
         </form>
       </div>
+      <div id="mpEv" hidden><h3 class="s">Evidence we will ask for</h3>
+        <ul><li>Proof that you own each action or may claim it.</li><li>A photo of each action.</li><li>The meter or serial number, and the date it started running.</li><li>A bill or invoice.</li><li>Where several people are covered, each member's written agreement.</li></ul>
+        <p class="mp-note">Please keep clean, verifiable copies ready. If anything is missing you provide it, or pay for fresh copies from your own budget. ECF is not responsible for evidence that is lost or that a registry rejects.</p></div>
       <div id="mpUp" hidden><p>You can move to a paid module at any time with the same Account ID.</p><a class="btn sec2" href="/#membership-tiers">See the modules</a></div>
     </section>
     <section class="mp-card" aria-labelledby="mpActH"><h2 class="m" id="mpActH">Your recorded actions</h2>
@@ -496,24 +499,21 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
   var SITE="https://earthcarbonfoundation.org/?src=share";
   /* Same prices and public Razorpay links as the main page. Public URLs only, never a key. */
   var PRICING={
-    "M1|IND":{tier:"M1",band:"Individual / Farmer",baseInr:500,gstInr:90,totalInr:590,razorpayUrl:"https://rzp.io/rzp/xO1jBrA"},
-    "M1|SOC":{tier:"M1",band:"Society / MSME (up to 50 kW)",baseInr:1500,gstInr:270,totalInr:1770,razorpayUrl:"https://rzp.io/rzp/gK7BqnD"},
-    "M2|SUB":{tier:"M2",band:"Sub-Micro",baseInr:1000,gstInr:180,totalInr:1180,razorpayUrl:"https://rzp.io/rzp/H5FQZbG"},
-    "M2|MICRO":{tier:"M2",band:"Micro (up to 5 MW)",baseInr:5000,gstInr:900,totalInr:5900,razorpayUrl:"https://rzp.io/rzp/idQEQ4E"},
-    "M2|SMALL":{tier:"M2",band:"Small (5 to 15 MW)",baseInr:15000,gstInr:2700,totalInr:17700,razorpayUrl:"https://rzp.io/rzp/U0xpfpl"},
-    "M2|LARGE":{tier:"M2",band:"Large (above 15 MW)",baseInr:40000,gstInr:7200,totalInr:47200,razorpayUrl:"https://rzp.io/rzp/Kbp1vaSB"},
-    "M3|BASE":{tier:"M3",band:"Comply (base retainer)",baseInr:25000,gstInr:4500,totalInr:29500,razorpayUrl:"https://rzp.io/rzp/S23WklAc"}
+    "S1":{band:"Sub-Micro (below 50 kW)",baseInr:500,gstInr:90,totalInr:590,razorpayUrl:"https://rzp.io/rzp/vtMSW0e"},
+    "S2":{band:"Micro (up to 5 MW)",baseInr:1500,gstInr:270,totalInr:1770,razorpayUrl:"https://rzp.io/rzp/ecf-membership-sub-micro"},
+    "S3":{band:"Small (5 to 15 MW)",baseInr:2500,gstInr:450,totalInr:2950,razorpayUrl:"https://rzp.io/rzp/LuG4Uz1p"},
+    "S4":{band:"Large (above 15 MW)",baseInr:3500,gstInr:630,totalInr:4130,razorpayUrl:"https://rzp.io/rzp/km26z8j"}
   };
   var LEVELS={FREE:"Free record",M1:"M1 Track · Climate Passbook",M2:"M2 Earn · Carbon Income",M3:"M3 Comply · Expert-Guided Add-ons"};
   function $(s){return document.querySelector(s)}
   function show(id){["#mpLoading","#mpSignin","#mpApp"].forEach(function(x){$(x).hidden=(x!==id)})}
   function inr(n){return "₹"+n.toLocaleString("en-IN")}
-  function pretty(t){t=String(t||"").replace(/_/g," ");return t.charAt(0).toUpperCase()+t.slice(1)}
+  var TYPE_LABEL={solar:"Energy · Solar",energy_efficiency:"Energy · Energy efficiency",waste_heat:"Energy · Waste heat recovery",e_mobility:"Energy · EV fleet or clean mobility",process_improvement:"Energy · Industrial process improvement",wind:"Energy · Wind",biogas:"Energy · Biogas",clean_cooking:"Energy · Clean cooking",water:"Water · Water saving and reuse",rainwater_harvesting:"Water · Rainwater harvesting",wastewater_reuse:"Water · Wastewater reuse",waste:"Waste · Segregation, composting or recycling",trees_biodiversity:"Nature-based · Trees and biodiversity",natural_farming:"Nature-based · Natural farming",soil_carbon:"Nature-based · Soil carbon",wetlands:"Nature-based · Wetlands",behavioral_circularity:"Others · Behavioural or circularity action",other:"Others · Other or future asset"};
+  function pretty(t){ if(TYPE_LABEL[t]) return TYPE_LABEL[t]; t=String(t||"").replace(/_/g," ");return t.charAt(0).toUpperCase()+t.slice(1)}
   function pick(d){
-    if(d.level==="M1") return PRICING[(d.orgType==="Individual"||d.orgType==="Family")?"M1|IND":"M1|SOC"];
-    if(d.level==="M3") return PRICING["M3|BASE"];
-    if(d.level==="M2") return PRICING["M2|"+({"SUB-MICRO_CLUSTER":"SUB","MICRO_SCALE":"MICRO","SMALL_SCALE":"SMALL","LARGE_SCALE":"LARGE"}[d.scaleBucket]||"SUB")];
-    return null;
+    if(d.level==="FREE") return null;
+    var k={"SUB-MICRO_CLUSTER":"S1","MICRO_SCALE":"S2","SMALL_SCALE":"S3","LARGE_SCALE":"S4"}[d.scaleBucket]||"S1";
+    return PRICING[k];
   }
   function token(){
     var m=location.hash.match(/[#&]t=([A-Za-z0-9_\-.]+)/), t="";
@@ -530,7 +530,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       {t:"Account recorded",s:"Your Account ID is issued and your actions are on file.",done:true},
       {t:"Module selected",s:"You chose "+LEVELS[d.level]+".",done:true}
     ];
-    if(paid) list.push({t:"Payment",s:payOk?"Payment confirmed by our team.":d.paymentStatus==="Reported"?"Payment reference received. Our team is confirming it.":"Pay the annual membership fee to activate your module.",done:payOk});
+    if(paid) list.push({t:"Payment",s:payOk?"Payment confirmed by our team.":d.paymentStatus==="Reported"?"Payment reference received. Our team is confirming it.":"Pay your membership fee so we can begin screening your data.",done:payOk});
     list.push({t:d.level==="FREE"?"Review by our team":"Proposal from our team",s:d.proposalSent?"Sent to you by email.":(paid&&!payOk?"Follows after payment is confirmed.":"Our team will contact you shortly."),done:d.proposalSent});
     var firstOpen=-1; list.forEach(function(x,i){ if(!x.done&&firstOpen<0) firstOpen=i; });
     return list.map(function(x,i){return {t:x.t,s:x.s,state:x.done?"done":(i===firstOpen?"now":"")}});
@@ -554,13 +554,13 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       ol.appendChild(li)});
     $("#mpLevel").textContent=LEVELS[d.level];
     var pm=pick(d), pay=$("#mpPay"), up=$("#mpUp");
-    pay.hidden=true; up.hidden=true;
+    pay.hidden=true; up.hidden=true; $("#mpEv").hidden=(d.level==="FREE");
     if(d.level==="FREE"){ $("#mpMemTxt").textContent="Your actions are recorded, not verified, and no carbon figure is calculated at this level."; up.hidden=false; }
-    else if(d.paymentStatus==="Paid"){ $("#mpMemTxt").textContent="Your membership is active. Our team will send your proposal by email."; }
+    else if(d.paymentStatus==="Paid"){ $("#mpMemTxt").textContent="Your membership fee is confirmed. Our team is screening your data and will send your proposal and contract quote by email."; }
     else {
-      $("#mpMemTxt").textContent=d.paymentStatus==="Reported"?"We have your payment reference and are confirming it.":"Complete your annual membership payment to activate your account.";
-      if(pm){ pay.hidden=false; $("#mpBand").hidden=(pm.tier!=="M2"); $("#mpFee").textContent=pm.tier+" · "+pm.band+": "+inr(pm.baseInr)+"/yr + 18% GST ("+inr(pm.gstInr)+") = "+inr(pm.totalInr)+" per year.";
-        var b=$("#mpPayBtn"); b.href=pm.razorpayUrl; b.textContent="Pay "+inr(pm.totalInr)+" now via Razorpay"; }
+      $("#mpMemTxt").textContent=d.paymentStatus==="Reported"?"We have your payment reference and are confirming it.":"Pay your membership fee. It secures your place and starts ECF's screening of your data. It is not refundable.";
+      if(pm){ pay.hidden=false; $("#mpBand").hidden=false; $("#mpFee").textContent="Membership fee · "+pm.band+": "+inr(pm.baseInr)+" + 18% GST ("+inr(pm.gstInr)+") = "+inr(pm.totalInr)+" total.";
+        var b=$("#mpPayBtn"); if(pm.razorpayUrl){ b.hidden=false; b.href=pm.razorpayUrl; b.textContent="Pay "+inr(pm.totalInr)+" now via Razorpay"; } else { b.hidden=true; $("#mpFee").textContent+=" We will email you the payment link shortly."; } }
     }
     var ul=$("#mpActs"); ul.textContent="";
     d.actions.forEach(function(a){var li=document.createElement("li"); var l=document.createElement("b"); l.textContent=pretty(a.type); var r=document.createElement("span"); r.textContent=[a.size,pretty(a.status)].filter(Boolean).join(" · "); li.appendChild(l); li.appendChild(r); ul.appendChild(li)});
