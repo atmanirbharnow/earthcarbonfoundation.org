@@ -629,6 +629,9 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     <div class="fg" id="actionsGroup"><span class="error-message" id="actions-e" data-err="actions"></span>
       <div id="actions"></div></div>
     <button type="button" class="btn sec2" id="addAction">Add another action</button>
+    <div class="fg" style="margin-top:22px"><label for="otherNote">Other environmental actions not in the list (optional)</label>
+      <span class="hint">Tell us in your own words about any other action that helps the environment, for example rainwater harvesting, a bio-digester, natural farming or a school programme. Our team will review it.</span>
+      <textarea class="input" id="otherNote" name="otherNote" rows="4" maxlength="500" style="height:auto;min-height:96px" placeholder="e.g. We run a 10-household biogas cluster and plant 200 saplings a year"></textarea></div>
   </fieldset>
 
   <hr class="brk m">
@@ -928,6 +931,7 @@ window.ECF_CONFIG = {
       mobile:normPhone($("#mobile").value), email:clean($("#email").value).toLowerCase(),
       state:clean($("#state").value), district:clean($("#district").value), city:clean($("#city").value),
       module:$("#tier").value, addOn:$("#addon").value, tier:serverTier($("#tier").value,$("#addon").value), tierChoice:$("#tierChoice").value, fingerprint:clean($("#fingerprint").value),
+      otherNote:clean($("#otherNote").value),
       noDoubleCount:$("#noDoubleCount").checked,
       src:((location.search.match(/[?&]src=([A-Za-z0-9_\-]{1,40})/)||[])[1]||""), consent:$("#consent").checked, website:$("#website").value, actions:acts,
       scaleBucketClient:scaleOf(acts)
@@ -1042,7 +1046,7 @@ window.ECF_CONFIG = {
             '<h3 class="m">What happens next</h3><ol><li>We review your submitted actions.</li><li>We contact you with your preliminary Earth Sarathi Account.</li><li>You review and decide your next step.</li></ol>'+
             '<button type="button" class="btn sec2" id="againBtn">Submit another account</button>';
           $("h2",s).textContent = d.duplicate ? "We already have this submission" : "Account created";
-          $(".pid",s).textContent = d.portfolioId || "";
+          $(".pid",s).textContent = d.portfolioId || "Sent to your email";
           $(".est-line",s).textContent="We will email you an acknowledgement with your Account ID and a secure link to My Account, where you can follow your progress and share it. Please check your spam folder if you do not see it.";
           var ml=p.module+": "+MODULES[p.module]+(p.addOn?" with "+p.addOn+" add-on guidance":""), tl=ml+(p.tierChoice?" ("+p.tierChoice+")":"");
           var pm=pickPricing(p,d), okLink=!!pm && /^https:\/\/(rzp\.io|pages\.razorpay\.com|razorpay\.com)\//.test(pm.razorpayUrl);
@@ -1062,7 +1066,7 @@ window.ECF_CONFIG = {
                 if(stopped) return;
                 if(n>0){ cd.textContent="Opening Razorpay in "+n+" seconds. "; cd.appendChild(stop); n--; tmr=setTimeout(tick,1000); }
                 else { var w=null; try{w=window.open(pm.razorpayUrl,"_blank","noopener,noreferrer")}catch(_){}
-                  cd.textContent = w ? "Razorpay opened in a new tab. If you do not see it, use the button above." : "Your browser blocked the new tab. Please use the button above to pay."; }
+                  cd.textContent = w ? "Razorpay opened in a new tab. If you do not see it, use the button above." : "Please use the green button above to pay."; }
               };
               stop.addEventListener("click",function(e){e.preventDefault(); stopped=true; clearTimeout(tmr); cd.textContent="Redirect stopped. Use the button above when you are ready to pay."});
               tick();
