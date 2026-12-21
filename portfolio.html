@@ -454,6 +454,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       <p id="mpMemTxt"></p>
       <div id="mpPay" hidden>
         <p class="mp-note" id="mpFee"></p>
+        <p class="mp-note" id="mpBand" hidden>Your fee band is based on the total capacity of all your actions together. Our team confirms it and will adjust if needed.</p>
         <a class="btn" id="mpPayBtn" target="_blank" rel="noopener noreferrer" role="button"></a>
         <form id="mpRefForm" novalidate>
           <div class="fg"><label for="mpRef">Already paid? Enter your Razorpay payment reference</label>
@@ -495,13 +496,13 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
   var SITE="https://earthcarbonfoundation.org/?src=share";
   /* Same prices and public Razorpay links as the main page. Public URLs only, never a key. */
   var PRICING={
-    "M1|IND":{tier:"M1",band:"Individual / Farmer",baseInr:500,gstInr:90,totalInr:590,razorpayUrl:"https://rzp.io/rzp/WwYon4vN"},
-    "M1|SOC":{tier:"M1",band:"Society / MSME (up to 50 kW)",baseInr:1500,gstInr:270,totalInr:1770,razorpayUrl:"https://rzp.io/rzp/vwLT3QZ"},
-    "M2|SUB":{tier:"M2",band:"Sub-Micro",baseInr:1000,gstInr:180,totalInr:1180,razorpayUrl:"https://rzp.io/rzp/d38lHlx"},
-    "M2|MICRO":{tier:"M2",band:"Micro (up to 5 MW)",baseInr:5000,gstInr:900,totalInr:5900,razorpayUrl:"https://rzp.io/rzp/GLb5cLO"},
-    "M2|SMALL":{tier:"M2",band:"Small (5 to 15 MW)",baseInr:15000,gstInr:2700,totalInr:17700,razorpayUrl:"https://rzp.io/rzp/V9tjUvtF"},
-    "M2|LARGE":{tier:"M2",band:"Large (above 15 MW)",baseInr:40000,gstInr:7200,totalInr:47200,razorpayUrl:"https://rzp.io/rzp/vUpTmj8f"},
-    "M3|BASE":{tier:"M3",band:"Comply (base retainer)",baseInr:25000,gstInr:4500,totalInr:29500,razorpayUrl:"https://rzp.io/rzp/MC7CKkp0"}
+    "M1|IND":{tier:"M1",band:"Individual / Farmer",baseInr:500,gstInr:90,totalInr:590,razorpayUrl:"https://rzp.io/rzp/xO1jBrA"},
+    "M1|SOC":{tier:"M1",band:"Society / MSME (up to 50 kW)",baseInr:1500,gstInr:270,totalInr:1770,razorpayUrl:"https://rzp.io/rzp/gK7BqnD"},
+    "M2|SUB":{tier:"M2",band:"Sub-Micro",baseInr:1000,gstInr:180,totalInr:1180,razorpayUrl:"https://rzp.io/rzp/H5FQZbG"},
+    "M2|MICRO":{tier:"M2",band:"Micro (up to 5 MW)",baseInr:5000,gstInr:900,totalInr:5900,razorpayUrl:"https://rzp.io/rzp/idQEQ4E"},
+    "M2|SMALL":{tier:"M2",band:"Small (5 to 15 MW)",baseInr:15000,gstInr:2700,totalInr:17700,razorpayUrl:"https://rzp.io/rzp/U0xpfpl"},
+    "M2|LARGE":{tier:"M2",band:"Large (above 15 MW)",baseInr:40000,gstInr:7200,totalInr:47200,razorpayUrl:"https://rzp.io/rzp/Kbp1vaSB"},
+    "M3|BASE":{tier:"M3",band:"Comply (base retainer)",baseInr:25000,gstInr:4500,totalInr:29500,razorpayUrl:"https://rzp.io/rzp/S23WklAc"}
   };
   var LEVELS={FREE:"Free record",M1:"M1 Track · Climate Passbook",M2:"M2 Earn · Carbon Income",M3:"M3 Comply · Expert-Guided Add-ons"};
   function $(s){return document.querySelector(s)}
@@ -558,7 +559,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     else if(d.paymentStatus==="Paid"){ $("#mpMemTxt").textContent="Your membership is active. Our team will send your proposal by email."; }
     else {
       $("#mpMemTxt").textContent=d.paymentStatus==="Reported"?"We have your payment reference and are confirming it.":"Complete your annual membership payment to activate your account.";
-      if(pm){ pay.hidden=false; $("#mpFee").textContent=pm.tier+" · "+pm.band+": "+inr(pm.baseInr)+"/yr + 18% GST ("+inr(pm.gstInr)+") = "+inr(pm.totalInr)+" per year.";
+      if(pm){ pay.hidden=false; $("#mpBand").hidden=(pm.tier!=="M2"); $("#mpFee").textContent=pm.tier+" · "+pm.band+": "+inr(pm.baseInr)+"/yr + 18% GST ("+inr(pm.gstInr)+") = "+inr(pm.totalInr)+" per year.";
         var b=$("#mpPayBtn"); b.href=pm.razorpayUrl; b.textContent="Pay "+inr(pm.totalInr)+" now via Razorpay"; }
     }
     var ul=$("#mpActs"); ul.textContent="";
