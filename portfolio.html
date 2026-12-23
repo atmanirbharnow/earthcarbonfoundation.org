@@ -406,7 +406,16 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 .mp-steps li.now{background:#fff8d6;border-color:#f0d44a}.mp-steps li.now .dot{background:#b58900;color:#fff}
 .mp-steps b{display:block}.mp-steps span.s{font-size:16px;line-height:22px;color:#383f43}
 .mp-acts{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.mp-acts li{padding:10px 12px;border-radius:var(--r);background:#f6f7f7;border:1px solid #e1e3e4;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mp-acts li{padding:10px 12px;border-radius:var(--r);background:#f6f7f7;border:1px solid #e1e3e4}
+.mp-acts .mp-sub{display:block;font-size:16px;line-height:22px;color:#383f43;margin-top:2px}
+.mp-acts .mp-miss{color:#8a4b00}
+.mp-tiles{display:grid;gap:12px;grid-template-columns:1fr;margin:0 0 28px}
+@media(min-width:760px){.mp-tiles{grid-template-columns:repeat(4,1fr)}}
+.mp-tiles div{border:1px solid #d6d8d9;border-radius:var(--r);padding:12px 14px;background:#fff;box-shadow:var(--soft)}
+.mp-tiles dt{font-size:15px;line-height:20px;color:#383f43;margin:0}
+.mp-tiles dd{margin:4px 0 0;font-weight:700;font-size:22px;line-height:28px}
+.mp-tiles dd small{display:block;font-weight:400;font-size:15px;line-height:20px;color:#383f43;margin-top:2px}
+.mp-dl{display:grid;gap:8px;margin:0}.mp-dl div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #e1e3e4;padding-bottom:6px}.mp-dl dt{color:#383f43}.mp-dl dd{margin:0;font-weight:700}
 .mp-share{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 0}
 .mp-share .btn{width:auto;margin:0;padding:8px 16px}
 .mp-quote{padding:12px 14px;border-left:6px solid var(--green);background:#f6f7f7;border-radius:var(--r);font-size:17px;line-height:24px;margin:0 0 6px}
@@ -420,7 +429,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <header class="hdr">
   <div class="wc">
     <a class="brand" href="/">Earth Carbon Foundation<small>Earth Sarathi Initiative</small></a>
-    <nav aria-label="Main"><a href="/#membership-tiers">Modules</a><a href="/#portfolio-intake">Create my account</a></nav>
+    <nav aria-label="Main"><a href="/#membership-tiers">Membership</a><a href="/#portfolio-intake">Create my free account</a></nav>
   </div>
 </header>
 <main class="wc" id="main-content">
@@ -445,6 +454,9 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
   <div class="panel"><h2 id="mpOrg"></h2><div class="body">Your Account ID<strong id="mpId"></strong></div></div>
   <p class="mp-note" id="mpMeta"></p>
 
+  <h2 class="m" id="mpGlH">Your account at a glance</h2>
+  <dl class="mp-tiles" id="mpTiles" aria-labelledby="mpGlH"></dl>
+
   <h2 class="m">Your progress</h2>
   <ol class="mp-steps" id="mpSteps"></ol>
 
@@ -466,13 +478,18 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       <div id="mpEv" hidden><h3 class="s">Evidence we will ask for</h3>
         <ul><li>Proof that you own each action or may claim it.</li><li>A photo of each action.</li><li>The meter or serial number, and the date it started running.</li><li>A bill or invoice.</li><li>Where several people are covered, each member's written agreement.</li></ul>
         <p class="mp-note">Please keep clean, verifiable copies ready. If anything is missing you provide it, or pay for fresh copies from your own budget. ECF is not responsible for evidence that is lost or that a registry rejects.</p></div>
-      <div id="mpUp" hidden><p>You can move to a paid module at any time with the same Account ID.</p><a class="btn sec2" href="/#membership-tiers">See the modules</a></div>
+      <div id="mpUp" hidden><p>You can move to a paid membership at any time with the same Account ID.</p><a class="btn sec2" href="/#membership-tiers">See membership options</a></div>
     </section>
     <section class="mp-card" aria-labelledby="mpActH"><h2 class="m" id="mpActH">Your recorded actions</h2>
       <ul class="mp-acts" id="mpActs"></ul>
       <p class="mp-note" style="margin-top:12px">To change or remove an action, write to <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a> with your Account ID. Changes go through our team so that no action is counted twice.</p>
     </section>
   </div>
+
+  <section class="mp-card" aria-labelledby="mpDetH" style="margin:0 0 28px"><h2 class="m" id="mpDetH">Details you gave us</h2>
+    <dl class="mp-dl" id="mpDl"></dl>
+    <p class="mp-note" style="margin-top:12px">Your phone number and email are partly hidden here for your safety. To correct anything, write to <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a> with your Account ID. We do not collect identity documents at this stage. If a registry needs them, our team will ask you securely at screening.</p>
+  </section>
 
   <section class="mp-card" aria-labelledby="mpShH"><h2 class="m" id="mpShH">Share your progress</h2>
     <p class="mp-quote" id="mpQuote"></p>
@@ -528,7 +545,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     var paid=d.level!=="FREE", payOk=d.paymentStatus==="Paid";
     var list=[
       {t:"Account recorded",s:"Your Account ID is issued and your actions are on file.",done:true},
-      {t:"Module selected",s:"You chose "+LEVELS[d.level]+".",done:true}
+      {t:"Membership selected",s:"You chose "+LEVELS[d.level]+".",done:true}
     ];
     if(paid) list.push({t:"Payment",s:payOk?"Payment confirmed by our team.":d.paymentStatus==="Reported"?"Payment reference received. Our team is confirming it.":"Pay your membership fee so we can begin screening your data.",done:payOk});
     list.push({t:d.level==="FREE"?"Review by our team":"Proposal from our team",s:d.proposalSent?"Sent to you by email.":(paid&&!payOk?"Follows after payment is confirmed.":"Our team will contact you shortly."),done:d.proposalSent});
@@ -539,6 +556,37 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     var n=d.actions.length, a=n+" climate action"+(n===1?"":"s");
     if(d.level!=="FREE"&&d.paymentStatus==="Paid") return "My Earth Sarathi Account is active: "+a+" recorded and a membership with Earth Carbon Foundation. Record your own climate actions, free:";
     return "I have recorded "+a+" in my Earth Sarathi Account with Earth Carbon Foundation. Record yours, free:";
+  }
+  function monthLabel(v){ var m=/^(\d{4})-(\d{2})$/.exec(v||""); if(!m) return ""; return new Date(+m[1],+m[2]-1,1).toLocaleDateString("en-IN",{month:"short",year:"numeric"}); }
+  function el(tag,cls,txt){var e=document.createElement(tag); if(cls) e.className=cls; if(txt!==undefined) e.textContent=txt; return e}
+  function tile(dl,k,v,sub){var w=el("div"); w.appendChild(el("dt",null,k)); var dd=el("dd",null,v); if(sub) dd.appendChild(el("small",null,sub)); w.appendChild(dd); dl.appendChild(w)}
+  function renderAccount(d){
+    var filled=0, total=d.actions.length*3;
+    var ul=$("#mpActs"); ul.textContent="";
+    d.actions.forEach(function(a){
+      var li=el("li"); li.appendChild(el("b",null,pretty(a.type)));
+      if(a.desc) li.appendChild(el("span","mp-sub",a.desc));
+      li.appendChild(el("span","mp-sub",[a.size,pretty(a.status)].filter(Boolean).join(" · ")));
+      if(d.estVisible){ li.appendChild(el("span","mp-sub", a.est!==null&&a.est!==undefined ? "Indicative "+a.est.toLocaleString("en-IN")+" tCO₂e per year (estimate, not verified)" : "No carbon estimate for this type of action yet")); }
+      var have=[], miss=[];
+      if(a.start){have.push("Started "+(monthLabel(a.start)||a.start)); filled++} else miss.push("start month");
+      if(a.pin){have.push("Pin code "+a.pin); filled++} else miss.push("pin code");
+      if(a.rel){have.push(a.rel); filled++} else miss.push("your relationship to it");
+      if(have.length) li.appendChild(el("span","mp-sub","Registry readiness: "+have.join(" · ")));
+      if(miss.length) li.appendChild(el("span","mp-sub mp-miss","Still needed: "+miss.join(", ")));
+      ul.appendChild(li);
+    });
+    var tl=$("#mpTiles"); tl.textContent="";
+    tile(tl,"Actions recorded",String(d.actions.length));
+    if(d.estVisible) tile(tl,"Indicative tCO₂e per year",(d.totalEst||0).toLocaleString("en-IN"),"Estimate, not verified. Calculated for solar, energy efficiency and trees only.");
+    else tile(tl,"Indicative tCO₂e per year","Locked",d.level==="FREE"?"Shown with a paid membership. The free record calculates no carbon figure.":"Shown here once your membership fee is confirmed.");
+    tile(tl,"Registry-readiness details",total?filled+" of "+total:"None yet","Start month, pin code and relationship for each action");
+    tile(tl,"Screening stage",d.screeningStatus||"Recorded","Recorded, Screened, Eligible, then Verified");
+    var dl=$("#mpDl"); dl.textContent="";
+    function row(k,v){ if(!v) return; var w=el("div"); w.appendChild(el("dt",null,k)); w.appendChild(el("dd",null,v)); dl.appendChild(w); }
+    row("Organisation or name",d.organisation); row("Type",d.orgType); row("Contact person",d.contact); row("Mobile",d.mobileMasked); row("Email",d.emailMasked);
+    row("Location",[d.city,d.district,d.state].filter(Boolean).join(", ")); if(d.memberCount>1) row("Members covered",String(d.memberCount));
+    row("Account ID",d.portfolioId);
   }
   function render(d){
     DATA=d; show("#mpApp");
@@ -562,8 +610,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       if(pm){ pay.hidden=false; $("#mpBand").hidden=false; $("#mpFee").textContent="Membership fee · "+pm.band+": "+inr(pm.baseInr)+" + 18% GST ("+inr(pm.gstInr)+") = "+inr(pm.totalInr)+" total.";
         var b=$("#mpPayBtn"); if(pm.razorpayUrl){ b.hidden=false; b.href=pm.razorpayUrl; b.textContent="Pay "+inr(pm.totalInr)+" now via Razorpay"; } else { b.hidden=true; $("#mpFee").textContent+=" We will email you the payment link shortly."; } }
     }
-    var ul=$("#mpActs"); ul.textContent="";
-    d.actions.forEach(function(a){var li=document.createElement("li"); var l=document.createElement("b"); l.textContent=pretty(a.type); var r=document.createElement("span"); r.textContent=[a.size,pretty(a.status)].filter(Boolean).join(" · "); li.appendChild(l); li.appendChild(r); ul.appendChild(li)});
+    renderAccount(d);
     var msg=stageText(d), full=msg+" "+SITE; $("#mpQuote").textContent=msg+" "+SITE;
     var sh=$("#mpShare"); sh.textContent="";
     function btn(label,href,onclick){var a=document.createElement(href?"a":"button"); a.className="btn sec2"; a.textContent=label; if(href){a.href=href;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("role","button")} else a.type="button"; if(onclick) a.addEventListener("click",onclick); sh.appendChild(a)}
