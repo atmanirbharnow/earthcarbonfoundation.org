@@ -429,7 +429,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <header class="hdr">
   <div class="wc">
     <a class="brand" href="/">Earth Carbon Foundation<small>Earth Sarathi Initiative</small></a>
-    <nav aria-label="Main"><a href="/#membership-tiers">Membership</a><a href="/#portfolio-intake">Create my free account</a></nav>
+    <nav aria-label="Main"><a href="/#membership-tiers">Sankalp Siddhi</a><a href="/#portfolio-intake">Create my free account</a></nav>
   </div>
 </header>
 <main class="wc" id="main-content">
@@ -461,7 +461,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
   <ol class="mp-steps" id="mpSteps"></ol>
 
   <div class="mp-grid">
-    <section class="mp-card" aria-labelledby="mpMemH"><h2 class="m" id="mpMemH">Your membership</h2>
+    <section class="mp-card" aria-labelledby="mpMemH"><h2 class="m" id="mpMemH">Your programme</h2>
       <p><span class="tag green" id="mpLevel"></span></p>
       <p id="mpMemTxt"></p>
       <div id="mpPay" hidden>
@@ -478,7 +478,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
       <div id="mpEv" hidden><h3 class="s">Evidence we will ask for</h3>
         <ul><li>Proof that you own each action or may claim it.</li><li>A photo of each action.</li><li>The meter or serial number, and the date it started running.</li><li>A bill or invoice.</li><li>Where several people are covered, each member's written agreement.</li></ul>
         <p class="mp-note">Please keep clean, verifiable copies ready. If anything is missing you provide it, or pay for fresh copies from your own budget. ECF is not responsible for evidence that is lost or that a registry rejects.</p></div>
-      <div id="mpUp" hidden><p>You can move to a paid membership at any time with the same Account ID.</p><a class="btn sec2" href="/#membership-tiers">See membership options</a></div>
+      <div id="mpUp" hidden><p>Apply to Sankalp Siddhi when you want ECF to prepare your actions for a registry. You pay one fee by stage, based on your total tCO₂e per year. Your Account ID stays the same.</p><a class="btn" href="/sankalp-siddhi.html" role="button">Apply to Sankalp Siddhi</a></div>
     </section>
     <section class="mp-card" aria-labelledby="mpActH"><h2 class="m" id="mpActH">Your recorded actions</h2>
       <ul class="mp-acts" id="mpActs"></ul>
@@ -515,13 +515,8 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
   var API="https://script.google.com/macros/s/AKfycbysQfbaSX1u06jgDFSK1pqL0Hi1sg3xRgoipZc_WDfowqKDoya-XObfvYPdP5CiE-lqrg/exec";
   var SITE="https://earthcarbonfoundation.org/?src=share";
   /* Same prices and public Razorpay links as the main page. Public URLs only, never a key. */
-  var PRICING={
-    "S1":{band:"Sub-Micro (below 50 kW)",baseInr:500,gstInr:90,totalInr:590,razorpayUrl:"https://rzp.io/rzp/vtMSW0e"},
-    "S2":{band:"Micro (up to 5 MW)",baseInr:1500,gstInr:270,totalInr:1770,razorpayUrl:"https://rzp.io/rzp/ecf-membership-sub-micro"},
-    "S3":{band:"Small (5 to 15 MW)",baseInr:2500,gstInr:450,totalInr:2950,razorpayUrl:"https://rzp.io/rzp/LuG4Uz1p"},
-    "S4":{band:"Large (above 15 MW)",baseInr:3500,gstInr:630,totalInr:4130,razorpayUrl:"https://rzp.io/rzp/km26z8j"}
-  };
-  var LEVELS={FREE:"Free record",M1:"M1 Track · Climate Passbook",M2:"M2 Earn · Carbon Income",M3:"M3 Comply · Expert-Guided Add-ons"};
+  var PRICING={}; /* Old slab fees retired. Sankalp Siddhi fees are calculated on sankalp-siddhi.html. */
+  var LEVELS={FREE:"Free record",M1:"Sankalp Siddhi",M2:"Sankalp Siddhi",M3:"Sankalp Siddhi"};
   function $(s){return document.querySelector(s)}
   function show(id){["#mpLoading","#mpSignin","#mpApp"].forEach(function(x){$(x).hidden=(x!==id)})}
   function inr(n){return "₹"+n.toLocaleString("en-IN")}
@@ -545,9 +540,9 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     var paid=d.level!=="FREE", payOk=d.paymentStatus==="Paid";
     var list=[
       {t:"Account recorded",s:"Your Account ID is issued and your actions are on file.",done:true},
-      {t:"Membership selected",s:"You chose "+LEVELS[d.level]+".",done:true}
+      {t:"Programme selected",s:"You chose "+LEVELS[d.level]+".",done:true}
     ];
-    if(paid) list.push({t:"Payment",s:payOk?"Payment confirmed by our team.":d.paymentStatus==="Reported"?"Payment reference received. Our team is confirming it.":"Pay your membership fee so we can begin screening your data.",done:payOk});
+    if(paid) list.push({t:"Payment",s:payOk?"Payment confirmed by our team.":d.paymentStatus==="Reported"?"Payment reference received. Our team is confirming it.":"Apply to Sankalp Siddhi and pay the year 1 fee so we can begin screening your data.",done:payOk});
     list.push({t:d.level==="FREE"?"Review by our team":"Proposal from our team",s:d.proposalSent?"Sent to you by email.":(paid&&!payOk?"Follows after payment is confirmed.":"Our team will contact you shortly."),done:d.proposalSent});
     var firstOpen=-1; list.forEach(function(x,i){ if(!x.done&&firstOpen<0) firstOpen=i; });
     return list.map(function(x,i){return {t:x.t,s:x.s,state:x.done?"done":(i===firstOpen?"now":"")}});
@@ -579,7 +574,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     var tl=$("#mpTiles"); tl.textContent="";
     tile(tl,"Actions recorded",String(d.actions.length));
     if(d.estVisible) tile(tl,"Indicative tCO₂e per year",(d.totalEst||0).toLocaleString("en-IN"),"Estimate, not verified. Calculated for solar, energy efficiency and trees only.");
-    else tile(tl,"Indicative tCO₂e per year","Locked",d.level==="FREE"?"Shown with a paid membership. The free record calculates no carbon figure.":"Shown here once your membership fee is confirmed.");
+    else tile(tl,"Indicative tCO₂e per year","Locked",d.level==="FREE"?"Shown after your Sankalp Siddhi payment is confirmed. The free record calculates no carbon figure.":"Shown here once your Sankalp Siddhi payment is confirmed.");
     tile(tl,"Registry-readiness details",total?filled+" of "+total:"None yet","Start month, pin code and relationship for each action");
     tile(tl,"Screening stage",d.screeningStatus||"Recorded","Recorded, Screened, Eligible, then Verified");
     var dl=$("#mpDl"); dl.textContent="";
@@ -604,12 +599,14 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
     var pm=pick(d), pay=$("#mpPay"), up=$("#mpUp");
     pay.hidden=true; up.hidden=true; $("#mpEv").hidden=(d.level==="FREE");
     if(d.level==="FREE"){ $("#mpMemTxt").textContent="Your actions are recorded, not verified, and no carbon figure is calculated at this level."; up.hidden=false; }
-    else if(d.paymentStatus==="Paid"){ $("#mpMemTxt").textContent="Your membership fee is confirmed. Our team is screening your data and will send your proposal and contract quote by email."; }
+    else if(d.paymentStatus==="Paid"){ $("#mpMemTxt").textContent="Your payment is confirmed. Our team is screening your data and will send your proposal and contract quote by email."; }
     else {
-      $("#mpMemTxt").textContent=d.paymentStatus==="Reported"?"We have your payment reference and are confirming it.":"Pay your membership fee. It secures your place and starts ECF's screening of your data. It is not refundable.";
+      up.hidden=(d.paymentStatus==="Reported");
+      $("#mpMemTxt").textContent=d.paymentStatus==="Reported"?"We have your payment reference and are confirming it.":"Apply to Sankalp Siddhi to see your stage and fee. Once your payment is confirmed, ECF starts screening your data.";
       if(pm){ pay.hidden=false; $("#mpBand").hidden=false; $("#mpFee").textContent="Membership fee · "+pm.band+": "+inr(pm.baseInr)+" + 18% GST ("+inr(pm.gstInr)+") = "+inr(pm.totalInr)+" total.";
         var b=$("#mpPayBtn"); if(pm.razorpayUrl){ b.hidden=false; b.href=pm.razorpayUrl; b.textContent="Pay "+inr(pm.totalInr)+" now via Razorpay"; } else { b.hidden=true; $("#mpFee").textContent+=" We will email you the payment link shortly."; } }
     }
+    var ua=$("#mpUp a"); if(ua&&d.portfolioId) ua.href="/sankalp-siddhi.html";
     renderAccount(d);
     var msg=stageText(d), full=msg+" "+SITE; $("#mpQuote").textContent=msg+" "+SITE;
     var sh=$("#mpShare"); sh.textContent="";
