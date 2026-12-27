@@ -14,7 +14,7 @@
 
   <header class="mb-8">
     <p class="text-xs font-semibold uppercase tracking-widest text-leaf">Earth Carbon Foundation &middot; Earth Sarathi</p>
-    <h1 class="mt-2 text-3xl font-bold leading-tight text-forest sm:text-4xl">Sankalp Siddhi</h1>
+    <h1 class="mt-2 text-3xl font-bold leading-tight text-forest sm:text-4xl">Join the Atmanirbhar Carbon Movement</h1>
     <p class="mt-3 max-w-2xl text-lg text-muted">Put your energy, water, waste and nature-based actions into one application. See your stage and fee before you submit.</p>
   </header>
 
@@ -29,7 +29,16 @@
         <legend class="px-1 text-sm font-semibold uppercase tracking-wide text-forest">1. Applicant</legend>
         <div class="mt-3 grid gap-4 sm:grid-cols-2">
           <div class="sm:col-span-2">
-            <label for="f-name" class="block text-sm font-medium">Applicant or organisation name <span class="text-red-700" aria-hidden="true">*</span></label>
+            <label for="f-cat" class="block text-sm font-medium">I am applying as <span class="text-red-700" aria-hidden="true">*</span></label>
+            <select id="f-cat" name="category" required class="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base shadow-sm focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/30"></select>
+            <p id="cat-note" class="mt-1 hidden text-sm text-muted"></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-mis" class="block text-sm font-medium">National mission or green activity <span class="font-normal text-muted">(optional)</span></label>
+            <select id="f-mis" name="mission" class="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base shadow-sm focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/30"></select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-name" class="block text-sm font-medium"><span id="l-name">Applicant or organisation name</span> <span class="text-red-700" aria-hidden="true">*</span></label>
             <input id="f-name" name="name" type="text" maxlength="120" autocomplete="organization" required
                    class="mt-1 w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base shadow-sm focus:border-leaf focus:outline-none focus:ring-2 focus:ring-leaf/30">
           </div>
@@ -350,12 +359,40 @@
 
   function showErr(el, msg) { if (msg) { el.textContent = msg; el.classList.remove('hidden'); } else { el.textContent = ''; el.classList.add('hidden'); } }
 
+  /* ---- who is applying: branches the labels, the hint and the suggested mission ---- */
+  var CATS = [
+    { v: 'School / College / University', name: 'School, college or university name', hint: 'Schools and colleges can work toward the Atmanirbhar Green Campus Certification. Add solar, trees, water and waste activities for your campus.', mis: 'PM Surya Ghar: Muft Bijli Yojana' },
+    { v: 'Farmer / FPO / Dairy Cooperative', name: 'Farmer, FPO or dairy cooperative name', hint: 'Solar pumps, diesel displacement, biogas and trees are common here.', mis: 'PM-KUSUM' },
+    { v: 'MSME / Industrial Unit / Solar EPC', name: 'Business or unit name', hint: 'Rooftop solar, energy efficiency and waste activities fit here. A solar EPC can apply for the projects it has installed.', mis: 'Swachh Bharat Mission and CCTS' },
+    { v: 'RWA / NGO / Gaushala / Community Trust', name: 'Society, trust or gaushala name', hint: 'Rooftop solar, biogas, composting and trees are common here.', mis: 'GOBARdhan and SATAT' },
+    { v: 'Government Department / Municipality / Gram Panchayat', name: 'Department, municipality or panchayat name', hint: 'This is a bulk programme. After you apply, our desk will call you to plan a larger rollout. Your application records the first activities.', mis: 'Swachh Bharat Mission and CCTS' },
+    { v: 'Individual / Household', name: 'Your name', hint: '', mis: 'PM Surya Ghar: Muft Bijli Yojana' },
+    { v: 'Other', name: 'Applicant or organisation name', hint: '', mis: '' }
+  ];
+  var MISSIONS = ['PM Surya Ghar: Muft Bijli Yojana', 'PM-KUSUM', 'GOBARdhan and SATAT', 'Green Credit Programme and Amrit Sarovar', 'PM Ujjwala Yojana', 'Swachh Bharat Mission and CCTS', 'Not linked to a mission'];
+  (function () {
+    var cs = $('f-cat'), ms = $('f-mis');
+    var o0 = h('option', '', 'Choose one'); o0.value = ''; cs.appendChild(o0);
+    CATS.forEach(function (c) { var o = h('option', '', c.v); o.value = c.v; cs.appendChild(o); });
+    var m0 = h('option', '', 'Choose (optional)'); m0.value = ''; ms.appendChild(m0);
+    MISSIONS.forEach(function (m) { var o = h('option', '', m); o.value = m; ms.appendChild(o); });
+    cs.addEventListener('change', function () {
+      var c = null; CATS.forEach(function (x) { if (x.v === cs.value) c = x; });
+      $('l-name').textContent = c ? c.name : 'Applicant or organisation name';
+      var n = $('cat-note'); n.textContent = c ? c.hint : ''; n.classList.toggle('hidden', !(c && c.hint));
+      if (c && c.mis && !ms.value) ms.value = c.mis;
+      touched = true; render();
+    });
+    ms.addEventListener('change', function () { render(); });
+  })();
+
   function problems(f, touch) {
     var list = [];
     var name = $('f-name').value.trim(), place = $('f-place').value.trim();
     var acct = $('f-acct').value.trim().toUpperCase(), acctBad = acct && !/^ECF-ES-\d{4}-\d{6}$/.test(acct);
     var email = $('f-email').value.trim(), mobileRaw = $('f-mobile').value, gps = $('f-gps').value.trim();
     var mobile = mobileRaw.replace(/[\s()-]/g, '').replace(/^\+?91/, '').replace(/^0+/, '');
+    if (!$('f-cat').value) list.push('who you are applying as');
     if (name.length < 2) list.push('the applicant name');
     if (place.length < 2) list.push('the state and district');
     var emailBad = email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
@@ -437,7 +474,7 @@
     if (!CONFIG.ENDPOINT) { setError('This page is not connected to the ledger yet. Your fee is shown above for reference.'); return; }
     busy = true; setError(''); $('o-submit').disabled = true; $('o-submit').textContent = 'Submitting\u2026';
     var payload = {
-      key: attemptKey, name: s.pr.name, place: s.pr.place, gps: s.pr.gps, acct: s.pr.acct, email: s.pr.email, mobile: s.pr.mobile,
+      key: attemptKey, category: $('f-cat').value, mission: $('f-mis').value, name: s.pr.name, place: s.pr.place, gps: s.pr.gps, acct: s.pr.acct, email: s.pr.email, mobile: s.pr.mobile,
       items: s.f.items, mode: $('f-record').checked ? 'record' : 'apply',
       consent: true, website: $('f-website').value
     };
