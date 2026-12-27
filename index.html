@@ -89,6 +89,16 @@ hr.brk.m{margin:20px 0}
 .tag.green{background:#cce2d8;color:#005a30}.tag.grey{background:#e5e6e7;color:#383f43}
 .cols{display:grid;grid-template-columns:1fr}
 @media(min-width:641px){.cols{grid-template-columns:1fr 1fr;column-gap:30px}.cols.c3{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:900px){.cols.c4{grid-template-columns:repeat(4,1fr)}}
+.mgrid{display:grid;grid-template-columns:1fr;gap:16px;margin:18px 0}
+@media(min-width:641px){.mgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:900px){.mgrid{grid-template-columns:repeat(3,1fr)}}
+.mcard{border:2px solid var(--text);padding:16px;background:#fff}
+.mcard h3{margin:0 0 6px;font-size:1.1rem}
+.mcard .who{margin:0 0 8px;font-weight:700}
+.mcard p{margin:0 0 8px}
+.mcard .plus{margin:0;font-size:.95rem}
+footer .disc{margin-top:22px;padding:14px;border-left:8px solid var(--link);background:rgba(255,255,255,.08)}
 
 /* buttons */
 .btn{display:inline-block;position:relative;width:100%;margin:0 0 22px;padding:8px 10px 7px;border:2px solid transparent;border-radius:0;color:#fff;background:var(--green);box-shadow:0 2px 0 var(--green-dark);font-family:inherit;font-size:19px;line-height:1;text-align:center;text-decoration:none;cursor:pointer;-webkit-appearance:none}
@@ -415,17 +425,17 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <main class="wc" id="main-content">
 
 <!-- 1. Hero -->
-<p class="eyebrow">Earth Sarathi - Climate Change Initiative with Cooperative Hands</p>
-<h1 class="xl">Turn the low-carbon actions you already take into one structured Earth Sarathi Account, and a path to direct carbon income</h1>
-<p class="lead"><strong>Your small green actions, counted together, can earn carbon credits you could never earn alone.</strong></p>
-<p class="lead">Earth Carbon Foundation estimates that over 92% of low-carbon actions across India go unaccounted. We pool individuals, farmers, EV fleets, housing societies and businesses into Earth Sarathi. We are working to transform 100 Million tCO₂e of existing actions into structured, registry-ready assets by 2030, designed so members share one audit across a pool instead of paying separate audit costs.</p>
+<p class="eyebrow">Atmanirbhar Protocol · Earth Sarathi · Climate Initiative with Cooperative Hands</p>
+<h1 class="xl">The Atmanirbhar Protocol: turn the low-carbon actions you already take into a structured record, and a path toward Atmanirbhar Carbon Credits</h1>
+<p class="lead"><strong>Live now and open to citizens, schools, farmers and MSMEs. Government departments and municipalities are welcome as partners who multiply the volume.</strong></p>
+<p class="lead">The Atmanirbhar Protocol is an Indian voluntary aggregation and readiness framework. Earth Sarathi pools small actions so that members share one audit across a pool instead of paying separate audit costs. Atmanirbhar Carbon Credits (ACC) is the name for the credits this framework works toward. ECF facilitates and does not promise issuance or income. Earth Carbon Foundation estimates that over 92% of low-carbon actions across India go unaccounted. Our goal is to bring 100 Million tCO₂e of existing actions into structured, registry-ready form by 2030.</p>
 <ol class="steps">
 <li><span>1</span>Submit basic info</li>
-<li><span>2</span>Get Account ID &amp; preliminary account</li>
+<li><span>2</span>Get your Submission ID, stage and fee</li>
 <li><span>3</span>Review and choose your next step</li>
 </ol>
 <div class="btnrow">
-<a class="btn start js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Start my application
+<a class="btn start js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Join the Atmanirbhar Carbon Movement
   <svg width="19" height="18" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg></a>
 <a class="btn sec2 start" href="#kbg-executive-desk" role="button" draggable="false" style="padding-right:15px">Large Accounts Desk</a>
 </div>
@@ -433,6 +443,19 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <p class="small sec" style="margin-top:-10px">Quick and free.</p>
 <p class="trust"><strong>18,000+</strong> Green Sarathis and projects onboarded (as reported by Earth Carbon Foundation). Questions? Call <a href="tel:+919824025431">+91 98240 25431</a>.</p>
 <div class="ticker" role="group" aria-label="Actions you can add"><div aria-hidden="false">Solar<b>•</b>Energy efficiency<b>•</b>Water<b>•</b>Waste<b>•</b>Trees and biodiversity<b>•</b>Waste heat recovery<b>•</b>Electric mobility<b>•</b>Process improvements<b>•</b>Future environmental assets<b>•</b></div></div>
+
+<hr class="brk">
+<h2 class="l" id="missions">Aligned with National Missions</h2>
+<p class="lead">Earn Atmanirbhar Carbon Credits and social impact alongside the Government of India's flagship missions. Choose your mission when you apply.</p>
+<div class="mgrid">
+<div class="mcard"><h3>PM Surya Ghar: Muft Bijli Yojana</h3><p class="who">Households, RWAs, schools</p><p>Rooftop solar.</p><p class="plus">Plus: lower power bills and cleaner campuses.</p></div>
+<div class="mcard"><h3>PM-KUSUM</h3><p class="who">Farmers and FPOs</p><p>Solar irrigation and diesel displacement.</p><p class="plus">Plus: lower farm energy costs.</p></div>
+<div class="mcard"><h3>GOBARdhan and SATAT</h3><p class="who">Gaushalas, dairy cooperatives, panchayats</p><p>Biogas and methane avoidance.</p><p class="plus">Plus: clean fuel and slurry as manure.</p></div>
+<div class="mcard"><h3>Green Credit Programme and Amrit Sarovar</h3><p class="who">Schools, NGOs, panchayats</p><p>Eco-restoration and water.</p><p class="plus">Plus: greener land and better water.</p></div>
+<div class="mcard"><h3>PM Ujjwala Yojana</h3><p class="who">Rural households and SHGs</p><p>Clean cooking.</p><p class="plus">Plus: women's health and less smoke indoors.</p></div>
+<div class="mcard"><h3>Swachh Bharat Mission and CCTS</h3><p class="who">Municipalities and MSMEs</p><p>Waste-to-wealth and industrial energy efficiency.</p><p class="plus">Plus: cleaner towns and lower energy use.</p></div>
+</div>
+<p class="sec"><a class="btn js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Join the Atmanirbhar Carbon Movement</a></p>
 
 <hr class="brk">
 <h2 class="l" id="progress">Earth Sarathi impact</h2>
@@ -735,12 +758,26 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 
 <footer>
   <div class="wc">
-    <div class="cols c3">
-      <div><h2>Earth Carbon Foundation</h2><p>Earth Sarathi: cooperative climate stewardship</p>
-        <address style="font-style:normal">358, Saraswatinagar<br>Azad Society Road, Ambawadi<br>Ahmedabad 380015<br>Gujarat, India</address></div>
-      <div><h2>Contact</h2><ul class="plain"><li>Email <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a></li><li>Telephone <a href="tel:+919824025431">+91 9824025431</a></li></ul></div>
-      <div><h2>What we do</h2><ul class="plain"><li>Earth Sarathi Account</li><li>Professional Environmental Asset Development</li><li>Registry development and monitoring</li></ul></div>
+    <div class="cols c4">
+      <div><h2>Governance &amp; Partners</h2>
+        <p>Earth Carbon Foundation (ECF) is an independent climate initiative with cooperative hands. Track record: 1,500+ projects and 34,000+ tCO₂e.</p>
+        <p>Aditi Sustainability Ltd is ECF's Technical &amp; Execution Partner for Digital MRV, ESG Advisory and Global Market Access.</p></div>
+      <div><h2>Protocol Downloads</h2><ul class="plain">
+        <li><a href="downloads/atmanirbhar-protocol-executive-brief.pdf">Atmanirbhar Protocol Executive Brief (PDF)</a></li>
+        <li><a href="downloads/participation-guide-schools-farmers-msmes.pdf">Participation Guide: Schools, Farmers &amp; MSMEs (PDF)</a></li>
+        <li><a href="downloads/technical-mrv-cdm-ccts-mapping-note.pdf">Technical MRV &amp; CDM/CCTS Mapping Note (PDF)</a></li>
+        <li><a href="downloads/sample-atmanirbhar-readiness-certificate.pdf">Sample Atmanirbhar Readiness Certificate (PDF)</a></li></ul></div>
+      <div><h2>Ecosystem Portals</h2><ul class="plain">
+        <li><a href="https://atmanirbharnow.org" rel="noopener">atmanirbharnow (Campaign Hub)</a></li>
+        <li><a href="https://100mtons.org" rel="noopener">100mtons (2030 Impact Mission)</a></li>
+        <li><a href="https://registryclimate.org" rel="noopener">registryclimate.org (Digital Ledger, under integration)</a></li></ul></div>
+      <div><h2>Launch &amp; Nodal Desk</h2><ul class="plain">
+        <li>Email <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a></li>
+        <li>Telephone <a href="tel:+919824025431">+91 9824025431</a></li>
+        <li><a href="downloads/press-media-kit.pdf">Press / Media Kit (PDF)</a></li></ul>
+        <address style="font-style:normal;margin-top:10px">358, Saraswatinagar<br>Azad Society Road, Ambawadi<br>Ahmedabad 380015<br>Gujarat, India</address></div>
     </div>
+    <p class="small disc"><strong>Regulatory Disclaimer:</strong> Atmanirbhar Carbon Credits and the Atmanirbhar Protocol represent an independent voluntary aggregation, readiness certification, and technical facilitation framework supporting India’s Net Zero 2070 vision. Earth Carbon Foundation operates independently to help citizens, cooperatives, MSMEs, and participating institutions unlock voluntary carbon and social co-benefits alongside national sustainability missions, and is not a statutory government regulatory authority.</p>
     <div class="meta"><p class="small" style="margin:0">© 2026 Earth Carbon Foundation | Earth Sarathi Initiative | Registered Section 8 Non-Profit Company (CIN: U85300GJ2019NPL106818) | 358, Saraswatinagar, Azad Society Road, Ambawadi, Ahmedabad 380015, Gujarat, India.</p></div>
   </div>
 </footer>
