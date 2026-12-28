@@ -98,6 +98,12 @@ hr.brk.m{margin:20px 0}
 .mcard .who{margin:0 0 8px;font-weight:700}
 .mcard p{margin:0 0 8px}
 .mcard .plus{margin:0;font-size:.95rem}
+.pipe{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0;padding:0;list-style:none;counter-reset:p}
+@media(min-width:641px){.pipe{grid-template-columns:repeat(5,1fr)}}
+.pipe li{border:2px solid var(--text);padding:12px;background:#fff;counter-increment:p;font-size:16px;line-height:21px}
+.pipe li::before{content:"Step " counter(p);display:block;font-weight:700;color:var(--green);margin-bottom:4px}
+.pipe li.on{background:var(--green);color:#fff;border-color:var(--green)}.pipe li.on::before{color:#fff}
+.pipe li.done{background:var(--green-dark);color:#fff;border-color:var(--green-dark)}.pipe li.done::before{color:#fff}
 footer .disc{margin-top:22px;padding:14px;border-left:8px solid var(--link);background:rgba(255,255,255,.08)}
 
 /* buttons */
@@ -456,6 +462,21 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <div class="mcard"><h3>Swachh Bharat Mission and CCTS</h3><p class="who">Municipalities and MSMEs</p><p>Waste-to-wealth and industrial energy efficiency.</p><p class="plus">Plus: cleaner towns and lower energy use.</p></div>
 </div>
 <p class="sec"><a class="btn js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Join the Atmanirbhar Carbon Movement</a></p>
+
+<hr class="brk">
+<h2 class="l" id="pipeline">From record to registry</h2>
+<p class="lead">Every application follows the same five steps. Each registry decides eligibility and issuance under its own rules, and ECF does not promise credits or income.</p>
+<ol class="pipe" id="registry-stepper">
+<li>Intake and evidence, with GPS location</li>
+<li>Project documents and pooling (PoA bundling)</li>
+<li>dMRV and validation by an independent auditor (VVB)</li>
+<li>Registry listing and review</li>
+<li>Credit issuance, if approved</li>
+</ol>
+<script>
+/* Optional: highlight a pipeline step when a feed supplies one, e.g. updateRegistryStepper(3). Not called by default. */
+function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAll('#registry-stepper li');for(var i=0;i<li.length;i++){li[i].className=(i+1<n)?'done':(i+1===n?'on':'')}}
+</script>
 
 <hr class="brk">
 <h2 class="l" id="progress">Earth Sarathi impact</h2>
