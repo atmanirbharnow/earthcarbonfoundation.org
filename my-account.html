@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account | Earth Sarathi</title>
+<meta name="description" content="See your Sankalp Siddhi application: status, activities, fee and your readiness record.">
+<meta name="robots" content="noindex">
+<style>
+:root{--forest:#14452f;--leaf:#2f7d4f;--ink:#1c2a24;--muted:#5b6b63;--line:#d9e2dc;--paper:#f7faf8;--gold:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--leaf)}
+.top{background:var(--forest);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;color:var(--forest);margin:0 0 6px}
+h2{font-size:19px;color:var(--forest);margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 18px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;max-width:420px;padding:10px 12px;border:1px solid #b9c7be;border-radius:8px;font:inherit;background:#fff}
+button,.btn{background:var(--forest);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;margin-top:14px}
+button.ghost{background:#fff;color:var(--forest);border:1px solid var(--forest)}
+.msg{margin:10px 0 0;color:#8a1f1f;min-height:1.3em}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:0 0 18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tile strong{display:block;font-size:18px;margin-top:2px;color:var(--forest);word-break:break-word}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+ol.steps li{border-top:4px solid var(--line);padding-top:8px;font-size:14px;color:var(--muted)}
+ol.steps li.done{border-color:var(--leaf);color:var(--ink)}
+ol.steps li.now{border-color:var(--gold);color:var(--ink);font-weight:700}
+@media(max-width:640px){ol.steps{grid-template-columns:1fr}}
+ul.acts{margin:0;padding-left:20px}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
+dt{color:var(--muted)}dd{margin:0}
+.note{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;background:#e6f2ea;color:var(--forest);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600}
+/* certificate */
+.cert{position:relative;background:#fff;border:3px double var(--forest);padding:34px 30px;text-align:center;overflow:hidden}
+.cert h3{margin:0;font-size:26px;color:var(--forest);letter-spacing:.02em}
+.cert .sub{color:var(--muted);margin:4px 0 18px}
+.cert .who{font-size:24px;font-weight:700;margin:8px 0}
+.cert .small{font-size:13px;color:var(--muted);max-width:620px;margin:14px auto 0}
+.cert .wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:110px;font-weight:800;color:rgba(20,69,47,.08);transform:rotate(-22deg);pointer-events:none}
+.cert ul{display:inline-block;text-align:left;margin:10px 0}
+[hidden]{display:none!important}
+@media print{body{background:#fff}.top,.noprint,.card:not(.printable){display:none!important}main{padding:0}.printable{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">Earth Carbon Foundation &middot; Earth Sarathi</a><a href="/sankalp-siddhi.html">Apply to Sankalp Siddhi</a></div>
+<main>
+  <h1>My Account</h1>
+  <p class="lead">See where your Sankalp Siddhi application stands. Enter the Submission ID from your email and the mobile number you applied with.</p>
+
+  <section class="card noprint" id="signin">
+    <form id="f" novalidate>
+      <label for="sid">Submission ID</label>
+      <input id="sid" placeholder="SS-000123" maxlength="12" autocapitalize="characters" autocomplete="off">
+      <label for="mob">Mobile number</label>
+      <input id="mob" inputmode="numeric" placeholder="10-digit mobile" maxlength="16" autocomplete="tel">
+      <p class="msg" id="msg" role="status"></p>
+      <button type="submit" id="go">Open my account</button>
+    </form>
+    <p class="note">We show your own record only. Estimated tCO₂e figures are not shown here; ECF confirms them with you.</p>
+  </section>
+
+  <div id="app" hidden>
+    <div class="tiles noprint" id="tiles"></div>
+
+    <section class="card noprint"><h2>Progress</h2>
+      <ol class="steps" id="steps"></ol>
+      <p class="note" id="stepNote"></p>
+    </section>
+
+    <section class="card noprint"><h2>Your activities</h2>
+      <ul class="acts" id="acts"></ul>
+      <p class="note" id="estNote"></p>
+    </section>
+
+    <section class="card noprint"><h2>Your application</h2>
+      <dl id="dl"></dl>
+    </section>
+
+    <section class="card noprint"><h2>Certificates</h2>
+      <label for="certSel">Choose a certificate to view</label>
+      <select id="certSel">
+        <option value="own">My Atmanirbhar Readiness Record</option>
+        <option value="sample">Sample Atmanirbhar Readiness Certificate</option>
+      </select>
+      <button type="button" class="ghost" id="print">Print or save as PDF</button>
+    </section>
+
+    <section class="card printable">
+      <div class="cert" id="cert"></div>
+    </section>
+
+    <p class="noprint"><button type="button" class="ghost" id="out">Close this session</button></p>
+  </div>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyemi9zdKa_-2lJ6PGlDbWSTjCf9kVozE3hSA8G6dBsK2tYE3bYLgIcBg6jNgLGbIoYqw/exec';
+  var STEPS = ['Queued in Cohort', 'Listed', 'Under VVB', 'Registered', 'Issued'];
+  var STEP_LABEL = ['Queued for a cohort', 'Listed with registry', 'Under validation (VVB)', 'Registered', 'Credits issued'];
+  var $ = function (id) { return document.getElementById(id); };
+  var rec = null;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function inr(n) { return '\u20b9' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+  function fdate(s) { var d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+  $('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var id = $('sid').value.trim().toUpperCase(), mob = $('mob').value.trim();
+    if (!/^SS-\d{6}$/.test(id)) { $('msg').textContent = 'Enter your Submission ID, like SS-000123.'; return; }
+    if (!/^[6-9]\d{9}$/.test(mob.replace(/[\s()-]/g, '').replace(/^\+?91/, '').replace(/^0+/, ''))) { $('msg').textContent = 'Enter the 10-digit mobile number you applied with.'; return; }
+    $('msg').textContent = ''; $('go').disabled = true; $('go').textContent = 'Checking…';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'account', id: id, mobile: mob }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'Could not open your account.'); rec = j; show(); })
+      .catch(function (err) { $('msg').textContent = err.message || 'Could not reach the server. Please try again.'; })
+      .then(function () { $('go').disabled = false; $('go').textContent = 'Open my account'; });
+  });
+
+  function show() {
+    $('signin').hidden = true; $('app').hidden = false; $('mob').value = '';
+    var stepIx = Math.max(0, STEPS.indexOf(rec.registryStatus));
+    var tiles = [
+      ['Submission ID', rec.id], ['Applied on', fdate(rec.date)],
+      ['Payment', rec.paymentStatus || 'Pending'], ['dMRV', rec.dmrvStatus || 'Pending'], ['Registry', STEP_LABEL[stepIx]]
+    ];
+    $('tiles').innerHTML = tiles.map(function (t) { return '<div class="tile"><small>' + esc(t[0]) + '</small><strong>' + esc(t[1]) + '</strong></div>'; }).join('');
+    $('steps').innerHTML = STEP_LABEL.map(function (l, i) { return '<li class="' + (i < stepIx ? 'done' : i === stepIx ? 'now' : '') + '">' + (i + 1) + '. ' + esc(l) + '</li>'; }).join('');
+    $('stepNote').textContent = 'Registries and auditors decide eligibility and timing. ECF does not promise a date.';
+    var acts = String(rec.activities || '').split(/;\s*/).filter(Boolean);
+    $('acts').innerHTML = acts.length ? acts.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') : '<li>No activity list on file for this record.</li>';
+    $('estNote').textContent = rec.estimateStatus === 'ECF to confirm' ? 'Some activities need ECF to confirm the estimate, so your fee may be updated after review.' : 'Recorded as you entered it. Not verified until an auditor confirms.';
+    var rows = [['Name', rec.name], ['Place', rec.place], ['Applicant type', rec.category], ['National mission', rec.mission], ['Guided template', rec.template], ['Partner / cohort', rec.cohort]];
+    if (rec.paymentStatus === 'Record only') rows.push(['Fee', 'None. Record only.']);
+    else if (rec.payable != null) rows.push(['Stage', rec.stage], ['Year 1 fee', inr(rec.baseFee) + ' + 18% GST ' + inr(rec.gst) + ' = ' + inr(rec.payable)]);
+    $('dl').innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    cert();
+  }
+
+  function cert() {
+    var sample = $('certSel').value === 'sample';
+    var acts = String((rec && rec.activities) || '').split(/;\s*/).filter(Boolean);
+    var list = sample ? ['Rooftop solar (sample)', 'Rainwater harvesting (sample)', 'Tree plantation (sample)'] : acts;
+    $('cert').innerHTML =
+      (sample ? '<div class="wm">SAMPLE</div>' : '') +
+      '<h3>Atmanirbhar Readiness ' + (sample ? 'Certificate' : 'Record') + '</h3>' +
+      '<p class="sub">Earth Carbon Foundation &middot; Earth Sarathi &middot; Sankalp Siddhi</p>' +
+      '<p>This records that</p><p class="who">' + esc(sample ? 'Sample Member Name' : rec.name) + '</p>' +
+      '<p>has structured the following climate actions with Earth Carbon Foundation</p>' +
+      '<ul>' + (list.length ? list.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') : '<li>Activities on file</li>') + '</ul>' +
+      '<p>Submission ID: <strong>' + esc(sample ? 'SS-000000' : rec.id) + '</strong> &middot; Date: ' + esc(sample ? 'DD Month YYYY' : fdate(rec.date)) + '</p>' +
+      '<p class="small">This is a readiness record. It is not a carbon credit, not a registry certificate and not an offer of income. Figures are recorded, not verified. Registries and auditors decide eligibility. ECF is a Section 8 non-profit facilitator and guarantees no issuance.</p>';
+  }
+
+  $('certSel').addEventListener('change', cert);
+  $('print').addEventListener('click', function () { window.print(); });
+  $('out').addEventListener('click', function () { rec = null; $('app').hidden = true; $('signin').hidden = false; $('sid').value = ''; });
+})();
+</script>
+</body>
+</html>
