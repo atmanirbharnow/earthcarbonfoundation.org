@@ -47,13 +47,15 @@ dt{color:var(--muted)}dd{margin:0}
 .cert ul{display:inline-block;text-align:left;margin:10px 0}
 [hidden]{display:none!important}
 @media print{body{background:#fff}.top,.noprint,.card:not(.printable){display:none!important}main{padding:0}.printable{border:0;padding:0}}
+.bar{height:12px;background:#e5e7e2;border-radius:6px;overflow:hidden;margin:8px 0}.bar span{display:block;height:100%;width:0;background:#1f7a4d}
+.tl{list-style:none;margin:0;padding:0 0 0 16px;border-left:3px solid var(--line)}.tl li{position:relative;margin:0 0 14px;padding-left:14px}.tl li:before{content:'';position:absolute;left:-23px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--leaf)}.tl small{display:block;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="top"><a href="/">Earth Carbon Foundation &middot; Earth Sarathi</a><a href="/sankalp-siddhi.html">Apply to Sankalp Siddhi</a></div>
+<div class="top"><a href="/">Earth Carbon Foundation &middot; Earth Sarathi</a><a href="/pools.html">Where the pools stand</a></div>
 <main>
   <h1>My Account</h1>
-  <p class="lead">See where your Sankalp Siddhi application stands. Enter the Submission ID from your email and the mobile number you applied with.</p>
+  <p class="lead">Your own Sankalp Siddhi dashboard: profile, activities, account type, certification and progress. Enter the Submission ID from your confirmation email and the mobile number you applied with.</p>
 
   <section class="card noprint" id="signin">
     <form id="f" novalidate>
@@ -65,14 +67,34 @@ dt{color:var(--muted)}dd{margin:0}
       <button type="submit" id="go">Open my account</button>
     </form>
     <p class="note">We show your own record only. Estimated tCO₂e figures are not shown here; ECF confirms them with you.</p>
+    <p class="note"><a href="#" id="forgot">Forgot your Submission ID? Email it to me</a></p>
+    <form id="rf" hidden novalidate>
+      <label for="rc">Email address or mobile number you applied with</label>
+      <input id="rc" autocomplete="off" placeholder="name@example.com or 10-digit mobile">
+      <p class="msg" id="rmsg" role="status"></p>
+      <button type="submit" id="rgo" class="ghost">Email me my Submission ID</button>
+    </form>
   </section>
 
   <div id="app" hidden>
     <div class="tiles noprint" id="tiles"></div>
 
+    <section class="card noprint"><h2>Your profile</h2>
+      <dl id="prof"></dl>
+    </section>
+
+    <section class="card noprint"><h2>Account and certification</h2>
+      <dl id="acct"></dl>
+    </section>
+
     <section class="card noprint"><h2>Progress</h2>
       <ol class="steps" id="steps"></ol>
       <p class="note" id="stepNote"></p>
+    </section>
+
+    <section class="card noprint"><h2>Timeline</h2>
+      <ol class="tl" id="tl"></ol>
+      <p class="note">Each line is dated when ECF recorded the step. Later steps appear here as they happen.</p>
     </section>
 
     <section class="card noprint"><h2>Your activities</h2>
@@ -82,6 +104,11 @@ dt{color:var(--muted)}dd{margin:0}
 
     <section class="card noprint"><h2>Your application</h2>
       <dl id="dl"></dl>
+    </section>
+
+    <section class="card noprint"><h2>Where the pool stands</h2>
+      <p id="poolTxt" class="note"></p>
+      <div class="bar" aria-hidden="true"><span id="poolBar"></span></div>
     </section>
 
     <section class="card noprint"><h2>Certificates</h2>
@@ -114,8 +141,8 @@ dt{color:var(--muted)}dd{margin:0}
   function inr(n) { return '\u20b9' + Number(n).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
   function fdate(s) { var d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }); }
 
-  $('f').addEventListener('submit', function (e) {
-    e.preventDefault();
+  function login(e) {
+    if (e) e.preventDefault();
     var id = $('sid').value.trim().toUpperCase(), mob = $('mob').value.trim();
     if (!/^SS-\d{6}$/.test(id)) { $('msg').textContent = 'Enter your Submission ID, like SS-000123.'; return; }
     if (!/^[6-9]\d{9}$/.test(mob.replace(/[\s()-]/g, '').replace(/^\+?91/, '').replace(/^0+/, ''))) { $('msg').textContent = 'Enter the 10-digit mobile number you applied with.'; return; }
@@ -125,7 +152,30 @@ dt{color:var(--muted)}dd{margin:0}
       .then(function (j) { if (!j || !j.ok) throw new Error((j && j.error) || 'Could not open your account.'); rec = j; show(); })
       .catch(function (err) { $('msg').textContent = err.message || 'Could not reach the server. Please try again.'; })
       .then(function () { $('go').disabled = false; $('go').textContent = 'Open my account'; });
+  }
+  $('f').addEventListener('submit', login);
+
+  $('forgot').addEventListener('click', function (e) { e.preventDefault(); $('rf').hidden = !$('rf').hidden; });
+  $('rf').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = $('rc').value.trim(); if (!c) { $('rmsg').textContent = 'Enter your email address or mobile number.'; return; }
+    $('rgo').disabled = true; $('rmsg').textContent = 'Sending…';
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'recover', contact: c }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { $('rmsg').textContent = (j && (j.message || j.error)) || 'Please try again.'; })
+      .catch(function () { $('rmsg').textContent = 'Could not reach the server. Please try again.'; })
+      .then(function () { $('rgo').disabled = false; });
   });
+
+  // Arriving from the application page: open the dashboard straight away (same tab only; the mobile is never put in the address).
+  try {
+    var q = (location.search.match(/[?&]id=(SS-\d{6})/i) || [])[1];
+    var saved = JSON.parse(sessionStorage.getItem('ecf_acc') || 'null');
+    sessionStorage.removeItem('ecf_acc');
+    $('sid').value = (saved && saved.id) || (q && q.toUpperCase()) || localStorage.getItem('ecf_sid') || '';
+    if (saved && saved.id && saved.mobile) { $('mob').value = saved.mobile; login(); }
+    else if ($('sid').value) $('mob').focus();
+  } catch (e) {}
 
   function show() {
     $('signin').hidden = true; $('app').hidden = false; $('mob').value = '';
@@ -144,6 +194,24 @@ dt{color:var(--muted)}dd{margin:0}
     if (rec.paymentStatus === 'Record only') rows.push(['Fee', 'None. Record only.']);
     else if (rec.payable != null) rows.push(['Stage', rec.stage], ['Year 1 fee', inr(rec.baseFee) + ' + 18% GST ' + inr(rec.gst) + ' = ' + inr(rec.payable)]);
     $('dl').innerHTML = rows.filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    var free = rec.paymentStatus === 'Record only', paid = rec.paymentStatus === 'Paid';
+    $('prof').innerHTML = [['Name', rec.name], ['Email on file', rec.emailMasked || 'Not given'], ['Mobile on file', rec.mobileMasked], ['Place', rec.place], ['Applicant type', rec.category]]
+      .filter(function (r) { return r[1]; }).map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    var a = [['Account type', free ? 'Free record (no payment)' : paid ? 'Paid member' : 'Fee due, not yet paid'],
+      ['Programme', rec.template || 'Custom / Manual Entry'], ['National mission', rec.mission || 'None selected'],
+      ['Readiness record', 'Available below (record, not a credit)'],
+      ['Verification (dMRV)', rec.dmrvStatus || 'Pending'], ['Registry step', STEP_LABEL[stepIx]]];
+    $('acct').innerHTML = a.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('');
+    var pl = rec.pool;
+    if (pl && pl.target) {
+      var pct = Math.min(100, Math.round((pl.bestPaid / pl.target) * 100));
+      $('poolTxt').textContent = 'Programme goal: 100 million tonnes (100mtons). Your pool is built in cohorts of ' + Number(pl.target).toLocaleString('en-IN') + ' tCO\u2082e of paid applications; the fullest cohort is at ' + pct + '%. ' + pl.paidApplications + ' paid application(s) so far. Registries decide eligibility and timing.';
+      $('poolBar').style.width = pct + '%';
+    } else { $('poolTxt').textContent = 'Programme goal: 100 million tonnes (100mtons). Pool progress is not available right now.'; }
+    var tl = (rec.timeline || []).slice();
+    if (!tl.length) tl = [{ date: rec.date, step: 'Application', status: 'Received' }];
+    $('tl').innerHTML = tl.map(function (t) { return '<li><strong>' + esc(t.step === 'Application' ? 'Application ' + String(t.status).toLowerCase() : t.step + ': ' + t.status) + '</strong><small>' + esc(fdate(t.date)) + '</small></li>'; }).join('');
+    try { localStorage.setItem('ecf_sid', rec.id); } catch (e) {}
     cert();
   }
 
