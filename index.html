@@ -440,6 +440,12 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <li><span>2</span>Get your Submission ID, stage and fee</li>
 <li><span>3</span>Review and choose your next step</li>
 </ol>
+<div class="hero-pick">
+<label for="heroSector" style="display:block;font-weight:700;margin:0 0 6px">Start with your sector (19 to choose from)</label>
+<select id="heroSector" class="sel" style="width:100%;max-width:520px;padding:8px;font-size:19px;border:2px solid #0b0c0c"><option value="">Choose your sector</option><optgroup label="Community & institutions"><option>Atmanirbhar Green Campus</option><option>Atmanirbhar Housing &amp; Townships</option><option>Atmanirbhar Heritage &amp; Faith Trusts</option><option>Atmanirbhar Healthcare</option></optgroup><optgroup label="Agriculture & rural economy"><option>Atmanirbhar Farmers &amp; FPOs</option><option>Atmanirbhar Gaushalas</option><option>Atmanirbhar Cooperatives</option></optgroup><optgroup label="Industry, trade & exports"><option>Atmanirbhar MSMEs</option><option>Atmanirbhar Export Houses</option><option>Atmanirbhar Chambers &amp; Clusters</option><option>Atmanirbhar Corporates</option></optgroup><optgroup label="Transport, maritime & aviation"><option>Atmanirbhar Mobility &amp; EV Fleets</option><option>Atmanirbhar Cold Chain &amp; Logistics</option><option>Atmanirbhar Shipping &amp; Maritime</option><option>Atmanirbhar Aerospace &amp; Aviation</option></optgroup><optgroup label="Civic, events & hospitality"><option>Atmanirbhar Panchayats &amp; Constituencies</option><option>Atmanirbhar Sports &amp; Events</option><option>Atmanirbhar Hospitality &amp; Eco-Tourism</option></optgroup><optgroup label="Future pipeline"><option>Future Atmanirbhar Programs (Early-Access Waitlist)</option></optgroup></select>
+<p style="margin:8px 0 22px"><a class="btn" id="heroGo" href="sankalp-siddhi.html" role="button" draggable="false" style="margin:0">Start with this sector</a></p>
+</div>
+<script>(function(){var s=document.getElementById('heroSector'),g=document.getElementById('heroGo');if(!s||!g)return;function u(){g.href='sankalp-siddhi.html'+(s.value?'?tpl='+encodeURIComponent(s.value):'');}s.addEventListener('change',u);u();})();</script>
 <div class="btnrow">
 <a class="btn start js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Join the Atmanirbhar Carbon Movement
   <svg width="19" height="18" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg></a>
