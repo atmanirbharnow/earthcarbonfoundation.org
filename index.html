@@ -90,6 +90,9 @@ hr.brk.m{margin:20px 0}
 .cols{display:grid;grid-template-columns:1fr}
 @media(min-width:641px){.cols{grid-template-columns:1fr 1fr;column-gap:30px}.cols.c3{grid-template-columns:repeat(3,1fr)}}
 @media(min-width:900px){.cols.c4{grid-template-columns:repeat(4,1fr)}}
+.pillbar{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0}.pillbar li{background:#e7f1ec;color:#005a30;border:1px solid #b7d4c4;border-radius:99px;padding:6px 14px;font-size:16px;font-weight:700}
+.badges{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.badges span{background:#eef2f6;color:#144e81;border-radius:99px;padding:3px 10px;font-size:14px;font-weight:700}
+.nav-pill{background:#ffdd00;color:#0b0c0c!important;border-radius:99px;padding:3px 12px;font-weight:700}
 .mgrid{display:grid;grid-template-columns:1fr;gap:16px;margin:18px 0}
 @media(min-width:641px){.mgrid{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.mgrid{grid-template-columns:repeat(3,1fr)}}
@@ -424,7 +427,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <header class="hdr">
   <div class="wc">
     <a class="brand" href="#main-content">Earth Carbon Foundation<small>Earth Sarathi Initiative</small></a>
-    <nav aria-label="Main"><a href="#membership-tiers">Sankalp Siddhi</a><a href="#kbg-executive-desk">Large Accounts Desk</a><a class="js-cta" href="sankalp-siddhi.html">Start my Sankalp Siddhi application</a><a href="pools.html">Where the pools stand</a><a href="my-account.html">My Account</a></nav>
+    <nav aria-label="Main"><a href="#membership-tiers">Sankalp Siddhi</a><a class="nav-pill" href="#campus-index">Atmanirbhar Campus Index&trade; 2027</a><a href="#kbg-executive-desk">Large Accounts Desk</a><a class="js-cta" href="sankalp-siddhi.html">Start my Sankalp Siddhi application</a><a href="pools.html">Where the pools stand</a><a href="my-account.html">My Account</a></nav>
   </div>
 </header>
 
@@ -435,6 +438,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <h1 class="xl">The Atmanirbhar Protocol: turn the low-carbon actions you already take into a structured record, and a path toward Atmanirbhar Carbon Credits</h1>
 <p class="lead"><strong>Live now and open to citizens, schools, farmers and MSMEs. Government departments and municipalities are welcome as partners who multiply the volume.</strong></p>
 <p class="lead">The Atmanirbhar Protocol is an Indian voluntary aggregation and readiness framework. Earth Sarathi pools small actions so that members share one audit across a pool instead of paying separate audit costs. Atmanirbhar Carbon Credits (ACC) is the name for the credits this framework works toward. ECF facilitates and does not promise issuance or income. Earth Carbon Foundation estimates that over 92% of low-carbon actions across India go unaccounted. Our goal is to bring 100 Million tCO₂e of existing actions into structured, registry-ready form by 2030.</p>
+<ul class="pillbar" aria-label="Five Net-Zero pillars"><li>&#9889; Net-Zero Energy (Urja)</li><li>&#128167; Water-Positive (Jal)</li><li>&#9851;&#65039; Zero-Waste (Swachh)</li><li>&#127795; Nature-Positive (Prakriti / NBS)</li><li>&#128656; Zero-Emission Mobility (Gati)</li></ul>
 <ol class="steps">
 <li><span>1</span>Submit basic info</li>
 <li><span>2</span>Get your Submission ID, stage and fee</li>
@@ -460,12 +464,13 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <h2 class="l" id="missions">Aligned with National Missions</h2>
 <p class="lead">Earn Atmanirbhar Carbon Credits and social impact alongside the Government of India's flagship missions. Choose your mission when you apply.</p>
 <div class="mgrid">
-<div class="mcard"><h3>PM Surya Ghar: Muft Bijli Yojana</h3><p class="who">Households, RWAs, schools</p><p>Rooftop solar.</p><p class="plus">Plus: lower power bills and cleaner campuses.</p></div>
-<div class="mcard"><h3>PM-KUSUM</h3><p class="who">Farmers and FPOs</p><p>Solar irrigation and diesel displacement.</p><p class="plus">Plus: lower farm energy costs.</p></div>
-<div class="mcard"><h3>GOBARdhan and SATAT</h3><p class="who">Gaushalas, dairy cooperatives, panchayats</p><p>Biogas and methane avoidance.</p><p class="plus">Plus: clean fuel and slurry as manure.</p></div>
-<div class="mcard"><h3>Green Credit Programme and Amrit Sarovar</h3><p class="who">Schools, NGOs, panchayats</p><p>Eco-restoration and water.</p><p class="plus">Plus: greener land and better water.</p></div>
-<div class="mcard"><h3>PM Ujjwala Yojana</h3><p class="who">Rural households and SHGs</p><p>Clean cooking.</p><p class="plus">Plus: women's health and less smoke indoors.</p></div>
-<div class="mcard"><h3>Swachh Bharat Mission and CCTS</h3><p class="who">Municipalities and MSMEs</p><p>Waste-to-wealth and industrial energy efficiency.</p><p class="plus">Plus: cleaner towns and lower energy use.</p></div>
+<div class="mcard"><h3>PM Surya Ghar: Muft Bijli Yojana</h3><p class="who">Households, RWAs, schools</p><p>Rooftop solar.</p><p class="plus">Plus: lower power bills and cleaner campuses.</p><div class="badges"><span>Green Campus</span><span>Housing &amp; Townships</span><span>Healthcare</span></div></div>
+<div class="mcard"><h3>PM-KUSUM</h3><p class="who">Farmers and FPOs</p><p>Solar irrigation and diesel displacement.</p><p class="plus">Plus: lower farm energy costs.</p><div class="badges"><span>Farmers &amp; FPOs</span><span>Cooperatives</span></div></div>
+<div class="mcard"><h3>GOBARdhan and SATAT</h3><p class="who">Gaushalas, dairy cooperatives, panchayats</p><p>Biogas and methane avoidance.</p><p class="plus">Plus: clean fuel and slurry as manure.</p><div class="badges"><span>Gaushalas</span></div></div>
+<div class="mcard"><h3>Green Credit Programme and Amrit Sarovar</h3><p class="who">Schools, NGOs, panchayats</p><p>Eco-restoration and water.</p><p class="plus">Plus: greener land and better water.</p><div class="badges"><span>Heritage &amp; Faith Trusts</span><span>Panchayats &amp; Constituencies</span></div></div>
+<div class="mcard"><h3>PM Ujjwala Yojana</h3><p class="who">Rural households and SHGs</p><p>Clean cooking.</p><p class="plus">Plus: women's health and less smoke indoors.</p><div class="badges"><span>Panchayats &amp; Constituencies</span></div></div>
+<div class="mcard"><h3>Swachh Bharat Mission and CCTS</h3><p class="who">Municipalities and MSMEs</p><p>Waste-to-wealth and industrial energy efficiency.</p><p class="plus">Plus: cleaner towns and lower energy use.</p><div class="badges"><span>MSMEs</span><span>Export Houses</span><span>Chambers &amp; Clusters</span></div><p class="small sec" style="margin:6px 0 0">Helps organise records for CBAM and SEBI BRSR reporting. This is not compliance advice or certification.</p></div>
+<div class="mcard"><h3>Clean Logistics, Maritime and Aviation</h3><p class="who">Fleet operators, warehouses, ports and airports</p><p>Electric mobility, solar cold chain, shore power and cleaner airport operations, in line with India's electric mobility and green logistics goals.</p><div class="badges"><span>Mobility &amp; EV Fleets</span><span>Cold Chain &amp; Logistics</span><span>Shipping &amp; Maritime</span><span>Aerospace &amp; Aviation</span></div></div>
 </div>
 <p class="sec"><a class="btn js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Join the Atmanirbhar Carbon Movement</a></p>
 
@@ -518,6 +523,9 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
   <div class="kpi"><p class="kpi-n" data-k="actions">0</p><span class="kpi-l">Low-carbon actions submitted</span></div>
   <div class="kpi"><p class="kpi-n" data-k="estimatedTco2e">0</p><span class="kpi-l">indicative tCO₂e per year</span></div>
 </div>
+<h3 class="m" style="margin-top:26px">Sankalp Siddhi applications by pillar</h3>
+<p class="small sec" id="pillarLive">Loading live counts…</p>
+<ul class="pillbar" id="pillarBar" aria-live="polite"></ul>
 <div id="missionBox" hidden>
   <div class="track" role="progressbar" aria-label="Progress towards 100 Million tCO2e" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="missionFill"></i></div>
   <p class="small sec" style="margin-bottom:0"><span id="missionPct"></span>. Target: 100 Million tCO₂e by 2030.</p>
@@ -526,15 +534,16 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
 
 <!-- Pool by sector -->
 <hr class="brk">
-<h2 class="l" id="pool">One pool, five sectors</h2>
-<p class="lead">Every action you record joins the 100 Million tCO₂e pool, in one of five sectors. Actions of the same kind and region are grouped, so eligibility is checked once for the whole group and audit costs are shared by capacity.</p>
+<h2 class="l" id="pool">One pool, five Net-Zero pillars</h2>
+<p class="lead">Every action you record joins the 100 Million tCO₂e pool, under one of five Net-Zero pillars. Actions of the same kind and region are grouped, so eligibility is checked once for the whole group and audit costs are shared by capacity.</p>
 <ul class="tiles">
-<li><span><strong>Energy</strong><br>Solar, energy efficiency, waste heat, EV fleets, industrial processes, wind, biogas, clean cooking</span></li>
-<li><span><strong>Water</strong><br>Water saving and reuse, rainwater harvesting, wastewater reuse</span></li>
-<li><span><strong>Waste</strong><br>Segregation, composting, recycling</span></li>
-<li><span><strong>Nature-based</strong><br>Trees and biodiversity, natural farming, soil carbon, wetlands</span></li>
-<li><span><strong>Others</strong><br>Behavioural or circularity actions, and future environmental assets</span></li>
+<li><span><strong>Energy (Urja): Net-Zero Energy</strong><br>Solar, efficiency, waste heat, biogas, clean cooking</span></li>
+<li><span><strong>Water (Jal): Water-Positive</strong><br>Rainwater harvesting, recharge, wastewater reuse</span></li>
+<li><span><strong>Waste (Swachh): Zero-Waste</strong><br>Biogas and CBG, composting, zero-landfill segregation</span></li>
+<li><span><strong>Nature-based (Prakriti / NBS): Nature-Positive</strong><br>Trees, agroforestry, soil carbon, wetlands and mangroves</span></li>
+<li><span><strong>Transport (Gati): Zero-Emission Mobility</strong><br>EV fleets, solar charging, e-GSE, shore-to-ship power</span></li>
 </ul>
+<p class="small sec">Future environmental assets sit inside the sector &ldquo;Future Atmanirbhar Programs&rdquo; on the application form.</p>
 <h3 class="m">How a pool works</h3>
 <ol class="flowh"><li>Record your action, free</li><li>Apply to Sankalp Siddhi, one fee by stage</li><li class="money">Join a pool of the same technology and region</li><li>One registry review for the pool, costs shared by capacity</li><li class="money">If credits are issued, you get a share in proportion to your contribution</li></ol>
 <p class="small sec">Registries decide eligibility and issuance, so no credits or income are guaranteed.</p>
@@ -599,6 +608,24 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
 </div>
 <div class="inset"><h3 class="s">Schedule your development consultation</h3>
   <p>Email <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a><br>Telephone <a href="tel:+919824025431">+91 9824025431</a></p></div>
+
+<!-- Campus Index spotlight -->
+<hr class="brk">
+<section id="campus-index" tabindex="-1">
+<span class="tag green">Spotlight &middot; Jul 2026 &ndash; Mar 2027</span>
+<h2 class="l">Atmanirbhar Campus Index&trade; 2027</h2>
+<p class="lead"><strong>India&rsquo;s Sustainability Benchmarking Initiative for Educational Institutions.</strong> Assessment period: July 2026 to March 2027.</p>
+<ul class="tiles">
+<li><span><strong>&#9889; Energy Self-Reliance</strong></span></li>
+<li><span><strong>&#128167; Water Self-Reliance</strong></span></li>
+<li><span><strong>&#9851;&#65039; Circular Economy</strong></span></li>
+<li><span><strong>&#127795; Biodiversity &amp; Green Campus</strong></span></li>
+<li><span><strong>&#127891; Student Participation</strong></span></li>
+<li><span><strong>&#128640; Innovation &amp; Climate Leadership</strong></span></li>
+</ul>
+<p class="small sec">Schools, colleges, universities and training institutes can start by recording their campus actions under the Green Campus sector. Assessment criteria and registration details for the Index are shared by Earth Carbon Foundation on request. The Index is a benchmarking initiative. It is not a carbon credit or a registry certificate.</p>
+<p><a class="btn start" href="sankalp-siddhi.html?tpl=school" role="button" draggable="false">Start with the Green Campus sector</a> <a href="mailto:info@earthcarbonfoundation.org?subject=Atmanirbhar%20Campus%20Index%202027">Ask about the Campus Index</a></p>
+</section>
 
 <!-- 5. I now know -->
 <hr class="brk">
@@ -709,7 +736,7 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
 <hr class="brk">
 <h2 class="l" id="membership-tiers" tabindex="-1">Sankalp Siddhi: apply for registry pooling</h2>
 <p class="lead">Your account and your record of actions are free. When you want ECF to prepare your actions for a carbon registry, apply to Sankalp Siddhi. Your fee depends on one thing: the total tCO₂e you estimate per year across all your actions.</p>
-<div class="inset blue"><p class="small"><strong>Four pillars, one application.</strong> Energy (Urja), Water (Jal), Waste (Swachh) and Nature-based (Prakriti) are added into one total. Each pillar is still tracked separately for Gold Standard and Verra bundling.</p></div>
+<div class="inset blue"><p class="small"><strong>Five pillars, one application.</strong> Energy (Urja), Water (Jal), Waste (Swachh), Nature-based (Prakriti) and Transport (Gati) are added into one total. Each pillar is still tracked separately for Gold Standard and Verra bundling.</p></div>
 <div class="mc-cards">
 <article class="mc-card"><p class="mc-k">Free</p><h3 class="m">Record <span>(Free Climate Action Record)</span></h3>
 <p class="mc-fl">Fee</p><ul class="mc-fee"><li><span>free</span><strong>₹0<small></small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Any size, from 1 kW to 1,000 MW</dd></div><div><dt>Result</dt><dd>Account ID and all your actions on file. Recorded, not verified. No carbon calculation at this level.</dd></div></dl><button type="button" class="btn tier-pick sec2" data-tier="FREE">Record my actions (free)</button></article>
@@ -1274,6 +1301,18 @@ var seen={};var rf=document.getElementById("regForm");function upd(){var any=!!(
 var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});upd();});
 ["regForm","kbgForm"].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
 if(rf&&"MutationObserver" in window)new MutationObserver(upd).observe(rf,{attributes:true,attributeFilter:["hidden"]});}catch(e){}})();
+</script>
+<script>
+(function(){
+  var E='https://script.google.com/macros/s/AKfycbyemi9zdKa_-2lJ6PGlDbWSTjCf9kVozE3hSA8G6dBsK2tYE3bYLgIcBg6jNgLGbIoYqw/exec';
+  var ic={Energy:'\u26a1',Water:'\ud83d\udca7',Waste:'\u267b\ufe0f','Nature-based':'\ud83c\udf33',Transport:'\ud83d\ude90'};
+  var bar=document.getElementById('pillarBar'),tx=document.getElementById('pillarLive');if(!bar)return;
+  fetch(E+'?action=public').then(function(r){return r.json()}).then(function(d){
+    if(!d||!d.ok||!d.pillarActions)throw 0;
+    tx.textContent=d.applications+' application(s) and '+d.actions+' low-carbon action(s) so far. An application with several pillars counts once per pillar. Counts only, not tCO\u2082e, because estimates are confirmed by ECF.';
+    bar.innerHTML=d.pillarActions.map(function(p){return '<li>'+(ic[p.label]||'')+' '+p.label+': '+p.count+'</li>'}).join('');
+  }).catch(function(){tx.textContent='Live pillar counts are not available right now.';});
+})();
 </script>
 </body>
 </html>
