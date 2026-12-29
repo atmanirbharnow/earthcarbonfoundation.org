@@ -3,6 +3,7 @@ Allow: /
 Disallow: /admin.html
 Disallow: /dashboard.html
 Disallow: /portfolio.html
+Disallow: /my-account.html
 Disallow: /partner-login.html
 
 User-agent: GPTBot
