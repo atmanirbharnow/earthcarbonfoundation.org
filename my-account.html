@@ -135,6 +135,8 @@ dt{color:var(--muted)}dd{margin:0}
   var STEPS = ['Queued in Cohort', 'Listed', 'Under VVB', 'Registered', 'Issued'];
   var STEP_LABEL = ['Queued for a cohort', 'Listed with registry', 'Under validation (VVB)', 'Registered', 'Credits issued'];
   var $ = function (id) { return document.getElementById(id); };
+  var LABELS = {"solar": "Solar power", "energy_efficiency": "Energy saved (efficiency)", "clean_cooking": "Clean cookstoves", "other_energy": "Other clean energy", "rainwater": "Rainwater harvesting", "wastewater_reuse": "Wastewater reuse", "water_saving": "Water saved", "waste_diversion": "Waste diverted or composted", "biogas": "Biogas", "trees": "Trees planted", "afforestation": "Land restored or planted", "soil_carbon": "Soil carbon", "wetlands": "Wetlands", "ev_fleet": "Electric vehicles or clean fleet", "other_transport": "Other clean transport"};
+  function fa(a) { var m = String(a).match(/^([a-z_]+)\s+(.*)$/); return m && LABELS[m[1]] ? LABELS[m[1]] + ': ' + m[2] : String(a); }
   var rec = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -188,7 +190,7 @@ dt{color:var(--muted)}dd{margin:0}
     $('steps').innerHTML = STEP_LABEL.map(function (l, i) { return '<li class="' + (i < stepIx ? 'done' : i === stepIx ? 'now' : '') + '">' + (i + 1) + '. ' + esc(l) + '</li>'; }).join('');
     $('stepNote').textContent = 'Registries and auditors decide eligibility and timing. ECF does not promise a date.';
     var acts = String(rec.activities || '').split(/;\s*/).filter(Boolean);
-    $('acts').innerHTML = acts.length ? acts.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') : '<li>No activity list on file for this record.</li>';
+    $('acts').innerHTML = acts.length ? acts.map(function (a) { return '<li>' + esc(fa(a)) + '</li>'; }).join('') : '<li>No activity list on file for this record.</li>';
     $('estNote').textContent = rec.estimateStatus === 'ECF to confirm' ? 'Some activities need ECF to confirm the estimate, so your fee may be updated after review.' : 'Recorded as you entered it. Not verified until an auditor confirms.';
     var rows = [['Name', rec.name], ['Place', rec.place], ['Applicant type', rec.category], ['National mission', rec.mission], ['Guided template', rec.template], ['Partner / cohort', rec.cohort]];
     if (rec.paymentStatus === 'Record only') rows.push(['Fee', 'None. Record only.']);
@@ -225,7 +227,7 @@ dt{color:var(--muted)}dd{margin:0}
       '<p class="sub">Earth Carbon Foundation &middot; Earth Sarathi &middot; Sankalp Siddhi</p>' +
       '<p>This records that</p><p class="who">' + esc(sample ? 'Sample Member Name' : rec.name) + '</p>' +
       '<p>has structured the following climate actions with Earth Carbon Foundation</p>' +
-      '<ul>' + (list.length ? list.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') : '<li>Activities on file</li>') + '</ul>' +
+      '<ul>' + (list.length ? list.map(function (a) { return '<li>' + esc(sample ? a : fa(a)) + '</li>'; }).join('') : '<li>Activities on file</li>') + '</ul>' +
       '<p>Submission ID: <strong>' + esc(sample ? 'SS-000000' : rec.id) + '</strong> &middot; Date: ' + esc(sample ? 'DD Month YYYY' : fdate(rec.date)) + '</p>' +
       '<p class="small">This is a readiness record. It is not a carbon credit, not a registry certificate and not an offer of income. Figures are recorded, not verified. Registries and auditors decide eligibility. ECF is a Section 8 non-profit facilitator and guarantees no issuance.</p>';
   }
