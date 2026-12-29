@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the pools stand | Earth Sarathi</title>
+<meta name="description" content="Anonymous, live totals for the Atmanirbhar Protocol: applications, pool progress by pillar, registry steps and where members are. Declared estimates, not credits.">
+<link rel="canonical" href="https://earthcarbonfoundation.org/pools.html">
+<style>
+:root{--forest:#14452f;--leaf:#2f7d4f;--ink:#1c2a24;--muted:#5b6b63;--line:#d9e2dc;--paper:#f7faf8;--gold:#b7791f}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:var(--leaf)}
+.top{background:var(--forest);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top a{color:#fff;text-decoration:none;font-weight:600}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:28px;color:var(--forest);margin:0 0 6px}
+h2{font-size:19px;color:var(--forest);margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 18px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tile small{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tile strong{display:block;font-size:26px;margin-top:2px;color:var(--forest)}
+.row{display:grid;grid-template-columns:minmax(120px,230px) 1fr 70px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.track{height:14px;background:#e5e7e2;border-radius:7px;overflow:hidden}
+.track span{display:block;height:100%;background:var(--leaf);width:0;transition:width .5s}
+.row b{text-align:right}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.two{grid-template-columns:1fr}.row{grid-template-columns:100px 1fr 54px}}
+.note{font-size:13px;color:var(--muted)}
+.err{color:#8a1f1f}
+</style>
+</head>
+<body>
+<div class="top"><a href="/">Earth Carbon Foundation &middot; Earth Sarathi</a><a href="/my-account.html">My Account</a></div>
+<main>
+  <h1>Where the pools stand</h1>
+  <p class="lead">Live, anonymous totals for the Atmanirbhar Protocol. Programme goal: 100 million tonnes (100mtons). Every figure is a declared estimate, not verified, and not a carbon credit until a registry issues it.</p>
+  <p class="note" id="upd" role="status">Loading…</p>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="card"><h2>Pool progress by pillar</h2>
+    <p class="note">Paid applications, in tCO&#8322;e, against the cohort target. A pool goes to registry submission only when its cohort is full.</p>
+    <div id="pillars"></div>
+  </section>
+
+  <div class="two">
+    <section class="card"><h2>Registry steps</h2><div id="reg"></div></section>
+    <section class="card"><h2>Free records and paid members</h2><div id="mix"></div></section>
+  </div>
+
+  <div class="two">
+    <section class="card"><h2>By state</h2><div id="states"></div></section>
+    <section class="card"><h2>By district</h2><div id="dist"></div>
+      <p class="note">A district is listed only once it has 3 or more applications. Smaller ones are counted in their state only, so no one can be singled out. We never show exact locations.</p></section>
+  </div>
+  <p class="note" id="foot"></p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbyemi9zdKa_-2lJ6PGlDbWSTjCf9kVozE3hSA8G6dBsK2tYE3bYLgIcBg6jNgLGbIoYqw/exec';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function bars(el, items, max, fmt) {
+    if (!items.length) { el.innerHTML = '<p class="note">Nothing to show yet.</p>'; return; }
+    el.innerHTML = items.map(function (i) {
+      var w = max > 0 ? Math.min(100, Math.round(i.v / max * 100)) : 0;
+      return '<div class="row"><span>' + esc(i.l) + '</span><div class="track" role="img" aria-label="' + esc(i.l) + ' ' + esc(fmt(i.v)) + '"><span style="width:' + w + '%"></span></div><b>' + esc(fmt(i.v)) + '</b></div>';
+    }).join('');
+  }
+  var n = function (x) { return Number(x).toLocaleString('en-IN'); };
+  fetch(ENDPOINT + '?action=public').then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || !d.ok) throw new Error('no data');
+    $('upd').textContent = 'Updated ' + new Date(d.updated).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) + '. Refreshes about once a minute.';
+    var t = [['Applications', d.applications], ['Paid members', d.paid], ['Free records', d.free], ['Cohort target (tCO\u2082e)', d.cohortTarget]];
+    $('tiles').innerHTML = t.map(function (x) { return '<div class="tile"><small>' + esc(x[0]) + '</small><strong>' + n(x[1]) + '</strong></div>'; }).join('');
+    bars($('pillars'), d.pillars.map(function (p) { return { l: p.label, v: p.paid }; }), d.cohortTarget, function (v) { return Math.round(v / d.cohortTarget * 100) + '%'; });
+    var order = ['Queued in Cohort', 'Listed', 'Under VVB', 'Registered', 'Issued'];
+    bars($('reg'), order.map(function (k) { return { l: k, v: d.registry[k] || 0 }; }), Math.max(1, d.applications), n);
+    bars($('mix'), [{ l: 'Free records', v: d.free }, { l: 'Paid members', v: d.paid }, { l: 'Fee not yet paid', v: Math.max(0, d.applications - d.free - d.paid) }], Math.max(1, d.applications), n);
+    bars($('states'), d.states.map(function (s) { return { l: s.state, v: s.applications }; }), d.states.length ? d.states[0].applications : 0, n);
+    bars($('dist'), d.districts.map(function (s) { return { l: s.place, v: s.applications }; }), d.districts.length ? d.districts[0].applications : 0, n);
+    $('foot').textContent = d.note;
+  }).catch(function () { $('upd').innerHTML = '<span class="err">The live figures could not be loaded right now. Please try again in a minute.</span>'; });
+})();
+</script>
+</body>
+</html>
