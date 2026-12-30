@@ -497,6 +497,20 @@ footer .plain a{display:inline-block;min-height:24px}
 .cmp thead th{background:#1d2021;color:#fff}.cmp thead th.ecf{background:var(--green)}
 .cmp tbody th{background:#f3f2f1;width:19%}.cmp td.ecf{background:#e7f1ec;font-weight:600}
 .share{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}.share .btn{margin:0}
+.hgrid{grid-template-columns:1fr!important;justify-items:center;text-align:center;max-width:920px}
+.herob .hbtns{justify-content:center}.herob .hl p{max-width:760px;margin-left:auto;margin-right:auto}
+.herob{padding:26px 0}
+.mm{text-align:center;margin:18px 0 8px}
+.mm-hub{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:14px 30px;font-weight:700;font-size:20px;line-height:24px}
+.mm-hub small{display:block;font-weight:400;font-size:14px;line-height:18px}
+.mm-stem{width:3px;height:24px;background:var(--green);margin:0 auto}
+.mm-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative;padding-top:24px;margin:0;padding-left:0;list-style:none}
+.mm-row::before{content:"";position:absolute;top:0;left:10%;right:10%;height:3px;background:var(--green)}
+.mm-node{position:relative;background:#fff;border:2px solid var(--green);border-radius:var(--r);padding:12px 10px;text-align:center;font-size:15px;line-height:20px}
+.mm-node::before{content:"";position:absolute;top:-26px;left:50%;width:3px;height:24px;background:var(--green);margin-left:-1px}
+.mm-node b{display:block;font-size:17px;line-height:22px;margin-bottom:4px}.mm-node .ic{font-size:24px;display:block}
+.mm-node span.s{color:#383f43;font-size:15px;line-height:20px;display:block}
+@media(max-width:800px){.mm-row{grid-template-columns:1fr;padding-top:0;margin-left:14px;border-left:3px solid var(--green);padding-left:16px;gap:10px;text-align:left}.mm-row::before{display:none}.mm-node{text-align:left}.mm-node::before{top:50%;left:-19px;width:16px;height:3px;margin:0}.mm-stem{height:16px}}
 </style>
 </head>
 <body>
@@ -505,7 +519,6 @@ footer .plain a{display:inline-block;min-height:24px}
 <section class="herob" id="top" aria-label="Introduction">
   <div class="w12 hgrid">
     <div class="hl">
-      <p class="hbrand">Earth Carbon Foundation | Earth Sarathi Initiative</p>
       <h1>Turn Every Single Ton of Emission Reduction Into Structured Carbon Assets</h1>
       <p>Pooled registry preparation across Energy (Urja), Water (Jal), Waste (Swachh), Nature-Positive (Prakriti / NBS) and Transport (Gati). Open to actions of any size.</p>
     </div>
@@ -533,15 +546,17 @@ footer .plain a{display:inline-block;min-height:24px}
 <ul class="chips bad" aria-label="Problem"><li>No standardised baseline</li><li>No carbon revenue</li><li>No link to national Net Zero targets</li></ul>
 <hr class="brk">
 <span class="chno">Chapter 2 of 6</span>
-<h2 class="l" id="pool">The pooled solution: one pool, five Net-Zero pillars</h2>
+<h2 class="l" id="pool">One pool, multiple Net-Zero solutions</h2>
 <p class="lead">Every action you record joins the 100 Million tCO₂e pool, under one of five Net-Zero pillars. Actions of the same kind and region are grouped, so eligibility is checked once for the group and audit costs are shared by capacity.</p>
-<ul class="tiles">
-<li><span><strong>Energy (Urja): Net-Zero Energy</strong><br>Solar, efficiency, waste heat, biogas, clean cooking</span></li>
-<li><span><strong>Water (Jal): Water-Positive</strong><br>Rainwater harvesting, recharge, wastewater reuse</span></li>
-<li><span><strong>Waste (Swachh): Zero-Waste</strong><br>Biogas and CBG, composting, zero-landfill segregation</span></li>
-<li><span><strong>Nature-based (Prakriti / NBS): Nature-Positive</strong><br>Trees, agroforestry, soil carbon, wetlands and mangroves</span></li>
-<li><span><strong>Transport (Gati): Zero-Emission Mobility</strong><br>EV fleets, solar charging, e-GSE, shore-to-ship power</span></li>
-</ul>
+<div class="mm" role="group" aria-label="One pool with five Net-Zero pillars">
+<div class="mm-hub">One pool<small>100 Million tCO₂e by 2030</small></div><div class="mm-stem"></div>
+<ul class="mm-row">
+<li class="mm-node"><span class="ic">&#9889;</span><b>Energy (Urja)</b><span class="s">Net-Zero Energy: solar, efficiency, waste heat, biogas, clean cooking</span></li>
+<li class="mm-node"><span class="ic">&#128167;</span><b>Water (Jal)</b><span class="s">Water-Positive: rainwater, recharge, wastewater reuse</span></li>
+<li class="mm-node"><span class="ic">&#9851;&#65039;</span><b>Waste (Swachh)</b><span class="s">Zero-Waste: biogas and CBG, composting, zero-landfill</span></li>
+<li class="mm-node"><span class="ic">&#127795;</span><b>Nature (Prakriti)</b><span class="s">Nature-Positive: trees, agroforestry, soil carbon, wetlands</span></li>
+<li class="mm-node"><span class="ic">&#128656;</span><b>Transport (Gati)</b><span class="s">Zero-Emission Mobility: EV fleets, solar charging, e-GSE, shore power</span></li>
+</ul></div>
 <p class="small sec">Future environmental assets sit inside the sector &ldquo;Future Atmanirbhar Programs&rdquo; on the application form.</p>
 <div class="vs">
  <div><h4>Separate projects</h4>
