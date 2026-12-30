@@ -317,7 +317,7 @@ hr.brk{border-bottom-color:#d6d8d9}
 .faq[open] summary::after{transform:rotate(45deg)}
 .faq p{margin:0;padding:0 16px 16px;font-size:16px;line-height:23px;color:#383f43}
 @media(min-width:800px){
- .mc-cards{display:none}.mc-table{display:block;margin-top:34px;padding-top:16px;overflow:visible}
+ .mc-cards{grid-template-columns:repeat(5,1fr);gap:12px;align-items:start}.mc-card{padding:14px}.mc-card h3{font-size:20px;line-height:24px}.mc-fee strong{font-size:17px}.mc-table{display:block;margin-top:34px;padding-top:16px;overflow:visible}
  .mc-table table{border-collapse:separate;border-spacing:0;font-size:15px;line-height:21px}
  .mc-table th,.mc-table td{padding:14px 16px;border-bottom:1px solid #e5e6e7;text-align:left;vertical-align:top}
  .mc-table thead th,.mc-table thead td{border-bottom:0;padding-top:26px}
@@ -427,145 +427,122 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 .band-l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .band-l li{margin:0;padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);font-size:16px;line-height:22px;font-weight:600}
 @media(min-width:800px){.band{padding:28px 32px}.band-h{font-size:32px;line-height:38px}.band-l{grid-template-columns:repeat(4,1fr);gap:12px}}
+
+/* ===== 6-chapter body ===== */
+.chno{display:inline-block;margin:0 0 6px;font-size:14px;line-height:18px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.tabs{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.tabs button{font:inherit;font-weight:600;padding:10px 18px;border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;cursor:pointer;min-height:46px}
+.tabs button[aria-selected=true]{background:var(--green);color:#fff}
+.tabs button:focus{outline:3px solid var(--focus);outline-offset:2px}
+.tpanel{border:1px solid #d6d8d9;border-radius:var(--r);padding:18px;margin:0 0 20px;background:#fff}
+.tpanel[hidden]{display:none}
+.calc select,.calc input{font:inherit;width:100%;max-width:520px;min-height:46px;padding:8px 10px;border:2px solid #505a5f;border-radius:6px;background:#fff}
+.calc label{display:block;font-weight:600;margin:12px 0 4px}
+.calc .row{display:grid;gap:4px 18px;grid-template-columns:1fr}
+@media(min-width:700px){.calc .row{grid-template-columns:1fr 1fr}}
+.calc .pg{border-top:1px solid #e5e6e7;margin-top:14px;padding-top:6px}
+.calc .pg h4{margin:8px 0 0}
+.res{background:#f3f2f1;border-radius:var(--r);padding:14px 16px;margin:16px 0 0}
+.res p{margin:0 0 6px}
+.res .big{font-size:26px;line-height:30px;font-weight:700}
+.pgbars{margin:10px 0 0}.pgbars div{display:grid;grid-template-columns:110px 1fr 90px;gap:8px;align-items:center;margin:4px 0;font-size:15px}
+.pgbars i{display:block;height:14px;background:var(--green);border-radius:7px;min-width:2px}
+.pgbars span.t{background:#e5e6e7;border-radius:7px;display:block}
+.mc-card.pop .mc-badge{display:inline-block}
+.mc-card .mc-badge{display:none}
+.mc-card.pop{border:3px solid var(--ok);box-shadow:0 0 0 4px #cce2d8}
+.tl{list-style:none;margin:18px 0;padding:0 0 0 26px;border-left:4px solid var(--green);counter-reset:tl}
+.tl li{position:relative;margin:0 0 18px;padding:2px 0 0 14px;counter-increment:tl}
+.tl li::before{content:counter(tl);position:absolute;left:-44px;top:0;width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;text-align:center;line-height:30px}
+.tl li.on::before{background:#ffdd00;color:#0b0c0c}.tl li.done::before{background:var(--green-dark)}
+.tl b{display:block}.tl .ph{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:#586166;font-weight:700}
+.tl.start{border-left:none;padding-left:0;margin-bottom:0}
+.dash svg{max-width:560px;width:100%;height:auto;display:block}.dash svg[hidden]{display:none}
+.launch{background:#e7f1ec;border:1px solid #b7d4c4;border-radius:var(--r);padding:18px;margin:22px 0}
+dialog#lookupDlg{border:2px solid #0b0c0c;border-radius:10px;max-width:480px;width:calc(100% - 28px);padding:20px}
+dialog#lookupDlg::backdrop{background:rgba(0,0,0,.55)}
+dialog#lookupDlg label{display:block;font-weight:600;margin:12px 0 4px}
+dialog#lookupDlg input{font:inherit;width:100%;min-height:46px;padding:8px 10px;border:2px solid #505a5f;border-radius:6px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:26px 30px}
+@media(max-width:640px){.fgrid{grid-template-columns:1fr}}
+footer .plain{list-style:none;margin:0;padding:0}footer .plain li{margin:0 0 8px}
+footer .plain a{display:inline-block;min-height:24px}
+
+/* ===== compact hero, sticky nav ===== */
+.w12{max-width:1200px;margin:0 auto;padding:0 15px}
+.hdr{position:sticky;top:0;z-index:50}
+.hdr .hrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding-top:8px;padding-bottom:8px}
+.hdr .brand{font-size:22px}.hdr .brand small{font-size:14px;line-height:16px;margin-top:2px}
+.hdr nav.nav2{display:flex;flex-wrap:wrap;gap:4px 16px;flex:1 1 auto}
+.hdr nav.nav2 a{font-size:16px;text-decoration:none;white-space:nowrap;padding:4px 2px}
+.hdr nav.nav2 a:hover{text-decoration:underline}
+.hctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.hctl select{font:inherit;font-size:15px;max-width:200px;padding:6px 8px;border-radius:6px;border:2px solid #fff;background:#fff;color:#0b0c0c;min-height:40px}
+.hbtn2{font:inherit;font-size:15px;font-weight:600;background:transparent;color:#fff;border:2px solid #fff;border-radius:6px;padding:6px 12px;min-height:40px;cursor:pointer}
+.hbtn2:hover{background:#fff;color:#0b0c0c}
+.hdr .hcta{margin:0;min-height:40px;padding:6px 14px;font-size:15px;background:#ffdd00;color:#0b0c0c;box-shadow:none}
+.hdr .hcta:hover{background:#fff;color:#0b0c0c}
+@media(max-width:900px){.hdr nav.nav2{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.hdr nav.nav2::-webkit-scrollbar{display:none}.hctl{margin-left:auto}}
+@media(max-width:560px){.hdr{position:static}.hctl{margin-left:0;width:100%}.hctl select{flex:1 1 100%;max-width:none}}
+.herob{background:#f8fafc;border-bottom:1px solid #d6d8d9;padding:22px 0}
+.hgrid{display:grid;grid-template-columns:62fr 38fr;gap:18px 32px;align-items:center}
+.herob h1{font-size:30px;line-height:34px;margin:0 0 8px;letter-spacing:-.01em}
+.herob .hl p{margin:0;font-size:17px;line-height:23px;color:#383f43}
+.hbtns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}.hbtns .btn{margin:0;flex:1 1 170px;min-height:48px}
+.hpill{margin:0 0 4px;padding:8px 12px;background:#fff;border:1px solid #b7d4c4;border-radius:99px;font-size:14px;line-height:19px;text-align:center}.hpill span{color:#8a9094;margin:0 4px}
+.hsm{margin:0;font-size:13px;line-height:17px;color:#586166}
+@media(max-width:800px){.hgrid{grid-template-columns:1fr}.herob h1{font-size:26px;line-height:30px}}
+.cmp{width:100%;border-collapse:collapse;font-size:16px;line-height:22px;background:#fff}
+.cmp th,.cmp td{padding:12px 14px;border:1px solid #d6d8d9;text-align:left;vertical-align:top}
+.cmp thead th{background:#1d2021;color:#fff}.cmp thead th.ecf{background:var(--green)}
+.cmp tbody th{background:#f3f2f1;width:19%}.cmp td.ecf{background:#e7f1ec;font-weight:600}
+.share{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}.share .btn{margin:0}
 </style>
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to main content</a>
 
-<header class="hdr">
-  <div class="wc">
-    <a class="brand" href="#main-content">Earth Carbon Foundation<small>Earth Sarathi Initiative</small></a>
-    <nav aria-label="Main"><a href="#ways">Take part</a><a href="#membership-tiers">Sankalp Siddhi</a><a class="nav-pill" href="#campus-index">Atmanirbhar Campus Index&trade; 2027</a><a href="#partners">Partners</a><a href="pools.html">Live Sector Pools</a><a href="my-account.html">My Account</a><a href="#kbg-executive-desk">Large Accounts Desk</a><a href="#downloads">Downloads</a></nav>
+<header class="hdr" id="top">
+  <div class="w12 hrow">
+    <a class="brand" href="#top">Earth Carbon Foundation<small>Earth Sarathi Initiative</small></a>
+    <nav class="nav2" aria-label="Main">
+      <a href="#top">Home</a><a href="#gap">Problem We Solve</a><a href="#pipeline">How We Do It</a><a href="#progress">Live Results</a><a href="#compare">Comparison</a><a href="#membership-tiers">Membership Cards</a>
+    </nav>
+    <div class="hctl">
+      <label class="vh" for="navSec">Quick-select your sector</label>
+      <select id="navSec" aria-label="Quick-select your sector (19)"><option value="">Choose your sector</option></select>
+      <button type="button" class="hbtn2" id="navAcct">My Account</button>
+      <a class="btn hcta" href="#templates" role="button" draggable="false">Calculate Impact</a>
+    </div>
   </div>
 </header>
 
+<section class="herob" aria-label="Introduction">
+  <div class="w12 hgrid">
+    <div class="hl">
+      <h1>Turn Every Single Ton of Emission Reduction Into Structured Carbon Assets</h1>
+      <p>Pooled registry preparation across Energy (Urja), Water (Jal), Waste (Swachh), Nature-Positive (Prakriti / NBS) and Transport (Gati). Open to actions of any size.</p>
+    </div>
+    <div class="hr">
+      <div class="hbtns"><a class="btn" href="#templates" role="button" draggable="false">Calculate tCO₂e &amp; Fee</a><a class="btn sec2" href="#membership-tiers" role="button" draggable="false">Join at ₹99/Year</a></div>
+      <p class="hpill"><strong>18,000+</strong> Green Sarathis &amp; Projects <span>|</span> <strong>34,000+</strong> tCO₂e Accounted <span>|</span> <strong>100M</strong> tCO₂e 2030 Target</p>
+      <p class="hsm">As reported by ECF, not independently verified. ECF facilitates and does not guarantee issuance or income.</p>
+    </div>
+  </div>
+</section>
+
 <main class="wc" id="main-content">
 
-<!-- 1. Hero -->
-<p class="eyebrow">Atmanirbhar Protocol · Earth Sarathi · Climate Initiative with Cooperative Hands</p>
-<h1 class="xl">The Atmanirbhar Protocol: turn the low-carbon actions you already take into a structured record, and a path toward Atmanirbhar Carbon Credits</h1>
-<p class="lead"><strong>Live now and open to citizens, schools, farmers and MSMEs. Government departments and municipalities are welcome as partners who multiply the volume.</strong></p>
-<p class="lead">The Atmanirbhar Protocol is an Indian voluntary aggregation and readiness framework. Earth Sarathi pools small actions so that members share one audit across a pool instead of paying separate audit costs. Atmanirbhar Carbon Credits (ACC) is the name for the credits this framework works toward. ECF facilitates and does not promise issuance or income. Earth Carbon Foundation estimates that over 92% of low-carbon actions across India go unaccounted. Our goal is to bring 100 Million tCO₂e of existing actions into structured, registry-ready form by 2030.</p>
-<ul class="pillbar" aria-label="Five Net-Zero pillars"><li>&#9889; Net-Zero Energy (Urja)</li><li>&#128167; Water-Positive (Jal)</li><li>&#9851;&#65039; Zero-Waste (Swachh)</li><li>&#127795; Nature-Positive (Prakriti / NBS)</li><li>&#128656; Zero-Emission Mobility (Gati)</li></ul>
-<ol class="steps">
-<li><span>1</span>Submit basic info</li>
-<li><span>2</span>Get your Submission ID, stage and fee</li>
-<li><span>3</span>Review and choose your next step</li>
-</ol>
-<div class="hero-pick">
-<label for="heroSector" style="display:block;font-weight:700;margin:0 0 6px">Start with your sector (19 to choose from)</label>
-<select id="heroSector" class="sel" style="width:100%;max-width:520px;padding:8px;font-size:19px;border:2px solid #0b0c0c"><option value="">Choose your sector</option><optgroup label="Community & institutions"><option>Atmanirbhar Green Campus</option><option>Atmanirbhar Housing &amp; Townships</option><option>Atmanirbhar Heritage &amp; Faith Trusts</option><option>Atmanirbhar Healthcare</option></optgroup><optgroup label="Agriculture & rural economy"><option>Atmanirbhar Farmers &amp; FPOs</option><option>Atmanirbhar Gaushalas</option><option>Atmanirbhar Cooperatives</option></optgroup><optgroup label="Industry, trade & exports"><option>Atmanirbhar MSMEs</option><option>Atmanirbhar Export Houses</option><option>Atmanirbhar Chambers &amp; Clusters</option><option>Atmanirbhar Corporates</option></optgroup><optgroup label="Transport, maritime & aviation"><option>Atmanirbhar Mobility &amp; EV Fleets</option><option>Atmanirbhar Cold Chain &amp; Logistics</option><option>Atmanirbhar Shipping &amp; Maritime</option><option>Atmanirbhar Aerospace &amp; Aviation</option></optgroup><optgroup label="Civic, events & hospitality"><option>Atmanirbhar Panchayats &amp; Constituencies</option><option>Atmanirbhar Sports &amp; Events</option><option>Atmanirbhar Hospitality &amp; Eco-Tourism</option></optgroup><optgroup label="Future pipeline"><option>Future Atmanirbhar Programs (Early-Access Waitlist)</option></optgroup></select>
-<p style="margin:8px 0 22px"><a class="btn" id="heroGo" href="sankalp-siddhi.html" role="button" draggable="false" style="margin:0">Start with this sector</a></p>
-</div>
-<script>(function(){var s=document.getElementById('heroSector'),g=document.getElementById('heroGo');if(!s||!g)return;function u(){g.href='sankalp-siddhi.html'+(s.value?'?tpl='+encodeURIComponent(s.value):'');}s.addEventListener('change',u);u();})();</script>
-<div class="btnrow">
-<a class="btn start js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Join the Atmanirbhar Carbon Movement
-  <svg width="19" height="18" viewBox="0 0 33 40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M0 0h13l20 20-20 20H0l20-20z"/></svg></a>
-<a class="btn sec2 start" href="#kbg-executive-desk" role="button" draggable="false" style="padding-right:15px">Large Accounts Desk</a>
-</div>
-
-<p class="small sec" style="margin-top:-10px">Quick and free.</p>
-<p class="trust"><strong>18,000+</strong> Green Sarathis and projects onboarded (as reported by Earth Carbon Foundation). Questions? Call <a href="tel:+919824025431">+91 98240 25431</a>.</p>
-<div class="ticker" role="group" aria-label="Actions you can add"><div aria-hidden="false">Solar<b>•</b>Energy efficiency<b>•</b>Water<b>•</b>Waste<b>•</b>Trees and biodiversity<b>•</b>Waste heat recovery<b>•</b>Electric mobility<b>•</b>Process improvements<b>•</b>Future environmental assets<b>•</b></div></div>
-
 <hr class="brk">
-<h2 class="l" id="glance">The Atmanirbhar Protocol at a glance</h2>
-<div class="glance" role="list">
-<div role="listitem"><b>5</b><span>Net-Zero pillars</span></div>
-<div role="listitem"><b>19</b><span>Atmanirbhar sectors</span></div>
-<div role="listitem"><b>4</b><span>Sankalp Siddhi stages</span></div>
-<div role="listitem"><b>8,000</b><span>tCO&#8322;e a pool needs before registry submission</span></div>
-<div role="listitem"><b>100 Mt</b><span>tCO&#8322;e target by 2030</span></div>
-<div role="listitem"><b>6</b><span>National missions aligned</span></div>
-</div>
-<p class="small sec">Programme design figures. The 100 Million tCO&#8322;e figure is a target, not an achieved total. Organisation track record is shown under &ldquo;Earth Sarathi impact&rdquo; below.</p>
-
+<span class="chno">Chapter 1 of 6</span>
+<h2 class="l" id="gap">The 92% gap: why scattered actions miss carbon value</h2>
+<figure class="donut" role="img" aria-label="Estimated 92% of low-carbon actions in India go unaccounted; 8% are accounted"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e5e6e7" stroke-width="6"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#d4351c" stroke-width="6" stroke-dasharray="92 8" transform="rotate(-90 21 21)"/><text x="21" y="22.5" text-anchor="middle" font-size="8" font-weight="700" fill="#0b0c0c">92%</text></svg><figcaption style="margin:0;font-size:16px;line-height:22px;color:#383f43">of low-carbon actions across India go unaccounted, as estimated by Earth Carbon Foundation.</figcaption></figure>
+<p class="lead">Scattered solar, EV fleets, biogas, water, waste and efficiency projects are usually too small to be counted on their own. Each one needs its own baseline, audit and registry paperwork, so most never reach a registry.</p>
+<ul class="chips bad" aria-label="Problem"><li>No standardised baseline</li><li>No carbon revenue</li><li>No link to national Net Zero targets</li></ul>
 <hr class="brk">
-<h2 class="l" id="ways">Ways to take part</h2>
-<p class="lead">Four routes, each for a different kind of participant. All start with a free record.</p>
-<div class="mgrid">
-<div class="mcard"><h3>Citizens, schools, farmers and MSMEs</h3><p class="who">Guided route</p><p>Pick your sector from 19. The page loads the usual activities. You type the sizes.</p><p class="plus"><a href="sankalp-siddhi.html">Start a free record</a></p></div>
-<div class="mcard"><h3>Independent route</h3><p class="who">Your own activities</p><p>Enter your own activities across the five pillars when no sector fits.</p><p class="plus"><a href="sankalp-siddhi.html">Enter my own activities</a></p></div>
-<div class="mcard"><h3>Educational institutions</h3><p class="who">Atmanirbhar Campus Index&trade; 2027</p><p>Benchmark your campus between July 2026 and March 2027.</p><p class="plus"><a href="#campus-index">See the Campus Index</a></p></div>
-<div class="mcard"><h3>Ministries, states, chambers and corporates</h3><p class="who">Partner programme</p><p>Bring many members into one cohort, with one point of contact.</p><p class="plus"><a href="#partner-desk">Partner with ECF</a></p></div>
-</div>
-
-<hr class="brk">
-<h2 class="l" id="missions">Aligned with National Missions</h2>
-<p class="lead">Earn Atmanirbhar Carbon Credits and social impact alongside the Government of India's flagship missions. Choose your mission when you apply.</p>
-<div class="mgrid">
-<div class="mcard"><h3>PM Surya Ghar: Muft Bijli Yojana</h3><p class="who">Households, RWAs, schools</p><p>Rooftop solar.</p><p class="plus">Plus: lower power bills and cleaner campuses.</p><div class="badges"><span>Green Campus</span><span>Housing &amp; Townships</span><span>Healthcare</span></div></div>
-<div class="mcard"><h3>PM-KUSUM</h3><p class="who">Farmers and FPOs</p><p>Solar irrigation and diesel displacement.</p><p class="plus">Plus: lower farm energy costs.</p><div class="badges"><span>Farmers &amp; FPOs</span><span>Cooperatives</span></div></div>
-<div class="mcard"><h3>GOBARdhan and SATAT</h3><p class="who">Gaushalas, dairy cooperatives, panchayats</p><p>Biogas and methane avoidance.</p><p class="plus">Plus: clean fuel and slurry as manure.</p><div class="badges"><span>Gaushalas</span></div></div>
-<div class="mcard"><h3>Green Credit Programme and Amrit Sarovar</h3><p class="who">Schools, NGOs, panchayats</p><p>Eco-restoration and water.</p><p class="plus">Plus: greener land and better water.</p><div class="badges"><span>Heritage &amp; Faith Trusts</span><span>Panchayats &amp; Constituencies</span></div></div>
-<div class="mcard"><h3>PM Ujjwala Yojana</h3><p class="who">Rural households and SHGs</p><p>Clean cooking.</p><p class="plus">Plus: women's health and less smoke indoors.</p><div class="badges"><span>Panchayats &amp; Constituencies</span></div></div>
-<div class="mcard"><h3>Swachh Bharat Mission and CCTS</h3><p class="who">Municipalities and MSMEs</p><p>Waste-to-wealth and industrial energy efficiency.</p><p class="plus">Plus: cleaner towns and lower energy use.</p><div class="badges"><span>MSMEs</span><span>Export Houses</span><span>Chambers &amp; Clusters</span></div><p class="small sec" style="margin:6px 0 0">Helps organise records for CBAM and SEBI BRSR reporting. This is not compliance advice or certification.</p></div>
-<div class="mcard"><h3>Clean Logistics, Maritime and Aviation</h3><p class="who">Fleet operators, warehouses, ports and airports</p><p>Electric mobility, solar cold chain, shore power and cleaner airport operations, in line with India's electric mobility and green logistics goals.</p><div class="badges"><span>Mobility &amp; EV Fleets</span><span>Cold Chain &amp; Logistics</span><span>Shipping &amp; Maritime</span><span>Aerospace &amp; Aviation</span></div></div>
-</div>
-<p class="sec"><a class="btn js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Join the Atmanirbhar Carbon Movement</a></p>
-
-<hr class="brk">
-<h2 class="l" id="templates">Start from a template. No technical data needed.</h2>
-<p class="lead">Choose the guided route and pick your sector from 19 (schools, housing, hospitals, farmers, MSMEs, exporters, fleets, ports, panchayats and more). It loads the usual activities across five pillars: energy, water, waste, nature and transport. You only type the sizes. Or take the independent route and enter your own.</p>
-<div class="mgrid">
-<div class="mcard"><h3>Atmanirbhar School / Green Campus</h3><p>Solar, rainwater, trees, waste.</p><p class="plus"><a href="sankalp-siddhi.html?tpl=school">Start with this template</a></p></div>
-<div class="mcard"><h3>Atmanirbhar Gaushala</h3><p>Biogas, solar, waste diversion.</p><p class="plus"><a href="sankalp-siddhi.html?tpl=gaushala">Start with this template</a></p></div>
-<div class="mcard"><h3>Atmanirbhar MSME / Industry</h3><p>Solar, energy efficiency, waste.</p><p class="plus"><a href="sankalp-siddhi.html?tpl=msme">Start with this template</a></p></div>
-<div class="mcard"><h3>Sports Event / Tournament</h3><p>Solar, clean energy, waste diversion.</p><p class="plus"><a href="sankalp-siddhi.html?tpl=sports">Start with this template</a></p></div>
-<div class="mcard"><h3>Constituency / Assembly Cluster</h3><p>Solar, wetlands, rainwater, trees.</p><p class="plus"><a href="sankalp-siddhi.html?tpl=constituency">Start with this template</a></p></div>
-<div class="mcard"><h3>Atmanirbhar Mobility &amp; EV Fleets</h3><p>EVs, clean fleet, solar charging.</p><p class="plus"><a href="sankalp-siddhi.html?tpl=ev">Start with this template</a></p></div>
-</div>
-<h3>What you get when you join</h3>
-<ul>
-<li><strong>A place in the registry queue.</strong> Your actions join the pooled cohort for their sector. Registries and auditors decide eligibility, and no credits or income are guaranteed.</li>
-<li><strong>An Atmanirbhar Readiness Record.</strong> A printable record of your structured actions. It is not a carbon credit.</li>
-<li><strong>A My Account dashboard.</strong> <a href="my-account.html">Open My Account</a> with your Submission ID and mobile number to see your status.</li>
-<li><strong>A confirmation email</strong> with your Submission ID, stage and fee.</li>
-</ul>
-<p class="sec"><a class="btn js-cta" href="sankalp-siddhi.html" role="button" draggable="false">See all 19 sectors and join</a></p>
-
-<hr class="brk">
-<h2 class="l" id="pipeline">From record to registry</h2>
-<p class="lead">Every application follows the same five steps. Each registry decides eligibility and issuance under its own rules, and ECF does not promise credits or income.</p>
-<ol class="pipe" id="registry-stepper">
-<li>Intake and evidence, with GPS location</li>
-<li>Project documents and pooling (PoA bundling)</li>
-<li>dMRV and validation by an independent auditor (VVB)</li>
-<li>Registry listing and review</li>
-<li>Credit issuance, if approved</li>
-</ol>
-<script>
-/* Optional: highlight a pipeline step when a feed supplies one, e.g. updateRegistryStepper(3). Not called by default. */
-function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAll('#registry-stepper li');for(var i=0;i<li.length;i++){li[i].className=(i+1<n)?'done':(i+1===n?'on':'')}}
-</script>
-
-<hr class="brk">
-<h2 class="l" id="progress">Earth Sarathi impact</h2>
-<div class="cols c3" id="baseline">
-  <div class="kpi"><p class="kpi-n">18,000+</p><span class="kpi-l">Green Sarathis and projects onboarded</span></div>
-  <div class="kpi"><p class="kpi-n">34,000+</p><span class="kpi-l">tCO₂e of emission reductions accounted</span></div>
-  <div class="kpi"><p class="kpi-n">100 Million</p><span class="kpi-l">tCO₂e national target capacity by 2030</span></div>
-</div>
-<p class="small sec">Baseline figures are as reported by Earth Carbon Foundation programmes and have not been independently verified.</p>
-<h3 class="m" style="margin-top:30px">New accounts submitted on this site</h3>
-<div class="cols c3" id="kpis" aria-live="polite">
-  <div class="kpi"><p class="kpi-n" data-k="organisations">0</p><span class="kpi-l">Organisations registered</span></div>
-  <div class="kpi"><p class="kpi-n" data-k="actions">0</p><span class="kpi-l">Low-carbon actions submitted</span></div>
-  <div class="kpi"><p class="kpi-n" data-k="estimatedTco2e">0</p><span class="kpi-l">indicative tCO₂e per year</span></div>
-</div>
-<h3 class="m" style="margin-top:26px">Sankalp Siddhi applications by pillar</h3>
-<p class="small sec" id="pillarLive">Loading live counts…</p>
-<ul class="pillbar" id="pillarBar" aria-live="polite"></ul>
-<div id="missionBox" hidden>
-  <div class="track" role="progressbar" aria-label="Progress towards 100 Million tCO2e" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="missionFill"></i></div>
-  <p class="small sec" style="margin-bottom:0"><span id="missionPct"></span>. Target: 100 Million tCO₂e by 2030.</p>
-</div>
-<p class="small sec" style="margin-top:15px">Live figures are counted from accounts submitted on this site and update automatically. tCO₂e is an indicative estimate calculated from the quantities entered. The registry confirms the exact value after it reviews details such as installation date and validity.</p>
-
-<!-- Pool by sector -->
-<hr class="brk">
-<h2 class="l" id="pool">One pool, five Net-Zero pillars</h2>
-<p class="lead">Every action you record joins the 100 Million tCO₂e pool, under one of five Net-Zero pillars. Actions of the same kind and region are grouped, so eligibility is checked once for the whole group and audit costs are shared by capacity.</p>
+<span class="chno">Chapter 2 of 6</span>
+<h2 class="l" id="pool">The pooled solution: one pool, five Net-Zero pillars</h2>
+<p class="lead">Every action you record joins the 100 Million tCO₂e pool, under one of five Net-Zero pillars. Actions of the same kind and region are grouped, so eligibility is checked once for the group and audit costs are shared by capacity.</p>
 <ul class="tiles">
 <li><span><strong>Energy (Urja): Net-Zero Energy</strong><br>Solar, efficiency, waste heat, biogas, clean cooking</span></li>
 <li><span><strong>Water (Jal): Water-Positive</strong><br>Rainwater harvesting, recharge, wastewater reuse</span></li>
@@ -574,35 +551,6 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
 <li><span><strong>Transport (Gati): Zero-Emission Mobility</strong><br>EV fleets, solar charging, e-GSE, shore-to-ship power</span></li>
 </ul>
 <p class="small sec">Future environmental assets sit inside the sector &ldquo;Future Atmanirbhar Programs&rdquo; on the application form.</p>
-<h3 class="m">How a pool works</h3>
-<ol class="flowh"><li>Record your action, free</li><li>Apply to Sankalp Siddhi, one fee by stage</li><li class="money">Join a pool of the same technology and region</li><li>One registry review for the pool, costs shared by capacity</li><li class="money">If credits are issued, you get a share in proportion to your contribution</li></ol>
-<p class="small sec">Registries decide eligibility and issuance, so no credits or income are guaranteed.</p>
-
-<!-- 2. Why scattered actions miss targets -->
-<hr class="brk">
-<h2 class="l">Why scattered actions miss their targets</h2>
-<div class="cols">
-  <div>
-    <h3 class="m">The 92% accounting gap</h3>
-    <figure class="donut" role="img" aria-label="Estimated 92% of low-carbon actions in India go unaccounted; 8% are accounted"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e5e6e7" stroke-width="6"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#d4351c" stroke-width="6" stroke-dasharray="92 8" transform="rotate(-90 21 21)"/><text x="21" y="22.5" text-anchor="middle" font-size="8" font-weight="700" fill="#0b0c0c">92%</text></svg><figcaption style="margin:0;font-size:16px;line-height:22px;color:#383f43">of low-carbon actions across India go unaccounted, as estimated by Earth Carbon Foundation.</figcaption></figure>
-    <p>Scattered solar, EV fleets, biogas, water, waste and efficiency projects typically end up with:</p>
-    <ul class="chips bad" aria-label="Problem"><li>No standardised baseline</li><li>No carbon revenue</li><li>No link to national Net Zero targets</li></ul>
-  </div>
-  <div>
-    <h3 class="m">One Earth Sarathi Account</h3>
-    <ol class="pillars">
-      <li><h4>Collective Scale – Local to Global</h4><p>Bringing together small and large environmental actions. Micro-actions are bundled into larger, eligible carbon projects.</p></li>
-      <li><h4>Transparent Governance – Non-Profit Model</h4><p>Section 8 governance, digital records, transparent revenue sharing and direct participant benefits.</p></li>
-      <li><h4>End-to-End Value – From Action to Income</h4><p>From recording environmental actions to carbon credit issuance and retirement, financial savings and responsible use of natural resources.</p></li>
-    </ol>
-  </div>
-</div>
-<div class="band" role="group" aria-label="Affordable participation">
-  <p class="band-h">Affordable Participation. Collective Carbon Revenue.</p>
-  <ul class="band-l"><li>One-time project development.</li><li>Collective participation.</li><li>Shared verification costs.</li><li>Recurring carbon revenue opportunities.</li></ul>
-</div>
-<h3 class="m" style="margin-top:30px">One account instead of separate projects</h3>
-<p>Instead of developing one environmental project at a time, one structured Earth Sarathi Account reduces fragmentation, improves visibility and gives long-term environmental asset development a consistent foundation.</p>
 <div class="vs">
  <div><h4>Separate projects</h4>
   <ul class="bad"><li>Solar project, then a carbon project, then it ends</li><li>Water project, then a separate study, then it ends</li><li>Waste project, then a separate consultant, then it ends</li></ul>
@@ -618,101 +566,138 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
   <p class="note"><strong>Result:</strong> continuous development and long-term monitoring, with one partner and registry-ready cohorts.</p></div>
 </div>
 
-<!-- 3. Your Earth Sarathi Account (free first step) -->
-<hr class="brk">
-<h2 class="l">Your Earth Sarathi Account <span class="tag green" style="vertical-align:middle;margin:0 0 0 8px">Free first step</span></h2>
-<p class="lead">Submit basic details to receive your free Account ID and initial assessment of your low-carbon and nature-based actions.</p>
-<h3 class="m">Example account</h3>
-<dl class="sl">
-  <div><dt>Account ID</dt><dd>ECF-2026-000123 (sample)</dd></div>
-  <div><dt>Account status</dt><dd><strong class="tag green" style="margin:0">Preliminary account created</strong></dd></div>
-</dl>
 
-<!-- Development journey -->
+<h3 class="m">How a pool works</h3>
+<ol class="flowh"><li>Record your actions (₹99 Base Account)</li><li>Apply to Sankalp Siddhi, one fee by stage</li><li class="money">Join a pool of the same technology and region</li><li>One registry review for the pool, costs shared by capacity</li><li class="money">If credits are issued, you get a share in proportion to your contribution</li></ol>
+<p class="small sec">Registries decide eligibility and issuance, so no credits or income are guaranteed.</p>
 <hr class="brk">
-<h2 class="l">Your development journey</h2>
-<div class="phases">
-<article class="phase"><span class="tag green">Phase 1 · Free</span><h3 class="m">Preliminary account</h3><p>Preliminary Earth Sarathi Account, Account ID, basic assessment and recommendation.</p></article>
-<article class="phase"><span class="tag">Phase 2 · Professional development</span><h3 class="m">Build the assets</h3><p>Natural Resource Balance Sheet™, dashboard, tCO₂e potential, Net Zero baseline, Asset Register, roadmap and registry readiness.</p></article>
-<article class="phase"><span class="tag grey">Phase 3 · Registry &amp; monitoring</span><h3 class="m">Register and monitor</h3><p>Documentation, Programme of Activities (PoA) submission, monitoring, verification and issuance support.</p></article>
+<span class="chno">Chapter 3 of 6</span>
+<h2 class="l" id="templates">Find your route: pick a sector, or enter your own actions</h2>
+<p class="lead">Guided route: pick one of 19 sectors and see which actions it loads. Independent route: enter your own sizes and see an indicative figure and your fee stage. Either way, you see your stage and fee in the application form before you submit.</p>
+<div class="calc">
+<div class="tabs" role="tablist" aria-label="Choose a route">
+<button type="button" role="tab" id="tabG" aria-selected="true" aria-controls="panG">Guided route: by sector</button>
+<button type="button" role="tab" id="tabI" aria-selected="false" aria-controls="panI" tabindex="-1">Independent route: my own numbers</button>
 </div>
-<div class="inset"><h3 class="s">Schedule your development consultation</h3>
-  <p>Email <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a><br>Telephone <a href="tel:+919824025431">+91 9824025431</a></p></div>
-
-<!-- Campus Index spotlight -->
-<hr class="brk">
-<section id="campus-index" tabindex="-1">
-<span class="tag green">Spotlight &middot; Jul 2026 &ndash; Mar 2027</span>
-<h2 class="l">Atmanirbhar Campus Index&trade; 2027</h2>
-<p class="lead"><strong>India&rsquo;s Sustainability Benchmarking Initiative for Educational Institutions.</strong> Assessment period: July 2026 to March 2027.</p>
-<ul class="tiles">
-<li><span><strong>&#9889; Energy Self-Reliance</strong></span></li>
-<li><span><strong>&#128167; Water Self-Reliance</strong></span></li>
-<li><span><strong>&#9851;&#65039; Circular Economy</strong></span></li>
-<li><span><strong>&#127795; Biodiversity &amp; Green Campus</strong></span></li>
-<li><span><strong>&#127891; Student Participation</strong></span></li>
-<li><span><strong>&#128640; Innovation &amp; Climate Leadership</strong></span></li>
-</ul>
-<p class="small sec">Schools, colleges, universities and training institutes can start by recording their campus actions under the Green Campus sector. Assessment criteria and registration details for the Index are shared by Earth Carbon Foundation on request. The Index is a benchmarking initiative. It is not a carbon credit or a registry certificate.</p>
-<p><a class="btn start" href="sankalp-siddhi.html?tpl=school" role="button" draggable="false">Start with the Green Campus sector</a> <a href="mailto:info@earthcarbonfoundation.org?subject=Atmanirbhar%20Campus%20Index%202027">Ask about the Campus Index</a></p>
-</section>
-
-<!-- Partners and delivery -->
-<hr class="brk">
-<h2 class="l" id="partners">Partners and delivery</h2>
-<p class="lead">Who does what, so that a ministry, a registry or a member can see where each task sits.</p>
-<div class="tier3">
-<div><h4>Programme owner</h4><ul><li>Earth Carbon Foundation, a Section 8 non-profit company (CIN: U85300GJ2019NPL106818), Ahmedabad</li><li>Runs the Earth Sarathi initiative and the Atmanirbhar Protocol</li></ul></div>
-<div><h4>Technical and execution partner</h4><ul><li>Aditi Sustainability Ltd: digital MRV, ESG advisory and global market access</li></ul></div>
-<div><h4>Registry pathways</h4><ul><li>Gold Standard</li><li>Verra</li><li>India&rsquo;s Carbon Credit Trading Scheme (CCTS)</li></ul><p class="small sec" style="margin:8px 0 0">These are routes a pool may follow. Each registry decides eligibility. ECF is not affiliated with them.</p></div>
+<div class="tpanel" id="panG" role="tabpanel" aria-labelledby="tabG">
+<label for="secSel">Your sector (19)</label>
+<select id="secSel"><option value="">Choose a sector</option></select>
+<div id="secCard" hidden>
+<h3 class="m" id="secTitle" style="margin-top:18px"></h3>
+<p id="secDesc"></p>
+<p><strong>Pillars it covers:</strong> <span id="secPil"></span></p>
+<p><strong>Actions it loads:</strong> <span id="secActs"></span></p>
+<p id="secNatP"><strong>Linked national missions:</strong> <span id="secNat"></span></p>
+<p class="small sec" id="secFut" hidden>This sector is the early-access waitlist for planned projects. Choosing it records your interest. It does not promise a place or a result.</p>
+<p class="small sec">You type only the sizes, in the application form. It then shows your tCO₂e, stage and fee before you submit.</p>
+<p><a class="btn js-cta" id="secGo" href="sankalp-siddhi.html" role="button" draggable="false">Start with this sector</a></p>
 </div>
-<p class="small sec">Ecosystem portals: <a href="https://atmanirbharnow.org/" rel="noopener">atmanirbharnow</a>, <a href="https://100mtons.com/" rel="noopener">100mtons</a>, <a href="https://time2repay.com/" rel="noopener">Time2Repay</a>, <a href="https://registryearthcarbon.org/" rel="noopener">registryearthcarbon.org</a>.</p>
-
-<h3 class="m" id="partner-desk" style="margin-top:30px">Partner desk for ministries, states, chambers and corporates</h3>
+</div>
+<div class="tpanel" id="panI" role="tabpanel" aria-labelledby="tabI" hidden>
+<p class="small sec" style="margin-top:0">Enter whatever applies. Leave the rest blank. A figure is shown only where ECF has a sourced factor. For other actions the figure is confirmed by ECF after your application.</p>
+<div class="row">
+<div class="pg"><h4>&#9889; Energy (Urja)</h4>
+<label for="iSolar">Solar installed (kW)</label><input id="iSolar" inputmode="decimal" autocomplete="off">
+<label for="iEff">Electricity saved (kWh per year)</label><input id="iEff" inputmode="decimal" autocomplete="off"></div>
+<div class="pg"><h4>&#128167; Water (Jal)</h4>
+<label for="iWater">Water saved, recharged or reused (kL per year)</label><input id="iWater" inputmode="decimal" autocomplete="off"></div>
+<div class="pg"><h4>&#9851;&#65039; Waste (Swachh)</h4>
+<label for="iWaste">Waste diverted or composted (tonnes per year)</label><input id="iWaste" inputmode="decimal" autocomplete="off"></div>
+<div class="pg"><h4>&#127795; Nature-based (Prakriti)</h4>
+<label for="iTrees">Trees planted</label><input id="iTrees" inputmode="decimal" autocomplete="off"></div>
+<div class="pg"><h4>&#128656; Transport (Gati)</h4>
+<label for="iEv">Electric or clean-fleet vehicles</label><input id="iEv" inputmode="decimal" autocomplete="off"></div>
+</div>
+<div class="res" aria-live="polite">
+<p class="big" id="rTot">Enter a size to see an indicative figure</p>
+<div class="pgbars" id="rBars"></div>
+<div class="cols" id="rQuote" hidden><div><h4 class="s">Option A: Base Account</h4><p id="rA"></p></div><div><h4 class="s">Option B: Sankalp Siddhi pooled stage</h4><p id="rStage"></p><p id="rRenew" class="small sec"></p></div></div>
+<p class="small sec" style="margin:6px 0 0">Factors used: solar 1.0125 tCO₂e per kW (1,500 kWh per kW per year at 0.675 tCO₂/MWh, CEA), efficiency 0.000675 tCO₂e per kWh, trees 0.01 tCO₂e per tree per year. This is an estimate from your own numbers, recorded and not verified.</p>
+</div>
+<p><a class="btn js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Lock in my record: continue to the form</a></p>
+</div>
+</div>
+<h3 class="m" id="missions" style="margin-top:30px">Aligned with National Missions</h3>
+<p class="lead">Earn Atmanirbhar Carbon Credits and social impact alongside the Government of India's flagship missions. Choose your mission when you apply.</p>
 <div class="mgrid">
-<div class="mcard"><h3>State, municipal and constituency nodal partners</h3><p>One nodal body brings its schools, panchayats, wards or departments into a single cohort, with one dashboard of its own members.</p></div>
-<div class="mcard"><h3>Chambers of commerce and clusters</h3><p>A chamber enrols its MSMEs and exporters. Members still keep their own record and fee.</p></div>
-<div class="mcard"><h3>Corporate supply-chain and CSR anchors</h3><p>An anchor company brings its vendors or its CSR villages, and gets cohort-level reporting.</p></div>
+<div class="mcard"><h3>PM Surya Ghar: Muft Bijli Yojana</h3><p class="who">Households, RWAs, schools</p><p>Rooftop solar.</p><p class="plus">Plus: lower power bills and cleaner campuses.</p><div class="badges"><span>Green Campus</span><span>Housing &amp; Townships</span><span>Healthcare</span></div></div>
+<div class="mcard"><h3>PM-KUSUM</h3><p class="who">Farmers and FPOs</p><p>Solar irrigation and diesel displacement.</p><p class="plus">Plus: lower farm energy costs.</p><div class="badges"><span>Farmers &amp; FPOs</span><span>Cooperatives</span></div></div>
+<div class="mcard"><h3>GOBARdhan and SATAT</h3><p class="who">Gaushalas, dairy cooperatives, panchayats</p><p>Biogas and methane avoidance.</p><p class="plus">Plus: clean fuel and slurry as manure.</p><div class="badges"><span>Gaushalas</span></div></div>
+<div class="mcard"><h3>Green Credit Programme and Amrit Sarovar</h3><p class="who">Schools, NGOs, panchayats</p><p>Eco-restoration and water.</p><p class="plus">Plus: greener land and better water.</p><div class="badges"><span>Heritage &amp; Faith Trusts</span><span>Panchayats &amp; Constituencies</span></div></div>
+<div class="mcard"><h3>PM Ujjwala Yojana</h3><p class="who">Rural households and SHGs</p><p>Clean cooking.</p><p class="plus">Plus: women's health and less smoke indoors.</p><div class="badges"><span>Panchayats &amp; Constituencies</span></div></div>
+<div class="mcard"><h3>Swachh Bharat Mission and CCTS</h3><p class="who">Municipalities and MSMEs</p><p>Waste-to-wealth and industrial energy efficiency.</p><p class="plus">Plus: cleaner towns and lower energy use.</p><div class="badges"><span>MSMEs</span><span>Export Houses</span><span>Chambers &amp; Clusters</span></div><p class="small sec" style="margin:6px 0 0">Helps organise records for CBAM and SEBI BRSR reporting. This is not compliance advice or certification.</p></div>
+<div class="mcard"><h3>Clean Logistics, Maritime and Aviation</h3><p class="who">Fleet operators, warehouses, ports and airports</p><p>Electric mobility, solar cold chain, shore power and cleaner airport operations, in line with India's electric mobility and green logistics goals.</p><div class="badges"><span>Mobility &amp; EV Fleets</span><span>Cold Chain &amp; Logistics</span><span>Shipping &amp; Maritime</span><span>Aerospace &amp; Aviation</span></div></div>
 </div>
-<p><a class="btn" href="#kbg-executive-desk" role="button" draggable="false">Request a partner callback</a></p>
+<p class="sec"><a class="btn js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Join the Atmanirbhar Carbon Movement</a></p>
 
-<!-- Updates -->
+
+
 <hr class="brk">
-<h2 class="l" id="updates">Programme updates</h2>
-<ul class="upd">
-<li><b>December 2026</b><span>Sankalp Siddhi applications are open, with guided templates for 19 sectors.</span></li>
-<li><b>December 2026</b><span>My Account lets each member follow a dated timeline, and Live Sector Pools shows anonymous pool progress.</span></li>
-<li><b>July 2026 to March 2027</b><span>Assessment period for the Atmanirbhar Campus Index&trade; 2027.</span></li>
-</ul>
-
-<!-- Downloads band -->
-<div class="dl-band" id="downloads">
-<h3 class="m">Download the Atmanirbhar Protocol documents</h3>
-<p>The executive brief, the participation guide, the technical MRV note, the sample readiness certificate and the media kit.</p>
-<a class="btn" href="downloads/atmanirbhar-protocol-executive-brief.pdf">Executive Brief (PDF)</a><a class="btn sec2" href="downloads/participation-guide-schools-farmers-msmes.pdf">Participation Guide (PDF)</a><a class="btn sec2" href="downloads/press-media-kit.pdf">Media Kit (PDF)</a>
-<p class="small" style="margin:0"><a href="downloads/technical-mrv-cdm-ccts-mapping-note.pdf">Technical MRV note (PDF)</a> &middot; <a href="downloads/sample-atmanirbhar-readiness-certificate.pdf">Sample readiness certificate (PDF)</a></p>
+<span class="chno">Chapter 4 of 6</span>
+<h2 class="l" id="progress">Live impact: where the pool stands</h2>
+<h3 class="m">New accounts submitted on this site</h3>
+<div class="cols c3" id="kpis" aria-live="polite">
+  <div class="kpi"><p class="kpi-n" data-k="organisations">0</p><span class="kpi-l">Organisations registered</span></div>
+  <div class="kpi"><p class="kpi-n" data-k="actions">0</p><span class="kpi-l">Low-carbon actions submitted</span></div>
+  <div class="kpi"><p class="kpi-n" data-k="estimatedTco2e">0</p><span class="kpi-l">indicative tCO₂e per year</span></div>
 </div>
 
-<h3 class="m">Find what you need</h3>
-<div class="qlinks">
-<a href="sankalp-siddhi.html"><strong>Participants</strong><span>Start a free record or apply to Sankalp Siddhi.</span></a>
-<a href="my-account.html"><strong>My Account</strong><span>Follow your application with your Submission ID.</span></a>
-<a href="pools.html"><strong>Live Sector Pools</strong><span>Anonymous live totals for every pillar.</span></a>
-<a href="#partner-desk"><strong>Partners</strong><span>Ministries, states, chambers and corporates.</span></a>
-<a href="downloads/press-media-kit.pdf"><strong>Media</strong><span>Press and media kit.</span></a>
-<a href="#contact-desks"><strong>Contact</strong><span>Who to write to for what.</span></a>
+<h3 class="m" style="margin-top:26px">Applications by pillar</h3>
+<p class="small sec" id="pillarLive">Loading live counts…</p>
+<div class="bars" id="pillarBars" role="img" aria-label="Applications per pillar" hidden></div>
+<ul class="pillbar" id="pillarBar" aria-live="polite"></ul>
+<h3 class="m" style="margin-top:26px">Towards 100 Million tCO₂e by 2030</h3>
+<div id="missionBox" hidden>
+  <div class="track" role="progressbar" aria-label="Progress towards 100 Million tCO2e" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="missionFill"></i></div>
+  <p class="small sec" style="margin-bottom:0"><span id="missionPct"></span>. Target: 100 Million tCO₂e by 2030.</p>
 </div>
 
-<!-- 5. I now know -->
+
+
+<p class="small sec" style="margin-top:15px">Live figures are counted from accounts submitted on this site and update automatically. tCO₂e is an indicative estimate from the quantities entered. The registry confirms the exact value. Sector-by-sector detail is on <a href="pools.html">Live Sector Pools</a>.</p>
+<h3 class="m" style="margin-top:26px">Earth Sarathi baseline</h3>
+<div class="cols c3" id="baseline">
+  <div class="kpi"><p class="kpi-n">18,000+</p><span class="kpi-l">Green Sarathis and projects onboarded</span></div>
+  <div class="kpi"><p class="kpi-n">34,000+</p><span class="kpi-l">tCO₂e of emission reductions accounted</span></div>
+  <div class="kpi"><p class="kpi-n">100 Million</p><span class="kpi-l">tCO₂e national target capacity by 2030</span></div>
+</div>
+<p class="small sec">Baseline figures are as reported by Earth Carbon Foundation programmes and have not been independently verified.</p>
+<p class="small sec">Baseline figures are as reported by Earth Carbon Foundation programmes and have not been independently verified.</p>
 <hr class="brk">
-<h2 class="l">I now know</h2>
-<p class="lead">Professional assessment gives me clarity, confidence and a clear path forward.</p>
-<ul class="tiles"><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>My estimated tCO₂e reduction potential</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9.5 10.5h4a1.5 1.5 0 010 3h-3"/></svg><span>My indicative CER opportunity</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 6-8 12L4 9z"/><path d="M4 9h16"/></svg><span>My environmental asset value</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18"/><path d="M5 18l5-6 4 3 5-9"/></svg><span>My Net Zero baseline</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1116 0"/><path d="M12 17l4-6"/></svg><span>My self-reliance score</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg><span>Whether my account is suitable for registry development</span></li><li><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00703c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg><span>What is required to proceed: requirements, documents and next steps</span></li></ul>
-<div class="inset blue"><p><strong>Clarity today. Stronger impact tomorrow.</strong><br>Make informed decisions. Maximise your environmental impact.</p></div>
-<p><a class="btn js-cta" href="sankalp-siddhi.html" role="button" draggable="false">Start my Sankalp Siddhi application</a></p>
+<span class="chno">Chapter 5 of 6</span>
+<h2 class="l" id="pipeline">From record to registry: one timeline</h2>
+<p class="lead">Every application follows the same path. Each registry decides eligibility and issuance under its own rules, and ECF does not promise credits or income.</p>
+<p class="small sec"><strong>Base Account (₹99 a year + 18% GST):</strong> record your actions first (Account ID and printable Readiness Record, recorded and not verified). Then the five steps:</p>
+<ol class="pipe" id="registry-stepper">
+<li><strong>Intake and evidence</strong><br>With GPS location. ₹99 a year Base Record, asset register and roadmap.</li>
+<li><strong>Documents and pooling</strong><br>PoA bundling and your place in a pooled cohort.</li>
+<li><strong>dMRV and validation</strong><br>Independent auditor (VVB).</li>
+<li><strong>Registry listing and review</strong><br>Programme of Activities submission.</li>
+<li><strong>Credit issuance, if approved</strong><br>No issuance or income is guaranteed.</li>
+</ol>
+<script>
+/* Optional: highlight a timeline step when a feed supplies one, e.g. updateRegistryStepper(3). Not called by default. */
+function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAll('#registry-stepper li');for(var i=0;i<li.length;i++){li[i].className=(i+1<n)?'done':(i+1===n?'on':'')}}
+</script>
+<div class="inset"><h3 class="s">Schedule your development consultation</h3>
+<p>Email <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a><br>Telephone <a href="tel:+919824025431">+91 9824025431</a></p></div>
+<hr class="brk">
+<h2 class="l" id="compare">How ECF compares</h2>
+<p class="lead">Three ways to take small low-carbon actions toward a registry. The first two columns describe typical patterns, not any named firm.</p>
+<div class="tw"><table class="cmp"><caption class="vh">ECF compared with traditional consultants and independent filing</caption>
+<thead><tr><th scope="col">What matters</th><th scope="col">Traditional consultants</th><th scope="col">DIY / independent filing</th><th scope="col" class="ecf">Earth Carbon Foundation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Aggregation</th><td>Usually one project at a time</td><td>A single standalone project</td><td class="ecf">Pooled and bundled (PoA). A sector cohort goes to the registry at 8,000 tCO₂e of paid applications.</td></tr>
+<tr><th scope="row">Minimum size</th><td>Often a high volume minimum</td><td>Audit costs make small actions uneconomic</td><td class="ecf">Any size can record. Pooled applications carry a ₹2,500 minimum fee.</td></tr>
+<tr><th scope="row">Sector scope</th><td>Often one sector</td><td>Whatever you file yourself</td><td class="ecf">Five pillars (Energy, Water, Waste, Nature-based, Transport) across 19 sectors</td></tr>
+<tr><th scope="row">Process</th><td>Manual paperwork, often slow</td><td>Manual paperwork, often slow</td><td class="ecf">Structured digital intake, dMRV and one audit shared across the pool</td></tr>
+<tr><th scope="row">Cost</th><td>Often an upfront retainer</td><td>Your own time plus separate audit costs</td><td class="ecf">₹99 a year Base Account, or a pooled stage fee of ₹245 to ₹350 per tCO₂e, plus a separate outcome-based revenue share if credits are issued and sold</td></tr>
+<tr><th scope="row">Support</th><td>Often stops at registration</td><td>You handle every step</td><td class="ecf">Facilitation through registry review and issuance support. Registries decide eligibility, and no issuance or income is guaranteed.</td></tr>
+<tr><th scope="row">2030 alignment</th><td>Fragmented project by project</td><td>Fragmented project by project</td><td class="ecf">Built toward a 100 Million tCO₂e pooled target</td></tr>
+</tbody></table></div>
+<p class="small sec">General comparison for orientation only. Individual consultants differ.</p>
 
-<!-- 4. Membership -->
-<!-- Registration and multi-action intake -->
+<!-- hidden legacy intake kept for existing scripts -->
 <div id="oldIntake" hidden aria-hidden="true">
 <hr class="brk">
 <span id="register" style="display:block;height:0"></span>
@@ -810,62 +795,125 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
 </div>
 
 <hr class="brk">
-<h2 class="l" id="membership-tiers" tabindex="-1">Sankalp Siddhi: apply for registry pooling</h2>
-<p class="lead">Your account and your record of actions are free. When you want ECF to prepare your actions for a carbon registry, apply to Sankalp Siddhi. Your fee depends on one thing: the total tCO₂e you estimate per year across all your actions.</p>
+<span class="chno">Chapter 6 of 6</span>
+<h2 class="l" id="membership-tiers" tabindex="-1">Join: Base Account, or apply to Sankalp Siddhi</h2>
+<p class="lead">The Base Account (₹99 a year + 18% GST) gives you an Account ID and a structured record of your actions. When you want ECF to prepare your actions for a carbon registry, apply to Sankalp Siddhi. Your stage depends on one thing: the total tCO₂e you estimate per year across all your actions. The application form assigns the stage and shows your fee before you submit.</p>
 <div class="inset blue"><p class="small"><strong>Five pillars, one application.</strong> Energy (Urja), Water (Jal), Waste (Swachh), Nature-based (Prakriti) and Transport (Gati) are added into one total. Each pillar is still tracked separately for Gold Standard and Verra bundling.</p></div>
-<div class="mc-cards">
-<article class="mc-card"><p class="mc-k">Free</p><h3 class="m">Record <span>(Free Climate Action Record)</span></h3>
-<p class="mc-fl">Fee</p><ul class="mc-fee"><li><span>free</span><strong>₹0<small></small></strong></li></ul><dl class="mc-dl"><div><dt>Scale</dt><dd>Any size, from 1 kW to 1,000 MW</dd></div><div><dt>Result</dt><dd>Account ID and all your actions on file. Recorded, not verified. No carbon calculation at this level.</dd></div></dl><button type="button" class="btn tier-pick sec2" data-tier="FREE">Record my actions (free)</button></article>
-<article class="mc-card"><p class="mc-k">Stage 1</p><h3 class="m">Samuh <span>(Microscale)</span></h3>
-<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>Up to 10,000 tCO₂e</span><strong>₹350</strong></li><li><span>Minimum per application</span><strong>₹2,500</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Pooled cohort. Your sector's cohort goes to the registry when paid applications reach 8,000 tCO₂e.</dd></div></dl></article>
-<article class="mc-card"><p class="mc-k">Stage 2</p><h3 class="m">Vikas <span>(Small-scale, lower)</span></h3>
-<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>10,001 to 25,000 tCO₂e</span><strong>₹310</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Dedicated VPA or standalone listing, prepared with you after payment.</dd></div></dl></article>
-<article class="mc-card"><p class="mc-k">Stage 3</p><h3 class="m">Pragati <span>(Small-scale, upper)</span></h3>
-<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>25,001 to 60,000 tCO₂e</span><strong>₹275</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Standalone project or multi-site programme of activities.</dd></div></dl></article>
-<article class="mc-card"><p class="mc-k">Stage 4</p><h3 class="m">Brihat <span>(Large-scale)</span></h3>
-<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>Above 60,000 tCO₂e</span><strong>₹245</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Standalone Gold Standard or Verra project, prepared with you.</dd></div></dl></article>
+<p class="small sec" id="matchNote" hidden></p>
+<div class="mc-cards" id="stageCards">
+<article class="mc-card" data-stage="0"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Base</p><h3 class="m">Earth Sarathi Base Account <span>(per year)</span></h3>
+<p class="mc-fl">Fee per year</p><ul class="mc-fee"><li><span>₹99 + 18% GST</span><strong>₹117</strong></li></ul><dl class="mc-dl"><div><dt>Includes</dt><dd>Official Account ID, structured logging across all five pillars, printable Atmanirbhar Readiness Record, My Account status dashboard and priority upgrade eligibility.</dd></div><div><dt>Result</dt><dd>Recorded, not verified. No carbon calculation at this level.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Start my Base Account</a></article>
+<article class="mc-card" data-stage="1"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Stage 1</p><h3 class="m">Samuh <span>(Microscale)</span></h3>
+<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>Up to 10,000 tCO₂e</span><strong>₹350</strong></li><li><span>Minimum per application</span><strong>₹2,500</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Pooled cohort. Your sector's cohort goes to the registry when paid applications reach 8,000 tCO₂e.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Start my application</a></article>
+<article class="mc-card" data-stage="2"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Stage 2</p><h3 class="m">Vikas <span>(Small-scale, lower)</span></h3>
+<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>10,001 to 25,000 tCO₂e</span><strong>₹310</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Dedicated VPA or standalone listing, prepared with you after payment.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Start my application</a></article>
+<article class="mc-card" data-stage="3"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Stage 3</p><h3 class="m">Pragati <span>(Small-scale, upper)</span></h3>
+<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>25,001 to 60,000 tCO₂e</span><strong>₹275</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Standalone project or multi-site programme of activities.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Start my application</a></article>
+<article class="mc-card" data-stage="4"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Stage 4</p><h3 class="m">Brihat <span>(Large-scale)</span></h3>
+<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>Above 60,000 tCO₂e</span><strong>₹245</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Standalone Gold Standard or Verra project, prepared with you.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Start my application</a></article>
 </div>
-<div class="mc-table tw"><table>
-<caption class="vh">Free record and the four Sankalp Siddhi stages</caption>
-<thead><tr><td></td><th scope="col"><span class="mc-k">Free</span><strong>Record</strong><span>Free Climate Action Record</span></th><th scope="col"><span class="mc-k">Stage 1</span><strong>Samuh</strong><span>Microscale, up to 10,000</span></th><th scope="col"><span class="mc-k">Stage 2</span><strong>Vikas</strong><span>10,001 to 25,000</span></th><th scope="col"><span class="mc-k">Stage 3</span><strong>Pragati</strong><span>25,001 to 60,000</span></th><th scope="col"><span class="mc-k">Stage 4</span><strong>Brihat</strong><span>Above 60,000</span></th></tr></thead>
-<tbody>
-<tr><th scope="row">Fee per tCO₂e per year (+ 18% GST)</th><td><ul class="mc-fee"><li><span>free</span><strong>₹0</strong></li></ul></td><td><ul class="mc-fee"><li><span>per tCO₂e</span><strong>₹350</strong></li><li><span>Minimum per application</span><strong>₹2,500</strong></li></ul></td><td><ul class="mc-fee"><li><span>per tCO₂e</span><strong>₹310</strong></li></ul></td><td><ul class="mc-fee"><li><span>per tCO₂e</span><strong>₹275</strong></li></ul></td><td><ul class="mc-fee"><li><span>per tCO₂e</span><strong>₹245</strong></li></ul></td></tr>
-<tr><th scope="row">How it works</th><td>Account ID and all your actions on file. Recorded, not verified. No carbon calculation.</td><td>Pooled cohort. Your sector's cohort goes to the registry when paid applications reach 8,000 tCO₂e.</td><td>Dedicated VPA or standalone listing, prepared with you after payment.</td><td>Standalone project or multi-site programme of activities.</td><td>Standalone Gold Standard or Verra project, prepared with you.</td></tr>
-<tr><th scope="row">Covered in the fee</th><td>Nothing to pay</td><td colspan="4">Project and VPA documents, dMRV set-up, independent audit (VVB) and first registry issuance. Renewal from year 2: ₹95 per tCO₂e per year.</td></tr>
-<tr class="mc-act"><th scope="row"><span class="vh">Action</span></th><td><button type="button" class="btn tier-pick sec2" data-tier="FREE">Free record</button></td><td colspan="4"><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply to Sankalp Siddhi</a></td></tr>
-</tbody></table></div>
-<div class="mc-viz">
-<h3 class="m" style="margin-top:26px">Fee per tCO₂e by stage <span class="sec" style="font-weight:400">(+ 18% GST)</span></h3>
-<div class="bars" role="img" aria-label="Fee per tCO2e: Stage 1 Samuh 350 rupees, Stage 2 Vikas 310, Stage 3 Pragati 275, Stage 4 Brihat 245">
-<div><span>Samuh (up to 10,000)</span><span class="track2"><i style="width:100%"><b style="left:auto;right:8px;color:#fff">₹350</b></i></span></div>
-<div><span>Vikas (to 25,000)</span><span class="track2"><i style="width:88.6%"><b style="left:auto;right:8px;color:#fff">₹310</b></i></span></div>
-<div><span>Pragati (to 60,000)</span><span class="track2"><i style="width:78.6%"><b style="left:auto;right:8px;color:#fff">₹275</b></i></span></div>
-<div><span>Brihat (above 60,000)</span><span class="track2"><i style="width:70%"><b style="left:auto;right:8px;color:#fff">₹245</b></i></span></div>
-</div>
-<p class="small sec">The stage follows your total combined tCO₂e per year, and that stage's rate applies to the whole amount. The fee covers project and VPA documents, dMRV set-up, the independent audit (VVB) and your first registry issuance. Figures are your own estimates, recorded and not verified, and are checked later.</p>
+<p class="small sec">The stage follows your total combined tCO₂e per year, and that stage's rate applies to the whole amount. Payment is confirmed by ECF after your application. Nothing is charged on this page.</p>
 <div class="inset blue"><h4 class="s" style="margin-bottom:8px">Your whole picture</h4>
 <ol style="margin:0 0 8px"><li><strong>Year 1 fee</strong>, shown above plus 18% GST, paid when you apply. It covers documents, dMRV set-up, the audit and first issuance.</li>
 <li><strong>Renewal from year 2</strong>, ₹95 per tCO₂e per year plus GST. You can pay it, or ask for it to be deducted from your credit sale proceeds.</li>
 <li><strong>ECF's revenue share</strong> is separate. It applies only if your credits are issued and sold, and is set out in your agreement.</li></ol>
 <p class="small" style="margin:0">Credit prices and volumes change, and registries decide eligibility and issuance, so no credits or income are guaranteed.</p></div>
+<div class="launch" id="register-panel">
+<h3 class="m" style="margin-top:0">Start your application</h3>
+<p>The form takes about two minutes. You need your name, mobile number, email, and at least one action with its size. ECF confirms fees and payment after you apply. Nothing is charged on this page.</p>
+<p><a class="btn js-cta" id="launchGo" href="sankalp-siddhi.html" role="button" draggable="false">Open the application form</a>
+<button type="button" class="btn sec2" id="lookupBtn" style="margin-left:8px">My Account / Live pool lookup</button></p>
 </div>
-<p><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply to Sankalp Siddhi: see my stage and fee</a></p>
-<p class="small sec">Fees are indicative until your application is accepted and are set out in your agreement. They are not refundable once screening has started.</p>
-
-<!-- 5. FAQ -->
+<div class="inset blue" id="referral"><h3 class="s">Grow your sector's pool</h3>
+<p>Invite peers, schools or MSMEs. The more members join, the sooner your sector's pool reaches the 8,000 tCO₂e registry threshold.</p>
+<div class="share"><a class="btn sec2" href="https://wa.me/?text=Join%20the%20Earth%20Sarathi%20carbon%20pool%3A%20https%3A%2F%2Fearthcarbonfoundation.org%2F" target="_blank" rel="noopener" role="button" draggable="false">Share on WhatsApp</a><a class="btn sec2" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fearthcarbonfoundation.org%2F" target="_blank" rel="noopener" role="button" draggable="false">Share on LinkedIn</a><button type="button" class="btn sec2" id="refCopy">Copy link</button></div>
+<p class="small sec" style="margin:8px 0 0" id="refMsg">Referral tracking is not set up yet, so shares carry the plain site link.</p></div>
+<dialog id="lookupDlg" aria-labelledby="lkH">
+<form method="dialog" id="lkForm" novalidate>
+<h3 class="m" id="lkH" style="margin-top:0">My Account</h3>
+<p class="small sec">Enter the Submission ID from your confirmation email (for example SS-000002) and the mobile number you applied with.</p>
+<label for="lkId">Submission ID</label><input id="lkId" autocomplete="off" maxlength="20">
+<label for="lkMob">Mobile number</label><input id="lkMob" inputmode="tel" autocomplete="tel" maxlength="20">
+<p class="error-message" id="lkErr" role="alert"></p>
+<p style="margin-top:14px"><button type="submit" class="btn" id="lkGo">Open my dashboard</button>
+<button type="button" class="btn sec2" id="lkClose" style="margin-left:8px">Close</button></p>
+<p class="small sec">Forgot your ID? Open <a href="my-account.html">My Account</a> and use &ldquo;Forgot your Submission ID?&rdquo;. See where the pools stand on <a href="pools.html">Live Sector Pools</a>.</p>
+</form>
+</dialog>
 <h3 class="m" style="margin-top:30px">Quick answers</h3>
-<details class="faq"><summary>Is the free record really free?</summary><p>Yes. You get an Account ID and all your actions on file. It is recorded, not verified, and no carbon figure is calculated at this level. Nothing is charged.</p></details>
-<details class="faq"><summary>What do I get from Sankalp Siddhi that I don't get free?</summary><p>ECF prepares your actions for a carbon registry: project and VPA documents, dMRV set-up, the independent audit and your first registry issuance. You pay one fee by stage, based on your total tCO₂e per year.</p></details>
+<details class="faq"><summary>What does the ₹99 Base Account include?</summary><p>An Account ID, all your actions on file across the five pillars, a printable Atmanirbhar Readiness Record, a My Account status dashboard and priority eligibility to upgrade. It is recorded, not verified, and no carbon figure is calculated at this level. It is not a carbon credit.</p></details>
+<details class="faq"><summary>What do I get from Sankalp Siddhi that the Base Account does not include?</summary><p>ECF prepares your actions for a carbon registry: project and VPA documents, dMRV set-up, the independent audit and your first registry issuance. You pay one fee by stage, based on your total tCO₂e per year.</p></details>
 <details class="faq"><summary>Which sector and sub-category should I pick?</summary><p>Choose the sector that fits the action best, then the closest sub-category. If nothing fits, choose Others and describe it in your own words. Our team can move it to the right pool at screening.</p></details>
 <details class="faq"><summary>Can I upgrade later?</summary><p>Yes. Your Account ID and recorded actions carry over when you apply to Sankalp Siddhi.</p></details>
 <details class="faq"><summary>Can I change my actions after I submit?</summary><p>Changes are made by our team on request. This protects your data and prevents duplicates and double counting. Write to <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a> with your Account ID.</p></details>
 <details class="faq"><summary>What is not included in the Sankalp Siddhi fee?</summary><p>18% GST, renewals from year 2 (₹95 per tCO₂e per year, or deducted from credit sale proceeds), and ECF's revenue share, which applies only if credits are issued and sold. The year 1 fee already covers documents, dMRV set-up, the independent audit and your first registry issuance.</p></details>
 <details class="faq"><summary>What if my entry fails screening, or my evidence is rejected?</summary><p>Not every entry qualifies. Before a project is submitted, ECF screens each action. You give an undertaking to supply clean, verifiable evidence for every action: proof that you own it or may claim it, a photo, the meter or serial number, the date it started, a bill or invoice, and each member's written agreement where several people are covered. If anything is missing, you provide it, or pay for fresh copies from your own budget. ECF is not responsible for evidence that is lost or that a registry rejects. ECF can reject or remove an entry that fails screening. The fee is not refunded once screening has started, because it pays for ECF's screening and registry preparation work, done as a non-profit toward a possible carbon instrument. No income is guaranteed.</p></details><details class="faq"><summary>Who pays registry and auditor costs?</summary><p>Your year 1 fee already includes the independent audit (VVB), dMRV set-up and your first registry issuance, so you do not pay these separately in year 1. ECF's revenue share is separate and applies only after credits are issued and sold, as set out in your agreement.</p><p>ECF acts as a facilitator: it coordinates the process. It does not guarantee that credits are issued or that any income results.</p></details>
 <details class="faq" id="dual-track"><summary>How does Sankalp Siddhi work?</summary><div style="padding:0 16px 16px">
-<ol class="flowh"><li>Record your actions, free</li><li>Apply and see your stage and fee</li><li class="money">Pay the year 1 fee (documents, dMRV set-up, audit, first issuance)</li><li>Your pool goes to the registry (Stage 1: at 8,000 tCO₂e per sector)</li><li>Credit Issuance</li><li class="money">Sale, then ECF's separate revenue share</li></ol>
+<ol class="flowh"><li>Record your actions (₹99 Base Account)</li><li>Apply and see your stage and fee</li><li class="money">Pay the year 1 fee (documents, dMRV set-up, audit, first issuance)</li><li>Your pool goes to the registry (Stage 1: at 8,000 tCO₂e per sector)</li><li>Credit Issuance</li><li class="money">Sale, then ECF's separate revenue share</li></ol>
 <p class="small sec" style="margin:14px 0 0">Terms are set out in your agreement and depend on registry rules and credit realisation. No credits or income are guaranteed.</p></div></details>
 <details class="faq"><summary>What do the short terms mean?</summary><p><strong>PDD:</strong> Project Design Document. <strong>PoA:</strong> Programme of Activities, which bundles many small actions. <strong>VVB:</strong> Validation and Verification Body, the independent auditor. <strong>CCTS:</strong> India's Carbon Credit Trading Scheme. <strong>BRSR:</strong> Business Responsibility and Sustainability Report. <strong>CBAM:</strong> Carbon Border Adjustment Mechanism (EU/UK). <strong>tCO₂e:</strong> tonnes of carbon dioxide equivalent. <strong>kW / MW:</strong> kilowatt and megawatt, measures of power. 1 MW = 1,000 kW. <strong>GST:</strong> Goods and Services Tax.</p></details>
 
+
+
+<script>
+(function(){
+var SECT=[{"v":"Atmanirbhar Green Campus","g":"Community & institutions","d":"Schools, colleges, universities and training institutes","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Rainwater harvesting","Waste diverted or composted","Trees planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":["PM Surya Ghar: Muft Bijli Yojana"],"f":false},{"v":"Atmanirbhar Housing & Townships","g":"Community & institutions","d":"Residential societies, RWAs and gated communities","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Rainwater harvesting","Waste diverted or composted","Trees planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":["PM Surya Ghar: Muft Bijli Yojana"],"f":false},{"v":"Atmanirbhar Heritage & Faith Trusts","g":"Community & institutions","d":"Temples, ashrams and community kitchens","a":["Solar power (rooftop or ground)","Clean cookstoves","Biogas","Waste diverted or composted","Rainwater harvesting","Trees planted"],"p":["energy","waste","water","nbs"],"n":["GOBARdhan and SATAT"],"f":false},{"v":"Atmanirbhar Healthcare","g":"Community & institutions","d":"Hospitals, clinics and medical campuses","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Water saved","Waste diverted or composted","Trees planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":[],"f":false},{"v":"Atmanirbhar Farmers & FPOs","g":"Agriculture & rural economy","d":"Individual farmers and Farmer Producer Organisations","a":["Solar power (rooftop or ground)","Water saved","Biogas","Soil carbon","Trees planted","Other clean transport"],"p":["energy","water","waste","nbs","transport"],"n":["PM-KUSUM"],"f":false},{"v":"Atmanirbhar Gaushalas","g":"Agriculture & rural economy","d":"Gaushalas and livestock clusters","a":["Biogas","Solar power (rooftop or ground)","Waste diverted or composted","Water saved","Trees planted"],"p":["waste","energy","water","nbs"],"n":["GOBARdhan and SATAT"],"f":false},{"v":"Atmanirbhar Cooperatives","g":"Agriculture & rural economy","d":"Dairy cooperatives, credit societies and rural federations","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Biogas","Waste diverted or composted","Soil carbon","Electric vehicles or clean fleet"],"p":["energy","waste","nbs","transport"],"n":["GOBARdhan and SATAT"],"f":false},{"v":"Atmanirbhar MSMEs","g":"Industry, trade & exports","d":"Small and medium manufacturing units and workshops","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Water saved","Waste diverted or composted","Trees planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":["Swachh Bharat Mission and CCTS"],"f":false},{"v":"Atmanirbhar Export Houses","g":"Industry, trade & exports","d":"EU/UK CBAM-ready and ESG-aligned exporters","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Wastewater reuse","Waste diverted or composted","Trees planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":["Swachh Bharat Mission and CCTS"],"f":false},{"v":"Atmanirbhar Chambers & Clusters","g":"Industry, trade & exports","d":"Chambers of commerce, trade bodies and industrial estates","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Wastewater reuse","Waste diverted or composted","Trees planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":["Swachh Bharat Mission and CCTS"],"f":false},{"v":"Atmanirbhar Corporates","g":"Industry, trade & exports","d":"Large enterprises and heavy industry value chains","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Water saved","Waste diverted or composted","Land restored or planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":["Swachh Bharat Mission and CCTS"],"f":false},{"v":"Atmanirbhar Mobility & EV Fleets","g":"Transport, maritime & aviation","d":"EV operators, public transit and charging hubs","a":["Electric vehicles or clean fleet","Solar power (rooftop or ground)","Other clean transport"],"p":["transport","energy"],"n":[],"f":false},{"v":"Atmanirbhar Cold Chain & Logistics","g":"Transport, maritime & aviation","d":"Solar cold storages and green warehouses","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Waste diverted or composted","Electric vehicles or clean fleet"],"p":["energy","waste","transport"],"n":["Swachh Bharat Mission and CCTS"],"f":false},{"v":"Atmanirbhar Shipping & Maritime","g":"Transport, maritime & aviation","d":"Ports, coastal vessels and marine operators","a":["Other clean energy","Energy saved (efficiency)","Waste diverted or composted","Wetlands","Other clean transport"],"p":["energy","waste","nbs","transport"],"n":[],"f":false},{"v":"Atmanirbhar Aerospace & Aviation","g":"Transport, maritime & aviation","d":"Airports, MRO facilities and aviation hubs","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Waste diverted or composted","Trees planted","Other clean transport"],"p":["energy","waste","nbs","transport"],"n":[],"f":false},{"v":"Atmanirbhar Panchayats & Constituencies","g":"Civic, events & hospitality","d":"Village panchayats, municipal wards and assembly clusters","a":["Solar power (rooftop or ground)","Rainwater harvesting","Waste diverted or composted","Wetlands","Trees planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":["Green Credit Programme and Amrit Sarovar"],"f":false},{"v":"Atmanirbhar Sports & Events","g":"Civic, events & hospitality","d":"Tournaments, stadiums and marathons","a":["Solar power (rooftop or ground)","Waste diverted or composted","Trees planted","Other clean transport"],"p":["energy","waste","nbs","transport"],"n":["Swachh Bharat Mission and CCTS"],"f":false},{"v":"Atmanirbhar Hospitality & Eco-Tourism","g":"Civic, events & hospitality","d":"Hotels, resorts, caravan parks and green venues","a":["Solar power (rooftop or ground)","Energy saved (efficiency)","Water saved","Waste diverted or composted","Trees planted","Electric vehicles or clean fleet"],"p":["energy","water","waste","nbs","transport"],"n":[],"f":false},{"v":"Future Atmanirbhar Programs (Early-Access Waitlist)","g":"Future pipeline","d":"Planned projects and emerging assets such as green hydrogen, biochar or blue carbon. Enter planned sizes and describe the project.","a":[],"p":[],"n":[],"f":true}];
+var PL={energy:'Energy (Urja)',water:'Water (Jal)',waste:'Waste (Swachh)',nbs:'Nature-based (Prakriti)',transport:'Transport (Gati)'};
+var $=function(i){return document.getElementById(i)};
+/* tabs */
+var tg=$('tabG'),ti=$('tabI'),pg=$('panG'),pi=$('panI');
+function tab(g){tg.setAttribute('aria-selected',g);ti.setAttribute('aria-selected',!g);tg.tabIndex=g?0:-1;ti.tabIndex=g?-1:0;pg.hidden=!g;pi.hidden=g}
+tg.onclick=function(){tab(true)};ti.onclick=function(){tab(false)};
+[tg,ti].forEach(function(b){b.onkeydown=function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){var g=b===ti;tab(g);(g?tg:ti).focus()}}});
+/* sector dropdown */
+var sel=$('secSel'),groups={};
+SECT.forEach(function(s,i){var og=groups[s.g];if(!og){og=document.createElement('optgroup');og.label=s.g;sel.appendChild(og);groups[s.g]=og}var o=document.createElement('option');o.value=i;o.textContent=s.v.replace(/^Atmanirbhar /,'').replace(' (Early-Access Waitlist)',' (waitlist)');og.appendChild(o)});
+sel.onchange=function(){var s=SECT[sel.value],c=$('secCard');if(!s){c.hidden=true;$('secGo').href='sankalp-siddhi.html';return}
+ c.hidden=false;$('secTitle').textContent=s.v;$('secDesc').textContent=s.d;
+ $('secPil').textContent=s.p.length?s.p.map(function(k){return PL[k]}).join(', '):'Any pillar, chosen in the form';
+ $('secActs').textContent=s.a.length?s.a.join(', '):'None preloaded. You describe the project in the form.';
+ $('secNat').textContent=s.n.join(', ');$('secNatP').hidden=!s.n.length;$('secFut').hidden=!s.f;
+ $('secGo').href='sankalp-siddhi.html?tpl='+encodeURIComponent(s.v);$('launchGo').href=$('secGo').href};
+/* independent calculator: sourced factors only */
+var F={iSolar:1.0125,iEff:0.000675,iTrees:0.01},STG=[[10000,350,'Samuh',1],[25000,310,'Vikas',2],[60000,275,'Pragati',3],[Infinity,245,'Brihat',4]];
+var fm=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}),inr=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
+function val(id){var v=String($(id).value||'').replace(/[,\s]/g,'');return /^\d+(\.\d+)?$/.test(v)?Number(v):(v===''?0:NaN)}
+function mark(n){var cs=document.querySelectorAll('#stageCards .mc-card'),note=$('matchNote');for(var i=0;i<cs.length;i++)cs[i].classList.toggle('pop',n>0&&Number(cs[i].getAttribute('data-stage'))===n);
+ if(n>0){note.hidden=false;note.textContent='Highlighted: the stage that matches the estimate you entered in Chapter 3.'}else note.hidden=true}
+function calc(){var ids=['iSolar','iEff','iWater','iWaste','iTrees','iEv'],bad=false,any=false,v={};ids.forEach(function(k){v[k]=val(k);if(isNaN(v[k]))bad=true;else if(v[k]>0)any=true});
+ var tot=$('rTot'),bars=$('rBars'),st=$('rStage'),q=$('rQuote');bars.innerHTML='';q.hidden=true;$('rRenew').textContent='';
+ if(bad){tot.textContent='Please enter numbers only';st.textContent='';mark(0);return}
+ if(!any){tot.textContent='Enter a size to see an indicative figure';st.textContent='';mark(0);return}
+ var rows=[['Energy',v.iSolar*F.iSolar+v.iEff*F.iEff,v.iSolar>0||v.iEff>0,true],['Water',0,v.iWater>0,false],['Waste',0,v.iWaste>0,false],['Nature-based',v.iTrees*F.iTrees,v.iTrees>0,true],['Transport',0,v.iEv>0,false]];
+ var total=0,max=0;rows.forEach(function(r){if(r[3])total+=r[1];max=Math.max(max,r[1])});
+ rows.forEach(function(r){if(!r[2])return;var d=document.createElement('div');d.innerHTML='<span></span><span class="t"><i style="width:'+(r[3]&&max?Math.max(2,r[1]/max*100):0)+'%"></i></span><span></span>';d.children[0].textContent=r[0];d.children[2].textContent=r[3]?fm.format(r[1]):'ECF confirms';bars.appendChild(d)});
+ total=Math.round(total*1000)/1000;
+ tot.textContent=total>0?('About '+fm.format(total)+' tCO₂e per year (indicative)'):'ECF confirms the figure for these actions';
+ q.hidden=false;$('rA').textContent='₹99 a year + 18% GST (₹117). Account ID, Readiness Record and My Account. Recorded, not verified.';
+ if(total>0){var s=STG[3];for(var i=0;i<4;i++)if(total<=STG[i][0]){s=STG[i];break}
+  var base=Math.max(total*s[1],s[3]===1?2500:0),pay=base*1.18;
+  st.textContent='Stage '+s[3]+' ('+s[2]+'). Year 1 fee about '+inr.format(pay)+' including 18% GST, if this were your total. The application form works out the exact figure, including pillars not counted here.';
+  $('rRenew').textContent='Year 2 renewal: ₹95 per tCO₂e per year, about '+inr.format(total*95)+' plus GST. Separate outcome-based revenue share applies only if credits are issued and sold.';mark(s[3])}
+ else{st.textContent='ECF confirms your stage after your application.';mark(0)}}
+['iSolar','iEff','iWater','iWaste','iTrees','iEv'].forEach(function(k){$(k).addEventListener('input',calc)});
+/* lookup modal: hands off to My Account via sessionStorage, never a URL */
+var dlg=$('lookupDlg');$('lookupBtn').onclick=function(){if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')};
+$('lkClose').onclick=function(){dlg.close()};
+try{var sid=localStorage.getItem('ecf_sid');if(sid)$('lkId').value=sid}catch(e){}
+$('lkForm').addEventListener('submit',function(e){e.preventDefault();var id=$('lkId').value.trim().toUpperCase(),m=$('lkMob').value.trim(),er=$('lkErr');
+ if(!/^[A-Z]{2}-\d{6}$/.test(id)){er.textContent='Enter your Submission ID, like SS-000002.';return}
+ if(m.replace(/\D/g,'').length<8){er.textContent='Enter the mobile number you applied with.';return}
+ er.textContent='';try{sessionStorage.setItem('ecf_acc',JSON.stringify({id:id,mobile:m}))}catch(x){}location.href='my-account.html'});
+$('refCopy').onclick=function(){var u='https://earthcarbonfoundation.org/',m=$('refMsg');try{navigator.clipboard.writeText(u).then(function(){m.textContent='Link copied.'},function(){prompt('Copy this link',u)})}catch(e){prompt('Copy this link',u)}};
+/* sector quick-select in the top bar and account button */
+var ns=$('navSec');Object.keys(groups).forEach(function(g){var og=document.createElement('optgroup');og.label=g;ns.appendChild(og);groups[g].querySelectorAll('option').forEach(function(o){var c=document.createElement('option');c.value=o.value;c.textContent=o.textContent;og.appendChild(c)})});
+ns.onchange=function(){if(ns.value===''){return}tab(true);sel.value=ns.value;sel.onchange();document.getElementById('templates').scrollIntoView({behavior:'smooth'});};
+$('navAcct').onclick=function(){$('lookupBtn').click()};
+/* pillar bar graph (SVG), called by the live-counts script */
+window.ecfDrawBars=function(arr){var s=$('pillarBars');if(!s||!arr||!arr.length)return;var mx=Math.max.apply(null,arr.map(function(p){return p.count}))||1;s.innerHTML='';
+ arr.forEach(function(p){var d=document.createElement('div'),l=document.createElement('span'),t=document.createElement('span'),i=document.createElement('i'),b=document.createElement('b');l.textContent=p.label;t.className='track2';i.style.width=Math.max(p.count?4:0,Math.round(p.count/mx*100))+'%';b.textContent=p.count;b.style.cssText='left:auto;right:8px;color:#fff';i.appendChild(b);t.appendChild(i);d.appendChild(l);d.appendChild(t);s.appendChild(d)});s.hidden=false};
+})();
+</script>
 <!-- Executive Desk for Key Business Groups -->
 <hr class="brk">
 <section class="kbg" id="kbg-executive-desk" aria-labelledby="kbg-h" tabindex="-1">
@@ -899,42 +947,130 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
   <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a></p>
 </section>
 
+
+<hr class="brk">
+<section id="campus-index" tabindex="-1">
+<span class="tag green">Spotlight &middot; Jul 2026 &ndash; Mar 2027</span>
+<h2 class="l">Atmanirbhar Campus Index&trade; 2027</h2>
+<p class="lead"><strong>India&rsquo;s Sustainability Benchmarking Initiative for Educational Institutions.</strong> Assessment period: July 2026 to March 2027.</p>
+<ul class="tiles">
+<li><span><strong>&#9889; Energy Self-Reliance</strong></span></li>
+<li><span><strong>&#128167; Water Self-Reliance</strong></span></li>
+<li><span><strong>&#9851;&#65039; Circular Economy</strong></span></li>
+<li><span><strong>&#127795; Biodiversity &amp; Green Campus</strong></span></li>
+<li><span><strong>&#127891; Student Participation</strong></span></li>
+<li><span><strong>&#128640; Innovation &amp; Climate Leadership</strong></span></li>
+</ul>
+<p class="small sec">Schools, colleges, universities and training institutes can start by recording their campus actions under the Green Campus sector. Assessment criteria and registration details for the Index are shared by Earth Carbon Foundation on request. The Index is a benchmarking initiative. It is not a carbon credit or a registry certificate.</p>
+<p><a class="btn start" href="sankalp-siddhi.html?tpl=school" role="button" draggable="false">Start with the Green Campus sector</a> <a href="mailto:info@earthcarbonfoundation.org?subject=Atmanirbhar%20Campus%20Index%202027">Ask about the Campus Index</a></p>
+</section>
+
+<hr class="brk">
+<h2 class="l" id="partners">Partners and delivery</h2>
+<p class="lead">Who does what, so that a ministry, a registry or a member can see where each task sits.</p>
+<div class="tier3">
+<div><h4>Programme owner</h4><ul><li>Earth Carbon Foundation, a Section 8 non-profit company (CIN: U85300GJ2019NPL106818), Ahmedabad</li><li>Runs the Earth Sarathi initiative and the Atmanirbhar Protocol</li></ul></div>
+<div><h4>Technical and execution partner</h4><ul><li>Aditi Sustainability Ltd: digital MRV, ESG advisory and global market access</li></ul></div>
+<div><h4>Registry pathways</h4><ul><li>Gold Standard</li><li>Verra</li><li>India&rsquo;s Carbon Credit Trading Scheme (CCTS)</li></ul><p class="small sec" style="margin:8px 0 0">These are routes a pool may follow. Each registry decides eligibility. ECF is not affiliated with them.</p></div>
+</div>
+<p class="small sec">Ecosystem portals: <a href="https://atmanirbharnow.org/" rel="noopener">atmanirbharnow</a>, <a href="https://100mtons.com/" rel="noopener">100mtons</a>, <a href="https://time2repay.com/" rel="noopener">Time2Repay</a>, <a href="https://registryearthcarbon.org/" rel="noopener">registryearthcarbon.org</a>.</p>
+
+<h3 class="m" id="partner-desk" style="margin-top:30px">Partner desk for ministries, states, chambers and corporates</h3>
+<div class="mgrid">
+<div class="mcard"><h3>State, municipal and constituency nodal partners</h3><p>One nodal body brings its schools, panchayats, wards or departments into a single cohort, with one dashboard of its own members.</p></div>
+<div class="mcard"><h3>Chambers of commerce and clusters</h3><p>A chamber enrols its MSMEs and exporters. Members still keep their own record and fee.</p></div>
+<div class="mcard"><h3>Corporate supply-chain and CSR anchors</h3><p>An anchor company brings its vendors or its CSR villages, and gets cohort-level reporting.</p></div>
+</div>
+<p><a class="btn" href="#kbg-executive-desk" role="button" draggable="false">Request a partner callback</a></p>
+
+<!-- Updates -->
+<hr class="brk">
+<h2 class="l" id="updates">Programme updates</h2>
+<ul class="upd">
+<li><b>December 2026</b><span>Sankalp Siddhi applications are open, with guided templates for 19 sectors.</span></li>
+<li><b>December 2026</b><span>My Account lets each member follow a dated timeline, and Live Sector Pools shows anonymous pool progress.</span></li>
+<li><b>July 2026 to March 2027</b><span>Assessment period for the Atmanirbhar Campus Index&trade; 2027.</span></li>
+</ul>
+
+<!-- Downloads band -->
+<div class="dl-band" id="downloads">
+<h3 class="m">Download the Atmanirbhar Protocol documents</h3>
+<p>The executive brief, the participation guide, the technical MRV note, the sample readiness certificate and the media kit.</p>
+<a class="btn" href="downloads/atmanirbhar-protocol-executive-brief.pdf">Executive Brief (PDF)</a><a class="btn sec2" href="downloads/participation-guide-schools-farmers-msmes.pdf">Participation Guide (PDF)</a><a class="btn sec2" href="downloads/press-media-kit.pdf">Media Kit (PDF)</a>
+<p class="small" style="margin:0"><a href="downloads/technical-mrv-cdm-ccts-mapping-note.pdf">Technical MRV note (PDF)</a> &middot; <a href="downloads/sample-atmanirbhar-readiness-certificate.pdf">Sample readiness certificate (PDF)</a></p>
+</div>
+
+<h3 class="m">Find what you need</h3>
+<div class="qlinks">
+<a href="sankalp-siddhi.html"><strong>Participants</strong><span>Start a Base Account or apply to Sankalp Siddhi.</span></a>
+<a href="my-account.html"><strong>My Account</strong><span>Follow your application with your Submission ID.</span></a>
+<a href="pools.html"><strong>Live Sector Pools</strong><span>Anonymous live totals for every pillar.</span></a>
+<a href="#partner-desk"><strong>Partners</strong><span>Ministries, states, chambers and corporates.</span></a>
+<a href="downloads/press-media-kit.pdf"><strong>Media</strong><span>Press and media kit.</span></a>
+<a href="#contact-desks"><strong>Contact</strong><span>Who to write to for what.</span></a>
+</div>
+
+
 <!-- Mission statement -->
 <hr class="brk">
 <h2 class="l">Our mission</h2>
 <p class="lead">Transform 100 Million tCO₂e of existing environmental actions into structured Earth Sarathi Accounts by 2030.</p>
-<p class="sec">Ready to organise your environmental assets? <a class="js-cta" href="sankalp-siddhi.html">Start my Sankalp Siddhi application</a>. You can record your activities for free and decide about payment later. It is your first step towards long-term environmental impact.</p>
+<p class="sec">Ready to organise your environmental assets? <a class="js-cta" href="sankalp-siddhi.html">Start my Sankalp Siddhi application</a>. You can start with the ₹99 a year Base Account and decide about Sankalp Siddhi later. It is your first step towards long-term environmental impact.</p>
 </main>
 
 <footer>
   <div class="wc">
-    <div class="cols c4">
-      <div><h2>Governance &amp; Partners</h2>
-        <p>Earth Carbon Foundation (ECF) is an independent climate initiative with cooperative hands. Track record: 1,500+ projects and 34,000+ tCO₂e.</p>
-        <p>Aditi Sustainability Ltd is ECF's Technical &amp; Execution Partner for Digital MRV, ESG Advisory and Global Market Access.</p></div>
-      <div><h2>Protocol Downloads</h2><ul class="plain">
-        <li><a href="downloads/atmanirbhar-protocol-executive-brief.pdf">Atmanirbhar Protocol Executive Brief (PDF)</a></li>
-        <li><a href="downloads/participation-guide-schools-farmers-msmes.pdf">Participation Guide: Schools, Farmers &amp; MSMEs (PDF)</a></li>
-        <li><a href="downloads/technical-mrv-cdm-ccts-mapping-note.pdf">Technical MRV &amp; CDM/CCTS Mapping Note (PDF)</a></li>
-        <li><a href="downloads/sample-atmanirbhar-readiness-certificate.pdf">Sample Atmanirbhar Readiness Certificate (PDF)</a></li></ul></div>
-      <div><h2>Ecosystem Portals</h2><ul class="plain">
-        <li><a href="https://atmanirbharnow.org/" rel="noopener">atmanirbharnow (Campaign Hub)</a></li>
-        <li><a href="https://100mtons.com/" rel="noopener">100mtons (2030 Impact Mission)</a></li>
-        <li><a href="https://earthcarbonfoundation.org/campus/" rel="noopener">Atmanirbhar Green Campus</a></li>
-        <li><a href="https://time2repay.com/" rel="noopener">Time2Repay (Climate Asset Registration)</a></li>
-        <li><a href="https://registryearthcarbon.org/" rel="noopener">registryearthcarbon.org (Digital Ledger, under integration)</a></li></ul></div>
-      <div><h2>Launch &amp; Nodal Desk</h2><ul class="plain">
-        <li>Email <a href="mailto:info@earthcarbonfoundation.org">info@earthcarbonfoundation.org</a></li>
-        <li>Telephone <a href="tel:+919824025431">+91 9824025431</a></li>
-        <li><a href="downloads/press-media-kit.pdf">Press / Media Kit (PDF)</a></li></ul>
-        <address style="font-style:normal;margin-top:10px">358, Saraswatinagar<br>Azad Society Road, Ambawadi<br>Ahmedabad 380015<br>Gujarat, India</address></div>
+    <div class="fgrid">
+      <nav aria-label="Footer: navigate"><h2>Navigate</h2><ul class="plain">
+        <li><a href="#gap">Story</a></li>
+        <li><a href="#templates">Sectors</a></li>
+        <li><a href="#progress">Impact</a></li>
+        <li><a href="#membership-tiers">Membership</a></li>
+        <li><a href="#register-panel">Register</a></li>
+        <li><a href="my-account.html" onclick="var d=document.getElementById('lookupDlg');if(d&&d.showModal){d.showModal();return false}">Account</a></li>
+        <li><a href="#kbg-executive-desk">Corporates</a></li></ul></nav>
+      <div><h2>Resources</h2><ul class="plain">
+        <li><a href="downloads/atmanirbhar-protocol-executive-brief.pdf">Brief</a></li>
+        <li><a href="downloads/participation-guide-schools-farmers-msmes.pdf">Guide</a></li>
+        <li><a href="downloads/technical-mrv-cdm-ccts-mapping-note.pdf">MRV Note</a></li>
+        <li><a href="downloads/sample-atmanirbhar-readiness-certificate.pdf">Certificate</a></li>
+        <!-- Slides: add <li><a href="YOUR-PUBLIC-GOOGLE-SLIDES-LINK" target="_blank" rel="noopener">Slides</a></li> once the deck is shared as "Anyone with the link" -->
+        <li><a href="downloads/press-media-kit.pdf">Media Kit</a></li></ul></div>
+      <div><h2>Portals</h2><ul class="plain">
+        <li><a href="https://atmanirbharnow.org/" target="_blank" rel="noopener">AtmanirbharNow</a></li>
+        <li><a href="https://100mtons.com/" target="_blank" rel="noopener">100MTons</a></li>
+        <li><a href="https://time2repay.com/" target="_blank" rel="noopener">Time2Repay</a></li>
+        <li><a href="https://registryearthcarbon.org/" target="_blank" rel="noopener">ECF Registry</a></li></ul>
+        <h3 class="s" style="margin:16px 0 6px">Top sectors</h3><ul class="plain"><li><a href="sankalp-siddhi.html?tpl=Atmanirbhar%20MSMEs">MSMEs</a></li><li><a href="sankalp-siddhi.html?tpl=Atmanirbhar%20Green%20Campus">Schools</a></li><li><a href="sankalp-siddhi.html?tpl=Atmanirbhar%20Gaushalas">Gaushalas</a></li><li><a href="sankalp-siddhi.html?tpl=Atmanirbhar%20Panchayats%20%26%20Constituencies">Panchayats</a></li></ul></div>
+      <div id="contact-desks"><h2>Connect</h2><ul class="plain">
+        <li><a href="tel:+919824025431">Call</a></li>
+        <li><a href="https://wa.me/919824025431" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:info@earthcarbonfoundation.org">Email</a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=358+Saraswatinagar+Azad+Society+Road+Ambawadi+Ahmedabad+380015" target="_blank" rel="noopener">Ahmedabad</a></li></ul>
+        <address class="small" style="font-style:normal;margin:6px 0 0">358, Saraswatinagar, Azad Society Road, Ambawadi, Ahmedabad 380015</address>
+        <!-- Social profiles: add each real URL, then remove the comment markers
+        <h3 class="s" style="margin:16px 0 6px">Follow</h3><ul class="plain">
+        <li><a href="LINKEDIN-URL" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="X-URL" target="_blank" rel="noopener">X</a></li>
+        <li><a href="INSTAGRAM-URL" target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href="ECF-FACEBOOK-URL" target="_blank" rel="noopener">ECF Facebook</a></li>
+        <li><a href="FOUNDER-FACEBOOK-URL" target="_blank" rel="noopener">Founder Facebook</a></li>
+        <li><a href="YOUTUBE-URL" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a href="WHATSAPP-CHANNEL-URL" target="_blank" rel="noopener">WhatsApp Channel</a></li></ul>
+        -->
+        <h3 class="s" style="margin:16px 0 6px">Share</h3>
+        <ul class="plain sharebar" id="shareBar">
+        <li><a id="shWa" href="https://wa.me/?text=https%3A%2F%2Fearthcarbonfoundation.org%2F" target="_blank" rel="noopener">Share WhatsApp</a></li>
+        <li><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fearthcarbonfoundation.org%2F" target="_blank" rel="noopener">Share LinkedIn</a></li>
+        <li><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fearthcarbonfoundation.org%2F" target="_blank" rel="noopener">Share X</a></li>
+        <li><a href="https://earthcarbonfoundation.org/" id="shCopy" role="button">Copy Link</a></li></ul></div>
     </div>
-    <p class="small disc"><strong>Regulatory Disclaimer:</strong> Atmanirbhar Carbon Credits and the Atmanirbhar Protocol represent an independent voluntary aggregation, readiness certification, and technical facilitation framework supporting India’s Net Zero 2070 vision. Earth Carbon Foundation operates independently to help citizens, cooperatives, MSMEs, and participating institutions unlock voluntary carbon and social co-benefits alongside national sustainability missions, and is not a statutory government regulatory authority.</p>
-    <div class="meta" id="contact-desks"><h2>Contact desks</h2>
-      <p class="small" style="margin:0 0 6px"><strong>Participation and My Account:</strong> info@earthcarbonfoundation.org, +91 98240 25431<br><strong>Large Accounts and Partner Desk:</strong> <a href="#kbg-executive-desk">request a callback</a><br><strong>Media:</strong> <a href="downloads/press-media-kit.pdf">media kit</a>, info@earthcarbonfoundation.org<br><a href="privacy.html">Privacy Notice</a></p></div>
-    <div class="meta"><p class="small" style="margin:0">© 2026 Earth Carbon Foundation | Earth Sarathi Initiative | Registered Section 8 Non-Profit Company (CIN: U85300GJ2019NPL106818) | 358, Saraswatinagar, Azad Society Road, Ambawadi, Ahmedabad 380015, Gujarat, India.</p></div>
+    <p class="small" style="margin:22px 0 0"><strong>Governance:</strong> Registered Section 8 non-profit company (CIN: U85300GJ2019NPL106818). Technical partner: Aditi Sustainability Ltd.</p>
+    <p class="small disc" style="margin-top:12px"><strong>Regulatory Disclaimer:</strong> Atmanirbhar Carbon Credits and the Atmanirbhar Protocol represent an independent voluntary aggregation, readiness certification, and technical facilitation framework supporting India’s Net Zero 2070 vision. Earth Carbon Foundation operates independently to help citizens, cooperatives, MSMEs, and participating institutions unlock voluntary carbon and social co-benefits alongside national sustainability missions, and is not a statutory government regulatory authority.</p>
+    <div class="meta"><p class="small" style="margin:0">© 2026 Earth Carbon Foundation | Earth Sarathi Initiative | CIN: U85300GJ2019NPL106818 | <a href="privacy.html">Privacy</a></p></div>
   </div>
 </footer>
+<script>(function(){var c=document.getElementById('shCopy');if(!c)return;c.addEventListener('click',function(e){e.preventDefault();var u='https://earthcarbonfoundation.org/',done=function(){c.textContent='Link copied'};try{navigator.clipboard.writeText(u).then(done,function(){prompt('Copy this link',u)})}catch(x){prompt('Copy this link',u)}})})();</script>
 
 <script>
 /* ============ CONFIG: the only values you should need to edit ============ */
@@ -1388,7 +1524,7 @@ if(rf&&"MutationObserver" in window)new MutationObserver(upd).observe(rf,{attrib
   fetch(E+'?action=public').then(function(r){return r.json()}).then(function(d){
     if(!d||!d.ok||!d.pillarActions)throw 0;
     tx.textContent=d.applications+' application(s) and '+d.actions+' low-carbon action(s) so far. An application with several pillars counts once per pillar. Counts only, not tCO\u2082e, because estimates are confirmed by ECF.';
-    bar.innerHTML=d.pillarActions.map(function(p){return '<li>'+(ic[p.label]||'')+' '+p.label+': '+p.count+'</li>'}).join('');
+    if(window.ecfDrawBars)window.ecfDrawBars(d.pillarActions);bar.innerHTML=d.pillarActions.map(function(p){return '<li>'+(ic[p.label]||'')+' '+p.label+': '+p.count+'</li>'}).join('');
   }).catch(function(){tx.textContent='Live pillar counts are not available right now.';});
 })();
 </script>
