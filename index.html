@@ -93,6 +93,14 @@ hr.brk.m{margin:20px 0}
 .pillbar{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0}.pillbar li{background:#e7f1ec;color:#005a30;border:1px solid #b7d4c4;border-radius:99px;padding:6px 14px;font-size:16px;font-weight:700}
 .badges{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}.badges span{background:#eef2f6;color:#144e81;border-radius:99px;padding:3px 10px;font-size:14px;font-weight:700}
 .nav-pill{background:#ffdd00;color:#0b0c0c!important;border-radius:99px;padding:3px 12px;font-weight:700}
+.glance{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 8px}@media(min-width:800px){.glance{grid-template-columns:repeat(6,1fr)}}
+.glance div{border:1px solid #d6d8d9;border-radius:var(--r);background:#fff;padding:14px;text-align:center}.glance b{display:block;font-size:28px;line-height:32px;color:var(--ok)}.glance span{font-size:14px;line-height:18px;color:#586166}
+.tier3{display:grid;gap:14px;margin:0 0 20px}@media(min-width:800px){.tier3{grid-template-columns:repeat(3,1fr)}}
+.tier3>div{border:1px solid #d6d8d9;border-radius:var(--r);background:#fff;padding:16px}.tier3 h4{margin:0 0 8px;font-size:17px}.tier3 ul{margin:0;padding-left:18px;font-size:16px}
+.upd{list-style:none;margin:0 0 20px;padding:0}.upd li{display:grid;gap:2px;margin:0 0 10px;padding:12px 14px;border-left:6px solid var(--ok);background:#f8f8f8;border-radius:0 var(--r-sm) var(--r-sm) 0}.upd b{font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#586166}
+.dl-band{margin:26px 0;padding:22px 20px;border-radius:var(--r);background:var(--text);color:#fff}.dl-band h3,.dl-band p{color:#fff}.dl-band a:not(.btn){color:#fff}.dl-band .btn{margin:0 12px 10px 0}
+.qlinks{display:grid;gap:12px;margin:0 0 20px}@media(min-width:700px){.qlinks{grid-template-columns:repeat(3,1fr)}}
+.qlinks a{display:block;border:1px solid #d6d8d9;border-radius:var(--r);background:#fff;padding:14px 16px;text-decoration:none;color:var(--text)}.qlinks a:hover{border-color:var(--ok)}.qlinks strong{display:block;color:var(--link);text-decoration:underline}.qlinks span{font-size:15px;line-height:20px;color:#586166}
 .mgrid{display:grid;grid-template-columns:1fr;gap:16px;margin:18px 0}
 @media(min-width:641px){.mgrid{grid-template-columns:1fr 1fr}}
 @media(min-width:900px){.mgrid{grid-template-columns:repeat(3,1fr)}}
@@ -427,7 +435,7 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <header class="hdr">
   <div class="wc">
     <a class="brand" href="#main-content">Earth Carbon Foundation<small>Earth Sarathi Initiative</small></a>
-    <nav aria-label="Main"><a href="#membership-tiers">Sankalp Siddhi</a><a class="nav-pill" href="#campus-index">Atmanirbhar Campus Index&trade; 2027</a><a href="#kbg-executive-desk">Large Accounts Desk</a><a class="js-cta" href="sankalp-siddhi.html">Start my Sankalp Siddhi application</a><a href="pools.html">Live Sector Pools</a><a href="my-account.html">My Account</a></nav>
+    <nav aria-label="Main"><a href="#ways">Take part</a><a href="#membership-tiers">Sankalp Siddhi</a><a class="nav-pill" href="#campus-index">Atmanirbhar Campus Index&trade; 2027</a><a href="#partners">Partners</a><a href="pools.html">Live Sector Pools</a><a href="my-account.html">My Account</a><a href="#kbg-executive-desk">Large Accounts Desk</a><a href="#downloads">Downloads</a></nav>
   </div>
 </header>
 
@@ -459,6 +467,28 @@ abbr[title]{text-decoration:underline dotted;text-underline-offset:3px;cursor:he
 <p class="small sec" style="margin-top:-10px">Quick and free.</p>
 <p class="trust"><strong>18,000+</strong> Green Sarathis and projects onboarded (as reported by Earth Carbon Foundation). Questions? Call <a href="tel:+919824025431">+91 98240 25431</a>.</p>
 <div class="ticker" role="group" aria-label="Actions you can add"><div aria-hidden="false">Solar<b>•</b>Energy efficiency<b>•</b>Water<b>•</b>Waste<b>•</b>Trees and biodiversity<b>•</b>Waste heat recovery<b>•</b>Electric mobility<b>•</b>Process improvements<b>•</b>Future environmental assets<b>•</b></div></div>
+
+<hr class="brk">
+<h2 class="l" id="glance">The Atmanirbhar Protocol at a glance</h2>
+<div class="glance" role="list">
+<div role="listitem"><b>5</b><span>Net-Zero pillars</span></div>
+<div role="listitem"><b>19</b><span>Atmanirbhar sectors</span></div>
+<div role="listitem"><b>4</b><span>Sankalp Siddhi stages</span></div>
+<div role="listitem"><b>8,000</b><span>tCO&#8322;e a pool needs before registry submission</span></div>
+<div role="listitem"><b>100 Mt</b><span>tCO&#8322;e target by 2030</span></div>
+<div role="listitem"><b>6</b><span>National missions aligned</span></div>
+</div>
+<p class="small sec">Programme design figures. The 100 Million tCO&#8322;e figure is a target, not an achieved total. Organisation track record is shown under &ldquo;Earth Sarathi impact&rdquo; below.</p>
+
+<hr class="brk">
+<h2 class="l" id="ways">Ways to take part</h2>
+<p class="lead">Four routes, each for a different kind of participant. All start with a free record.</p>
+<div class="mgrid">
+<div class="mcard"><h3>Citizens, schools, farmers and MSMEs</h3><p class="who">Guided route</p><p>Pick your sector from 19. The page loads the usual activities. You type the sizes.</p><p class="plus"><a href="sankalp-siddhi.html">Start a free record</a></p></div>
+<div class="mcard"><h3>Independent route</h3><p class="who">Your own activities</p><p>Enter your own activities across the five pillars when no sector fits.</p><p class="plus"><a href="sankalp-siddhi.html">Enter my own activities</a></p></div>
+<div class="mcard"><h3>Educational institutions</h3><p class="who">Atmanirbhar Campus Index&trade; 2027</p><p>Benchmark your campus between July 2026 and March 2027.</p><p class="plus"><a href="#campus-index">See the Campus Index</a></p></div>
+<div class="mcard"><h3>Ministries, states, chambers and corporates</h3><p class="who">Partner programme</p><p>Bring many members into one cohort, with one point of contact.</p><p class="plus"><a href="#partner-desk">Partner with ECF</a></p></div>
+</div>
 
 <hr class="brk">
 <h2 class="l" id="missions">Aligned with National Missions</h2>
@@ -626,6 +656,52 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
 <p class="small sec">Schools, colleges, universities and training institutes can start by recording their campus actions under the Green Campus sector. Assessment criteria and registration details for the Index are shared by Earth Carbon Foundation on request. The Index is a benchmarking initiative. It is not a carbon credit or a registry certificate.</p>
 <p><a class="btn start" href="sankalp-siddhi.html?tpl=school" role="button" draggable="false">Start with the Green Campus sector</a> <a href="mailto:info@earthcarbonfoundation.org?subject=Atmanirbhar%20Campus%20Index%202027">Ask about the Campus Index</a></p>
 </section>
+
+<!-- Partners and delivery -->
+<hr class="brk">
+<h2 class="l" id="partners">Partners and delivery</h2>
+<p class="lead">Who does what, so that a ministry, a registry or a member can see where each task sits.</p>
+<div class="tier3">
+<div><h4>Programme owner</h4><ul><li>Earth Carbon Foundation, a Section 8 non-profit company (CIN: U85300GJ2019NPL106818), Ahmedabad</li><li>Runs the Earth Sarathi initiative and the Atmanirbhar Protocol</li></ul></div>
+<div><h4>Technical and execution partner</h4><ul><li>Aditi Sustainability Ltd: digital MRV, ESG advisory and global market access</li></ul></div>
+<div><h4>Registry pathways</h4><ul><li>Gold Standard</li><li>Verra</li><li>India&rsquo;s Carbon Credit Trading Scheme (CCTS)</li></ul><p class="small sec" style="margin:8px 0 0">These are routes a pool may follow. Each registry decides eligibility. ECF is not affiliated with them.</p></div>
+</div>
+<p class="small sec">Ecosystem portals: <a href="https://atmanirbharnow.org/" rel="noopener">atmanirbharnow</a>, <a href="https://100mtons.com/" rel="noopener">100mtons</a>, <a href="https://time2repay.com/" rel="noopener">Time2Repay</a>, <a href="https://registryearthcarbon.org/" rel="noopener">registryearthcarbon.org</a>.</p>
+
+<h3 class="m" id="partner-desk" style="margin-top:30px">Partner desk for ministries, states, chambers and corporates</h3>
+<div class="mgrid">
+<div class="mcard"><h3>State, municipal and constituency nodal partners</h3><p>One nodal body brings its schools, panchayats, wards or departments into a single cohort, with one dashboard of its own members.</p></div>
+<div class="mcard"><h3>Chambers of commerce and clusters</h3><p>A chamber enrols its MSMEs and exporters. Members still keep their own record and fee.</p></div>
+<div class="mcard"><h3>Corporate supply-chain and CSR anchors</h3><p>An anchor company brings its vendors or its CSR villages, and gets cohort-level reporting.</p></div>
+</div>
+<p><a class="btn" href="#kbg-executive-desk" role="button" draggable="false">Request a partner callback</a></p>
+
+<!-- Updates -->
+<hr class="brk">
+<h2 class="l" id="updates">Programme updates</h2>
+<ul class="upd">
+<li><b>December 2026</b><span>Sankalp Siddhi applications are open, with guided templates for 19 sectors.</span></li>
+<li><b>December 2026</b><span>My Account lets each member follow a dated timeline, and Live Sector Pools shows anonymous pool progress.</span></li>
+<li><b>July 2026 to March 2027</b><span>Assessment period for the Atmanirbhar Campus Index&trade; 2027.</span></li>
+</ul>
+
+<!-- Downloads band -->
+<div class="dl-band" id="downloads">
+<h3 class="m">Download the Atmanirbhar Protocol documents</h3>
+<p>The executive brief, the participation guide, the technical MRV note, the sample readiness certificate and the media kit.</p>
+<a class="btn" href="downloads/atmanirbhar-protocol-executive-brief.pdf">Executive Brief (PDF)</a><a class="btn sec2" href="downloads/participation-guide-schools-farmers-msmes.pdf">Participation Guide (PDF)</a><a class="btn sec2" href="downloads/press-media-kit.pdf">Media Kit (PDF)</a>
+<p class="small" style="margin:0"><a href="downloads/technical-mrv-cdm-ccts-mapping-note.pdf">Technical MRV note (PDF)</a> &middot; <a href="downloads/sample-atmanirbhar-readiness-certificate.pdf">Sample readiness certificate (PDF)</a></p>
+</div>
+
+<h3 class="m">Find what you need</h3>
+<div class="qlinks">
+<a href="sankalp-siddhi.html"><strong>Participants</strong><span>Start a free record or apply to Sankalp Siddhi.</span></a>
+<a href="my-account.html"><strong>My Account</strong><span>Follow your application with your Submission ID.</span></a>
+<a href="pools.html"><strong>Live Sector Pools</strong><span>Anonymous live totals for every pillar.</span></a>
+<a href="#partner-desk"><strong>Partners</strong><span>Ministries, states, chambers and corporates.</span></a>
+<a href="downloads/press-media-kit.pdf"><strong>Media</strong><span>Press and media kit.</span></a>
+<a href="#contact-desks"><strong>Contact</strong><span>Who to write to for what.</span></a>
+</div>
 
 <!-- 5. I now know -->
 <hr class="brk">
@@ -854,6 +930,8 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
         <address style="font-style:normal;margin-top:10px">358, Saraswatinagar<br>Azad Society Road, Ambawadi<br>Ahmedabad 380015<br>Gujarat, India</address></div>
     </div>
     <p class="small disc"><strong>Regulatory Disclaimer:</strong> Atmanirbhar Carbon Credits and the Atmanirbhar Protocol represent an independent voluntary aggregation, readiness certification, and technical facilitation framework supporting India’s Net Zero 2070 vision. Earth Carbon Foundation operates independently to help citizens, cooperatives, MSMEs, and participating institutions unlock voluntary carbon and social co-benefits alongside national sustainability missions, and is not a statutory government regulatory authority.</p>
+    <div class="meta" id="contact-desks"><h2>Contact desks</h2>
+      <p class="small" style="margin:0 0 6px"><strong>Participation and My Account:</strong> info@earthcarbonfoundation.org, +91 98240 25431<br><strong>Large Accounts and Partner Desk:</strong> <a href="#kbg-executive-desk">request a callback</a><br><strong>Media:</strong> <a href="downloads/press-media-kit.pdf">media kit</a>, info@earthcarbonfoundation.org<br><a href="privacy.html">Privacy Notice</a></p></div>
     <div class="meta"><p class="small" style="margin:0">© 2026 Earth Carbon Foundation | Earth Sarathi Initiative | Registered Section 8 Non-Profit Company (CIN: U85300GJ2019NPL106818) | 358, Saraswatinagar, Azad Society Road, Ambawadi, Ahmedabad 380015, Gujarat, India.</p></div>
   </div>
 </footer>
