@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /campus/
+Disallow: /welcome-campus.html
 Disallow: /admin.html
 Disallow: /dashboard.html
 Disallow: /portfolio.html
@@ -10,26 +12,36 @@ Disallow: /thankyou.html
 
 User-agent: GPTBot
 Allow: /
+Disallow: /campus/
+Disallow: /welcome-campus.html
 Disallow: /admin.html
 Disallow: /my-account.html
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /campus/
+Disallow: /welcome-campus.html
 Disallow: /admin.html
 Disallow: /my-account.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /campus/
+Disallow: /welcome-campus.html
 Disallow: /admin.html
 Disallow: /my-account.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /campus/
+Disallow: /welcome-campus.html
 Disallow: /admin.html
 Disallow: /my-account.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /campus/
+Disallow: /welcome-campus.html
 Disallow: /admin.html
 Disallow: /my-account.html
 
