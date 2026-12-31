@@ -546,17 +546,18 @@ footer .plain a{display:inline-block;min-height:24px}
 .ddp li button{font:inherit;font-size:17px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;cursor:pointer;color:#0b0c0c}
 .ddp li button:hover,.ddp li button:focus{background:#005a30;color:#fff;outline:none}
 
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin:14px 0}
-.ip{position:relative;border:2px solid #005a30;border-radius:var(--r);padding:18px 16px 16px;background:#fff}
-.ip h4{margin:0 0 10px;font-size:19px;line-height:24px;padding-left:40px;min-height:34px}
-.ipn{position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:#005a30;color:#fff;font-weight:800;text-align:center;line-height:30px}
-.il{margin:8px 0 3px;font-size:15px;line-height:19px;color:#383f43}
-.bt{position:relative;background:#e5e6e7;border-radius:8px;height:26px}.bt i{position:absolute;left:0;top:0;bottom:0;background:#d4351c;border-radius:8px}.bt:first-of-type i{background:#005a30}
-.bt b{position:absolute;right:8px;top:2px;font-size:14px;line-height:22px;color:#0b0c0c}
-.in{margin:12px 0 0;font-size:14px;line-height:19px;color:#586166}
-.il2{margin:0;padding-left:18px;font-size:16px;line-height:22px}.il2 li{margin:0 0 8px}
-.stat{margin:0 0 10px;padding:10px 12px;background:#f3f2f1;border-radius:8px}.stat b{display:block;font-size:24px;line-height:28px;color:#d4351c}.stat span{font-size:15px;line-height:20px}
+.flow{display:flex;align-items:stretch;gap:6px;margin:14px 0;flex-wrap:wrap}
+.fb{flex:1 1 120px;background:#005a30;color:#fff;border-radius:10px;padding:12px 10px;text-align:center;font-weight:700;font-size:16px;line-height:20px;display:flex;flex-direction:column;justify-content:center}
+.fb small{font-weight:400;font-size:13px;opacity:.9}.fb.end{background:#0b0c0c}
+.fa{flex:0 0 96px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:13px;line-height:16px;color:#383f43}
+.fa b{font-size:26px;line-height:28px;color:#005a30}.fa.bad b{color:#d4351c}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:14px 0}
+.pc{border:2px solid #d4351c;border-radius:var(--r);padding:14px 16px;background:#fff8f7}
+.pn{display:inline-block;background:#d4351c;color:#fff;font-weight:700;font-size:13px;border-radius:20px;padding:2px 10px}
+.circ{width:100%;max-width:420px;height:auto;display:block;margin:8px auto 0}.pn+p{margin-top:8px}.big{font-size:56px;line-height:60px;font-weight:800;color:#d4351c;margin:6px 0}
+.pc p{margin:0;font-size:16px;line-height:22px}
 .ibot{padding:14px 16px;background:#e7f1ec;border-left:6px solid #005a30;border-radius:8px;margin:14px 0}
+@media(max-width:700px){.flow{flex-direction:column}.fa{flex:0 0 auto;flex-direction:row;gap:8px}.fa b::after{content:" \2193"}}
 </style>
 </head>
 <body>
@@ -590,22 +591,53 @@ footer .plain a{display:inline-block;min-height:24px}
 <figure class="donut" role="img" aria-label="Estimated 92% of low-carbon actions in India go unaccounted; 8% are accounted"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#e5e6e7" stroke-width="6"/><circle cx="21" cy="21" r="15.9155" fill="none" stroke="#d4351c" stroke-width="6" stroke-dasharray="92 8" transform="rotate(-90 21 21)"/><text x="21" y="22.5" text-anchor="middle" font-size="8" font-weight="700" fill="#0b0c0c">92%</text></svg><figcaption style="margin:0;font-size:16px;line-height:22px;color:#383f43">of low-carbon actions across India go unaccounted, as estimated by Earth Carbon Foundation.</figcaption></figure>
 <p class="lead">Scattered solar, EV fleets, biogas, water, waste and efficiency projects are usually too small to be counted on their own. Each one needs its own baseline, audit and registry paperwork, so most never reach a registry.</p>
 <ul class="chips bad" aria-label="Problem"><li>No standardised baseline</li><li>No carbon revenue</li><li>No link to national Net Zero targets</li></ul>
-<h3 class="m" id="gapwhy" style="margin-top:34px">Why the gap keeps growing</h3>
-<div class="info">
-<article class="ip"><span class="ipn">1</span><h4>Too few credits are retired</h4>
-<div class="ib"><p class="il">Carbon removal needed a year by 2050 (IPCC range 6 to 10 Gt)</p><div class="bt"><i style="width:100%"></i><b>10 Gt</b></div>
-<p class="il">All voluntary credits retired in 2025</p><div class="bt"><i style="width:1.7%;min-width:4px"></i><b>about 0.17 Gt</b></div>
-<p class="il">Of those, carbon removal credits (about 5%)</p><div class="bt"><i style="width:.08%;min-width:3px"></i><b>about 0.008 Gt</b></div></div>
-<p class="in">So all credits retired are under 2% of 10 Gt, and removal credits are under 1%. The two numbers measure different things, so read this as scale, not a like-for-like ratio.</p></article>
-<article class="ip"><span class="ipn">2</span><h4>COPs often end without a firm target</h4>
-<ul class="il2"><li><b>Consensus rule.</b> Decisions are taken by consensus among nearly 200 countries, so a few objections can stall a text.</li><li><b>Hard trade-offs.</b> Fossil fuels and climate finance are the points where countries differ most.</li><li><b>Latest outcome.</b> COP31 (Antalya, November 2026) closed without a final agreement, the first time in 17 years.</li></ul></article>
-<article class="ip"><span class="ipn">3</span><h4>The challenge grows every year</h4>
-<div class="stat"><b>43.3 Gt</b><span>total CO₂ projected for 2026, a record, up from 42.8 Gt in 2025</span></div>
-<div class="stat"><b>about 428 ppm</b><span>CO₂ in the air in 2026, around 54% above pre-industrial levels</span></div>
-<div class="stat"><b>under 4 years</b><span>left in the 1.5°C carbon budget (150 Gt) at today's emissions</span></div></article>
+<h3 class="m" id="gapwhy" style="margin-top:34px">Two gaps, one widening problem</h3>
+<div class="flow" role="img" aria-label="Carbon actions lose 92 percent before they are recorded, and recorded credits retire at under 2 percent of the 10 gigatonne yearly need">
+<div class="fb">Low-carbon actions<small>solar, EV, water, waste</small></div>
+<div class="fa bad"><b>92%</b>never recorded</div>
+<div class="fb">Recorded actions</div>
+<div class="fa"><b>&rarr;</b>structured</div>
+<div class="fb">Carbon instruments</div>
+<div class="fa bad"><b>&lt;2%</b>retired</div>
+<div class="fb end">10 Gt a year needed</div>
 </div>
-<p class="ibot"><strong>Where ECF fits:</strong> small actions are too small to be counted alone. Pooled, structured and audited together, they can become part of the solution. ECF facilitates and guarantees no issuance or income.</p>
-<p class="small sec">Sources, as of December 2026: Sylvera, State of Carbon Credits 2025 (retirements). Carbon Direct (IPCC removal range, removal share of retirements). Atlantic Council and Carbon Brief (COP decision-making, COP31). Global Carbon Budget 2026 via Carbon Brief and CSIRO (emissions, CO₂ level, remaining budget).</p>
+<div class="two">
+<div class="pc"><span class="pn">Problem 1</span>
+<p><strong>Actions are not accounted.</strong> Unrecorded actions give no baseline, so national targets get little support.</p>
+<svg class="circ" viewBox="0 0 340 300" role="img" aria-label="Circle chart: 92 percent of low-carbon actions in India are not recorded; about 8 percent are">
+<circle cx="130" cy="150" r="125" fill="#f1c4bd"/>
+<text x="130" y="62" text-anchor="middle" font-size="13" fill="#5c1209">Low-carbon actions across India</text>
+<text x="130" y="80" text-anchor="middle" font-size="13" fill="#5c1209">that go unaccounted</text>
+<text x="130" y="122" text-anchor="middle" font-size="40" font-weight="800" fill="#d4351c">92%</text>
+<circle cx="130" cy="239.6" r="35.4" fill="#005a30"/>
+<line x1="165" y1="235" x2="212" y2="226" stroke="#005a30" stroke-width="1.5"/>
+<rect x="212" y="190" width="124" height="62" rx="4" fill="#fff" stroke="#e5e6e7"/>
+<text x="220" y="208" font-size="12" fill="#17300f">Recorded, about</text>
+<text x="220" y="234" font-size="26" font-weight="800" fill="#005a30">8%</text>
+<text x="220" y="247" font-size="11" fill="#383f43">as estimated by ECF</text>
+</svg></div>
+<div class="pc"><span class="pn">Problem 2</span>
+<p><strong>Instruments are not retired.</strong> Counted credits are rarely retired against the 10 Gt yearly need.</p>
+<svg class="circ" viewBox="0 0 340 300" role="img" aria-label="Circle chart: 10 gigatonnes needed each year by 2050; about 0.17 gigatonnes of credits retired in 2025, which is 1.7 percent; removal credits about 0.08 percent">
+<circle cx="130" cy="150" r="125" fill="#b9c9ae"/>
+<text x="130" y="62" text-anchor="middle" font-size="13" fill="#17300f">CO&#8322; to be removed</text>
+<text x="130" y="80" text-anchor="middle" font-size="13" fill="#17300f">every year by 2050</text>
+<text x="130" y="116" text-anchor="middle" font-size="30" font-weight="800" fill="#17300f">10 Gigatons</text>
+<circle cx="130" cy="258.7" r="16.3" fill="#d4351c"/>
+<circle cx="168" cy="261" r="3.5" fill="#17300f"/>
+<line x1="146" y1="252" x2="212" y2="226" stroke="#d4351c" stroke-width="1.5"/>
+<line x1="171" y1="263" x2="212" y2="284" stroke="#17300f" stroke-width="1.5"/>
+<rect x="212" y="190" width="124" height="62" rx="4" fill="#fff" stroke="#e5e6e7"/>
+<text x="220" y="208" font-size="12" fill="#17300f">Retired in 2025</text>
+<text x="220" y="234" font-size="26" font-weight="800" fill="#d4351c">1.7%</text>
+<text x="220" y="247" font-size="11" fill="#383f43">about 0.17 Gt</text>
+<rect x="212" y="264" width="124" height="32" rx="4" fill="#fff" stroke="#e5e6e7"/>
+<text x="220" y="277" font-size="11" fill="#17300f">Removal credits only</text>
+<text x="220" y="291" font-size="13" font-weight="800" fill="#17300f">0.08%</text>
+</svg></div>
+</div>
+<p class="ibot"><strong>The gap widens at both ends:</strong> what is not recorded cannot be counted, and what is counted is rarely retired. Emissions meanwhile hit a record 43.3 Gt in 2026, and COP talks run on consensus, so targets stay weak. ECF pools small actions so they can be structured together; it guarantees no issuance or income.</p>
+<p class="small sec">Sources, as of December 2026: Sylvera 2025 (retirements, 168 Mt). Carbon Direct and IPCC (removal need of 6 to 10 Gt a year; removal credits alone are under 1%). Global Carbon Budget 2026. Atlantic Council (COP31). 10 Gt is the removal need, so read the ratio as scale.</p>
 
 <hr class="brk">
 <span class="chno"><b>2</b> Solution</span>
