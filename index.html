@@ -533,6 +533,18 @@ footer .plain a{display:inline-block;min-height:24px}
 .chno{display:inline-flex;align-items:center;gap:12px;margin:0 0 12px;padding:6px 18px 6px 6px;border-radius:999px;background:#e7f1ec;border:2px solid #005a30;font-size:22px;line-height:28px;font-weight:800;letter-spacing:.01em;text-transform:none;color:#005a30}
 .chno b{display:inline-block;min-width:36px;height:36px;line-height:36px;border-radius:50%;background:#005a30;color:#fff;text-align:center;font-size:20px}
 @media(max-width:800px){.hdr nav.nav2{justify-content:flex-start}.hdr nav.nav2 a,.hdr .hbtn2{font-size:17px;padding:8px 14px}.chno{font-size:19px}}
+
+.hdr .ddb{font:inherit;font-size:18px;font-weight:800;line-height:24px;padding:9px 18px;border-radius:999px;border:0;background:#ffdd00;color:#0b0c0c;cursor:pointer}
+.hdr .ddb:hover,.hdr .ddb[aria-expanded=true]{background:#fff}
+.hdr .ddb:focus{outline:3px solid #fff;outline-offset:2px}
+.ddp{position:fixed;z-index:60;background:#fff;color:#0b0c0c;border:3px solid #005a30;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:16px 18px;overflow:auto}
+.ddp[hidden]{display:none}
+.ddp .ddq{margin:0 0 12px;padding:10px 12px;background:#e7f1ec;border-radius:8px;font-size:17px;line-height:23px}
+.ddp .ddg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px 18px}
+.ddp h3{margin:0 0 4px;font-size:16px;line-height:20px;color:#005a30;text-transform:uppercase;letter-spacing:.05em}
+.ddp ul{list-style:none;margin:0;padding:0}
+.ddp li button{font:inherit;font-size:17px;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:7px 8px;cursor:pointer;color:#0b0c0c}
+.ddp li button:hover,.ddp li button:focus{background:#005a30;color:#fff;outline:none}
 </style>
 </head>
 <body>
@@ -545,10 +557,11 @@ footer .plain a{display:inline-block;min-height:24px}
 <header class="hdr">
   <div class="w12 hrow">
     <nav class="nav2" aria-label="Main">
-      <a href="#gap">Problem We Face</a><a href="#pool">Solution</a><a href="#templates">Sectors We Focus</a><a href="#progress">Our Impact</a><a href="#pipeline">Process</a><a href="#membership-tiers">Membership</a><button type="button" class="hbtn2" id="navAcct">Log In</button><a href="my-account.html">My Account</a>
+      <a href="#gap">Problem We Face</a><a href="#pool">Solution</a><button type="button" class="ddb" id="secMenuBtn" aria-expanded="false" aria-controls="secMenu">Sectors We Focus <span aria-hidden="true">&#9662;</span></button><a href="#progress">Our Impact</a><a href="#pipeline">Process</a><a href="#membership-tiers">Membership</a><button type="button" class="hbtn2" id="navAcct">Log In</button><a href="my-account.html">My Account</a>
     </nav>
   </div>
 </header>
+<div class="ddp" id="secMenu" role="region" aria-label="Sectors we focus on" hidden></div>
 
 <section class="intro" aria-label="What we do"><div class="w12">
 <h2>Turn every single ton of emission reduction into structured carbon assets</h2>
@@ -610,7 +623,7 @@ footer .plain a{display:inline-block;min-height:24px}
 <hr class="brk">
 <span class="chno"><b>3</b> Sectors We Focus</span>
 <h2 class="l" id="templates">Find your route: pick a sector, or enter your own actions</h2>
-<p class="lead">Guided route: pick one of 19 sectors and see which actions it loads. Independent route: enter your own sizes and see an indicative figure and your fee stage. Either way, you see your stage and fee in the application form before you submit.</p>
+<p class="lead">As raindrops make an ocean, every action adds up. Guided route: pick one of 19 sectors and see which actions it loads. Independent route: enter your own sizes and see an indicative figure and your fee stage. Either way, you see your stage and fee in the application form before you submit.</p>
 <div class="calc">
 <div class="tabs" role="tablist" aria-label="Choose a route">
 <button type="button" role="tab" id="tabG" aria-selected="true" aria-controls="panG">Guided route: by sector</button>
@@ -958,6 +971,23 @@ $('lkForm').addEventListener('submit',function(e){e.preventDefault();var id=$('l
  er.textContent='';try{sessionStorage.setItem('ecf_acc',JSON.stringify({id:id,mobile:m}))}catch(x){}location.href='my-account.html'});
 $('refCopy').onclick=function(){var u='https://earthcarbonfoundation.org/',m=$('refMsg');try{navigator.clipboard.writeText(u).then(function(){m.textContent='Link copied.'},function(){prompt('Copy this link',u)})}catch(e){prompt('Copy this link',u)}};
 /* log in opens the lookup popup */
+
+/* Sectors We Focus: dropdown under the nav item */
+var mb=$('secMenuBtn'),mp=$('secMenu');
+(function(){
+ var q=document.createElement('p');q.className='ddq';q.textContent='As raindrops make an ocean, every action adds up. ECF works on every molecule of carbon in the environment, one sector at a time.';mp.appendChild(q);
+ var g=document.createElement('div');g.className='ddg';
+ Object.keys(groups).forEach(function(name){var box=document.createElement('div'),h3=document.createElement('h3'),ul=document.createElement('ul');h3.textContent=name;box.appendChild(h3);
+  groups[name].querySelectorAll('option').forEach(function(o){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=o.textContent;b.onclick=function(){tab(true);sel.value=o.value;sel.onchange();close();document.getElementById('templates').scrollIntoView({behavior:'smooth'})};li.appendChild(b);ul.appendChild(li)});
+  box.appendChild(ul);g.appendChild(box)});
+ mp.appendChild(g);
+})();
+function place(){var r=mb.getBoundingClientRect(),w=Math.min(860,innerWidth-16),l=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8)),t=r.bottom+8;mp.style.width=w+'px';mp.style.left=l+'px';mp.style.top=t+'px';mp.style.maxHeight=(innerHeight-t-12)+'px'}
+function close(){mp.hidden=true;mb.setAttribute('aria-expanded','false')}
+mb.onclick=function(e){e.stopPropagation();if(mp.hidden){place();mp.hidden=false;mb.setAttribute('aria-expanded','true')}else close()};
+document.addEventListener('click',function(e){if(!mp.hidden&&!mp.contains(e.target)&&e.target!==mb)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!mp.hidden){close();mb.focus()}});
+window.addEventListener('resize',function(){if(!mp.hidden)place()});window.addEventListener('scroll',function(){if(!mp.hidden)place()},{passive:true});
 $('navAcct').onclick=function(){$('lookupBtn').click()};
 /* pillar bar graph (SVG), called by the live-counts script */
 window.ecfDrawBars=function(arr){var s=$('pillarBars');if(!s||!arr||!arr.length)return;var mx=Math.max.apply(null,arr.map(function(p){return p.count}))||1;s.innerHTML='';
