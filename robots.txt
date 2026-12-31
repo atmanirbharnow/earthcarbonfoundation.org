@@ -5,20 +5,32 @@ Disallow: /dashboard.html
 Disallow: /portfolio.html
 Disallow: /my-account.html
 Disallow: /partner-login.html
+Disallow: /thank-you.html
+Disallow: /thankyou.html
 
 User-agent: GPTBot
 Allow: /
+Disallow: /admin.html
+Disallow: /my-account.html
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /admin.html
+Disallow: /my-account.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /admin.html
+Disallow: /my-account.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /admin.html
+Disallow: /my-account.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /admin.html
+Disallow: /my-account.html
 
 Sitemap: https://earthcarbonfoundation.org/sitemap.xml
