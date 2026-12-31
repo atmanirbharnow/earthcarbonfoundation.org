@@ -558,6 +558,7 @@ footer .plain a{display:inline-block;min-height:24px}
 .pc p{margin:0;font-size:16px;line-height:22px}
 .ibot{padding:14px 16px;background:#e7f1ec;border-left:6px solid #005a30;border-radius:8px;margin:14px 0}
 @media(max-width:700px){.flow{flex-direction:column}.fa{flex:0 0 auto;flex-direction:row;gap:8px}.fa b::after{content:" \2193"}}
+.mmap{display:block;width:100%;max-width:760px;height:auto;margin:12px auto}.mm-m{display:none}@media(max-width:700px){.mmap{display:none}.mm-m{display:block}}
 .oa{display:grid;grid-template-columns:1.1fr 30px .8fr 30px 1.5fr;gap:8px;align-items:center;margin:14px 0}
 .oc{border-radius:var(--r);padding:14px}.oc h4{margin:0 0 8px;font-size:18px}
 .oc1{background:#e7f1ec;border:2px solid #005a30}.oc1 ul{margin:0;padding-left:18px;font-size:15px;line-height:21px}
@@ -642,9 +643,20 @@ footer .plain a{display:inline-block;min-height:24px}
 
 <hr class="brk">
 <span class="chno"><b>2</b> Solution</span>
-<h2 class="l" id="pool">One pool, multiple Net-Zero solutions</h2>
+<h2 class="l" id="pool">Single action, multiple solutions</h2>
 <p class="lead">Every action you record joins the 100 Million tCO₂e pool, under one of five Net-Zero pillars. Actions of the same kind and region are grouped, so eligibility is checked once for the group and audit costs are shared by capacity.</p>
-<div class="mm" role="group" aria-label="One pool with five Net-Zero pillars">
+<svg class="mmap" viewBox="0 0 760 430" role="img" aria-label="Mind map: five pillars, Energy, Water, Waste, Nature and Transport, each with an arrow pointing to the central target of 100 Million tCO2e by 2030" font-family="Arial,sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#005a30"/></marker></defs>
+<g stroke="#005a30" stroke-width="3" fill="none" marker-end="url(#ar)">
+<path d="M380 82 L380 132"/><path d="M215 122 L318 170"/><path d="M545 122 L442 170"/><path d="M250 330 L330 262"/><path d="M510 330 L430 262"/></g>
+<g fill="#fff" stroke="#005a30" stroke-width="2.5">
+<rect x="270" y="14" width="220" height="68" rx="14"/><rect x="20" y="62" width="220" height="68" rx="14"/><rect x="520" y="62" width="220" height="68" rx="14"/><rect x="60" y="330" width="220" height="68" rx="14"/><rect x="480" y="330" width="220" height="68" rx="14"/></g>
+<g text-anchor="middle" fill="#0b0c0c"><g font-size="17" font-weight="700"><text x="380" y="40">&#9889; Energy (Urja)</text><text x="130" y="88">&#128167; Water (Jal)</text><text x="630" y="88">&#9851; Waste (Swachh)</text><text x="170" y="356">&#127795; Nature (Prakriti)</text><text x="590" y="356">&#128656; Transport (Gati)</text></g>
+<g font-size="12.5" fill="#383f43"><text x="380" y="60">solar, efficiency, biogas, cooking</text><text x="130" y="108">rainwater, recharge, reuse</text><text x="630" y="108">biogas, composting, zero-landfill</text><text x="170" y="376">trees, agroforestry, soil, wetlands</text><text x="590" y="376">EV fleets, solar charging, shore power</text></g></g>
+<circle cx="380" cy="215" r="82" fill="#005a30" stroke="#ffdd00" stroke-width="5"/>
+<g text-anchor="middle" fill="#fff"><text x="380" y="180" font-size="13" font-weight="700" fill="#ffdd00">TARGET</text><text x="380" y="212" font-size="26" font-weight="800">100 Million</text><text x="380" y="236" font-size="16" font-weight="700">tCO&#8322;e</text><text x="380" y="256" font-size="14">by 2030</text></g>
+</svg>
+<div class="mm mm-m" role="group" aria-label="One pool with five Net-Zero pillars">
 <div class="mm-hub">One pool<small>100 Million tCO₂e by 2030</small></div><div class="mm-stem"></div>
 <ul class="mm-row">
 <li class="mm-node"><span class="ic">&#9889;</span><b>Energy (Urja)</b><span class="s">Net-Zero Energy: solar, efficiency, waste heat, biogas, clean cooking</span></li>
@@ -820,7 +832,7 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
 <thead><tr><th scope="col">What matters</th><th scope="col">Traditional consultants</th><th scope="col">DIY / independent filing</th><th scope="col" class="ecf">Earth Carbon Foundation</th></tr></thead>
 <tbody>
 <tr><th scope="row">Aggregation</th><td>Usually one project at a time</td><td>A single standalone project</td><td class="ecf">Pooled and bundled (PoA). A sector cohort goes to the registry at 8,000 tCO₂e of paid applications.</td></tr>
-<tr><th scope="row">Minimum size</th><td>Often a high volume minimum</td><td>Audit costs make small actions uneconomic</td><td class="ecf">Any size can record. Pooled applications carry a ₹2,500 minimum fee.</td></tr>
+<tr><th scope="row">Minimum size</th><td>Often a high volume minimum</td><td>Audit costs make small actions uneconomic</td><td class="ecf">Any size can record. Pooled applications are priced by stage.</td></tr>
 <tr><th scope="row">Sector scope</th><td>Often one sector</td><td>Whatever you file yourself</td><td class="ecf">Five pillars (Energy, Water, Waste, Nature-based, Transport) across 19 sectors</td></tr>
 <tr><th scope="row">Process</th><td>Manual paperwork, often slow</td><td>Manual paperwork, often slow</td><td class="ecf">Structured digital intake, dMRV and one audit shared across the pool</td></tr>
 <tr><th scope="row">Cost</th><td>Often an upfront retainer</td><td>Your own time plus separate audit costs</td><td class="ecf">₹99 a year Base Account, or a pooled stage fee of ₹245 to ₹350 per tCO₂e, plus a separate outcome-based revenue share if credits are issued and sold</td></tr>
@@ -933,18 +945,18 @@ function updateRegistryStepper(n){n=Number(n)||0;var li=document.querySelectorAl
 <div class="inset blue"><p class="small"><strong>Five pillars, one application.</strong> Energy (Urja), Water (Jal), Waste (Swachh), Nature-based (Prakriti) and Transport (Gati) are added into one total. Each pillar is still tracked separately for Gold Standard and Verra bundling.</p></div>
 <p class="small sec" id="matchNote" hidden></p>
 <div class="mc-cards" id="stageCards">
-<article class="mc-card" data-stage="0"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Base</p><h3 class="m">Basic Membership <span>(up to 25 tCO₂e)</span></h3>
-<p class="mc-fl">Fee per year</p><ul class="mc-fee"><li><span>₹99 + 18% GST</span><strong>₹117</strong></li></ul><dl class="mc-dl"><div><dt>Includes</dt><dd>Account ID, five-pillar action log, printable Readiness Record and My Account dashboard.</dd></div><div><dt>Result</dt><dd>Recorded, not verified.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Join Basic Membership</a><p class="small" style="margin:8px 0 0"><a href="what-you-get.html">See what you get</a></p></article>
+<article class="mc-card" data-stage="0"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Base</p><h3 class="m">Basic Membership <span>(up to 5 MW)</span></h3>
+<p class="mc-fl">Fee per year</p><ul class="mc-fee"><li><span>₹99 + 18% GST</span><strong>₹117</strong></li></ul><dl class="mc-dl"><div><dt>Capacity</dt><dd>Up to 5 MW combined across the five pillars: Energy, Water, Waste, Nature and Transport.</dd></div><div><dt>Includes</dt><dd>Account ID, five-pillar action log, printable Readiness Record and My Account dashboard.</dd></div><div><dt>Result</dt><dd>Recorded, not verified.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Join Basic Membership</a><p class="small" style="margin:8px 0 0"><a href="what-you-get.html">See what you get</a></p></article>
 <article class="mc-card" data-stage="1"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Stage 1</p><h3 class="m">Samuh <span>(Microscale)</span></h3>
-<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>26 to 10,000 tCO₂e</span><strong>₹350</strong></li><li><span>Minimum per application</span><strong>₹2,500</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Pooled cohort. Your sector's cohort goes to the registry when paid applications reach 8,000 tCO₂e.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply for Samuh Membership</a></article>
+<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>5 to 15 MW across five pillars (about 5,001 to 15,000 tCO₂e)</span><strong>₹350</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Pooled cohort. Your sector's cohort goes to the registry when paid applications reach 8,000 tCO₂e.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply for Samuh Membership</a></article>
 <article class="mc-card" data-stage="2"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Stage 2</p><h3 class="m">Vikas <span>(Small-scale, lower)</span></h3>
-<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>10,001 to 25,000 tCO₂e</span><strong>₹310</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Dedicated VPA or standalone listing, prepared with you after payment.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply for Vikas Membership</a></article>
+<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>15 to 25 MW across five pillars (about 15,001 to 25,000 tCO₂e)</span><strong>₹310</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Dedicated VPA or standalone listing, prepared with you after payment.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply for Vikas Membership</a></article>
 <article class="mc-card" data-stage="3"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Stage 3</p><h3 class="m">Pragati <span>(Small-scale, upper)</span></h3>
-<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>25,001 to 50,000 tCO₂e</span><strong>₹275</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Standalone project or multi-site programme of activities.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply for Pragati Membership</a></article>
+<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>25 to 50 MW across five pillars (about 25,001 to 50,000 tCO₂e)</span><strong>₹275</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Standalone project or multi-site programme of activities.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply for Pragati Membership</a></article>
 <article class="mc-card" data-stage="4"><span class="mc-badge">Matches your estimate</span><p class="mc-k">Stage 4</p><h3 class="m">Brihat <span>(Large-scale)</span></h3>
-<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>Above 50,000 tCO₂e</span><strong>₹245</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Standalone Gold Standard or Verra project, prepared with you.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply for Brihat Membership</a></article>
+<p class="mc-fl">Fee per tCO₂e per year (+ 18% GST)</p><ul class="mc-fee"><li><span>50 MW and more across five pillars (above 50,000 tCO₂e)</span><strong>₹245</strong></li></ul><dl class="mc-dl"><div><dt>How it works</dt><dd>Standalone Gold Standard or Verra project, prepared with you.</dd></div></dl><a class="btn" href="sankalp-siddhi.html" role="button" draggable="false">Apply for Brihat Membership</a></article>
 </div>
-<p class="small sec">The stage follows your total combined tCO₂e per year, and that stage's rate applies to the whole amount. Payment is confirmed by ECF after your application. Nothing is charged on this page.</p>
+<p class="small sec">The stage follows your total combined capacity across the five pillars, shown here in MW with its tCO₂e equivalent (1 MW is about 1,000 tCO₂e a year, rounded from the 1.0125 solar factor), and that stage's rate applies to the whole amount. Payment is confirmed by ECF after your application. Nothing is charged on this page.</p>
 <div class="inset blue"><h4 class="s" style="margin-bottom:8px">Your whole picture</h4>
 <ol style="margin:0 0 8px"><li><strong>Year 1 fee</strong>, shown above plus 18% GST, paid when you apply. It covers documents, dMRV set-up, the audit and first issuance.</li>
 <li><strong>Renewal from year 2</strong>, ₹95 per tCO₂e per year plus GST. You can pay it, or ask for it to be deducted from your credit sale proceeds.</li>
@@ -1007,7 +1019,7 @@ sel.onchange=function(){var s=SECT[sel.value],c=$('secCard');if(!s){c.hidden=tru
  $('secNat').textContent=s.n.join(', ');$('secNatP').hidden=!s.n.length;$('secFut').hidden=!s.f;
  $('secGo').href='sankalp-siddhi.html?tpl='+encodeURIComponent(s.v);$('launchGo').href=$('secGo').href};
 /* independent calculator: sourced factors only */
-var F={iSolar:1.0125,iEff:0.000675,iTrees:0.01},STG=[[10000,350,'Samuh',1],[25000,310,'Vikas',2],[50000,275,'Pragati',3],[Infinity,245,'Brihat',4]];
+var F={iSolar:1.0125,iEff:0.000675,iTrees:0.01},STG=[[15000,350,'Samuh',1],[25000,310,'Vikas',2],[50000,275,'Pragati',3],[Infinity,245,'Brihat',4]];
 var fm=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}),inr=new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0});
 function val(id){var v=String($(id).value||'').replace(/[,\s]/g,'');return /^\d+(\.\d+)?$/.test(v)?Number(v):(v===''?0:NaN)}
 function mark(n){var cs=document.querySelectorAll('#stageCards .mc-card'),note=$('matchNote');for(var i=0;i<cs.length;i++)cs[i].classList.toggle('pop',n>=0&&Number(cs[i].getAttribute('data-stage'))===n);
@@ -1022,9 +1034,9 @@ function calc(){var ids=['iSolar','iEff','iWater','iWaste','iTrees','iEv'],bad=f
  total=Math.round(total*1000)/1000;
  tot.textContent=total>0?('About '+fm.format(total)+' tCO₂e per year (indicative)'):'ECF confirms the figure for these actions';
  q.hidden=false;$('rA').textContent='₹99 a year + 18% GST (₹117). Account ID, Readiness Record and My Account. Recorded, not verified.';
- if(total>0&&total<=25){st.textContent='Within the Base Account capacity of up to 25 tCO₂e. Sankalp Siddhi pooling starts above 25 tCO₂e (Stage 1, Samuh).';mark(0)}
+ if(total>0&&total<=5000){st.textContent='Within the Basic Membership capacity of up to 5 MW (about 5,000 tCO₂e). Sankalp Siddhi starts above that (Stage 1, Samuh).';mark(0)}
  else if(total>0){var s=STG[3];for(var i=0;i<4;i++)if(total<=STG[i][0]){s=STG[i];break}
-  var base=Math.max(total*s[1],s[3]===1?2500:0),pay=base*1.18;
+  var base=total*s[1],pay=base*1.18;
   st.textContent='Stage '+s[3]+' ('+s[2]+'). Year 1 fee about '+inr.format(pay)+' including 18% GST, if this were your total. The application form works out the exact figure, including pillars not counted here.';
   $('rRenew').textContent='Year 2 renewal: ₹95 per tCO₂e per year, about '+inr.format(total*95)+' plus GST. Separate outcome-based revenue share applies only if credits are issued and sold.';mark(s[3])}
  else{st.textContent='ECF confirms your stage after your application.';mark(-1)}}
