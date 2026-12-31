@@ -584,6 +584,13 @@ footer .plain a{display:inline-block;min-height:24px}
 .rgrid li span{font-size:24px;line-height:28px}.rgrid small{font-weight:400;font-size:13px;color:#586166}
 .rgrid .rq{background:#fffbe0;border-color:#b58900}.rgrid .rq a{display:inline-block;align-self:flex-start;background:#ffdd00;color:#0b0c0c;border-radius:10px;padding:1px 10px;font-size:14px;text-decoration:none}
 @media(max-width:900px){.rgrid{grid-template-columns:repeat(2,1fr)}}
+.rtab{width:100%;border-collapse:collapse;margin:10px 0;font-size:17px;line-height:22px}
+.rtab th{background:#005a30;color:#fff;text-align:left;padding:10px 14px;font-size:18px}
+.rtab td{border:1px solid #b1b4b6;padding:10px 14px;font-weight:700}
+.rtab td.rl{width:34%;text-align:center;background:#e7f1ec;vertical-align:middle}
+.rhub2{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:20px;line-height:24px}.rhub2 b{width:92px;height:92px;border-radius:50%;background:#005a30;color:#ffdd00;font-size:52px;line-height:92px}.rhub2 small{font-weight:400;font-size:13px;line-height:17px;color:#383f43}
+.rtab .rq td{background:#fffbe0}.rtab .rq a{display:inline-block;margin-left:8px;background:#ffdd00;color:#0b0c0c;border-radius:10px;padding:1px 10px;font-size:14px;text-decoration:none}
+@media(max-width:560px){.rtab td.rl{width:38%}.rtab td,.rtab th{padding:8px 10px;font-size:15px}.rhub2{font-size:16px}.rhub2 b{width:64px;height:64px;font-size:36px;line-height:64px}}
 </style>
 </head>
 <body>
@@ -659,20 +666,9 @@ footer .plain a{display:inline-block;min-height:24px}
 <hr class="brk">
 <span class="chno"><b>2</b> Solution</span>
 <h2 class="l" id="pool">Single action, multiple solutions</h2>
-<h3 class="m" id="recognition">Single action, multiple recognition</h3>
-<div class="rec">
-<div class="rhub"><b>1</b> single action</div>
-<ul class="rgrid">
-<li><span>&#128099;</span>Carbon footprint reporting</li>
-<li><span>&#127942;</span>Carbon credit issuance<small>if a registry issues</small></li>
-<li><span>&#128202;</span>GRI reporting</li>
-<li><span>&#128300;</span>Science Based Targets</li>
-<li><span>&#127919;</span>Net-zero targets</li>
-<li><span>&#127757;</span>SDG reporting</li>
-<li><span>&#127470;&#127475;</span>Atmanirbhar certification</li>
-<li class="rq"><span>&#9989;</span>Additionality<a href="mailto:info@earthcarbonfoundation.org?subject=Additionality%20quote%20request">Request a quote</a></li>
-</ul></div>
-<p class="small sec">Each recognition depends on the relevant standard, registry or body. ECF facilitates and guarantees no issuance or income.</p>
+<h3 class="m" id="recognition">Single action, multiple outcomes</h3>
+<table class="rtab"><thead><tr><th scope="col">Single action</th><th scope="col">Multiple outcomes</th></tr></thead><tbody><tr><td class="rl" rowspan="8"><div class="rhub2"><b>1</b>single action<small>solar, biogas, water, waste, trees, transport</small></div></td><td>SDG reporting</td></tr><tr><td>GRI reporting</td></tr><tr><td>BRSR reporting</td></tr><tr><td>Science Based Targets</td></tr><tr><td>ESG reporting</td></tr><tr><td>CDP reporting</td></tr><tr><td>CBAM (EU Carbon Border Adjustment)</td></tr><tr class="rq"><td>Additionality <a href="mailto:info@earthcarbonfoundation.org?subject=Additionality%20request">On request</a></td></tr></tbody></table>
+<p class="small sec">Each outcome depends on the relevant standard, framework or body. ECF facilitates and guarantees no issuance or income.</p>
 <p class="lead">Every action you record joins the 100 Million tCO₂e pool, under one of five Net-Zero pillars. Actions of the same kind and region are grouped, so eligibility is checked once for the group and audit costs are shared by capacity.</p>
 <div class="combo">
 <svg class="mmap" viewBox="0 0 760 600" role="img" aria-label="Separate projects each end alone. ECF pools Energy, Water, Waste, Nature and Transport actions with arrows pointing to one target of 100 Million tCO2e by 2030" font-family="Arial,sans-serif">
