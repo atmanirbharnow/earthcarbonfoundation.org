@@ -32,6 +32,12 @@ ol.steps li{border-top:4px solid var(--line);padding-top:8px;font-size:14px;colo
 ol.steps li.done{border-color:var(--leaf);color:var(--ink)}
 ol.steps li.now{border-color:var(--gold);color:var(--ink);font-weight:700}
 @media(max-width:640px){ol.steps{grid-template-columns:1fr}}
+.rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;background:#f8f8fc;border-radius:16px;padding:12px}
+.rg{background:#fff;border-radius:14px;padding:12px;text-align:center}
+.rgh{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;line-height:18px;text-align:left}
+.rgi{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
+.rgs{width:104px;height:104px;margin:8px auto 2px;display:block}
+.rgu{font-size:13px;line-height:17px;color:#586166}
 ul.acts{margin:0;padding-left:20px}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
 dt{color:var(--muted)}dd{margin:0}
@@ -98,7 +104,7 @@ dt{color:var(--muted)}dd{margin:0}
     </section>
 
     <section class="card noprint"><h2>Your activities</h2>
-      <ul class="acts" id="acts"></ul>
+      <div class="rings" id="acts"></div>
       <p class="note" id="estNote"></p>
     </section>
 
@@ -137,6 +143,17 @@ dt{color:var(--muted)}dd{margin:0}
   var $ = function (id) { return document.getElementById(id); };
   var LABELS = {"solar": "Solar power", "energy_efficiency": "Energy saved (efficiency)", "clean_cooking": "Clean cookstoves", "other_energy": "Other clean energy", "rainwater": "Rainwater harvesting", "wastewater_reuse": "Wastewater reuse", "water_saving": "Water saved", "waste_diversion": "Waste diverted or composted", "biogas": "Biogas", "trees": "Trees planted", "afforestation": "Land restored or planted", "soil_carbon": "Soil carbon", "wetlands": "Wetlands", "ev_fleet": "Electric vehicles or clean fleet", "other_transport": "Other clean transport"};
   function fa(a) { var m = String(a).match(/^([a-z_]+)\s+(.*)$/); return m && LABELS[m[1]] ? LABELS[m[1]] + ': ' + m[2] : String(a); }
+  var PIL = { solar: 'e', energy_efficiency: 'e', clean_cooking: 'e', other_energy: 'e', rainwater: 'w', wastewater_reuse: 'w', water_saving: 'w', waste_diversion: 's', biogas: 's', trees: 'n', afforestation: 'n', soil_carbon: 'n', wetlands: 'n', ev_fleet: 't', other_transport: 't' };
+  var PCOL = { e: '#e08a2e', w: '#4f8be0', s: '#2aa198', n: '#7a9b2c', t: '#8e5bd6' };
+  var PICO = { e: '\u26a1', w: '\ud83d\udca7', s: '\u267b\ufe0f', n: '\ud83c\udf33', t: '\ud83d\ude90' };
+  function ring(a) {
+    var m = String(a).match(/^([a-z_]+)\s+(.*)$/), key = m && LABELS[m[1]] ? m[1] : '', rest = key ? m[2] : String(a);
+    var p = PIL[key] || 'e', col = PCOL[p], n = rest.match(/^([\d.,]+)\s*(.*)$/), num = n ? n[1] : '\u2713', unit = n ? n[2] : rest;
+    return '<div class="rg"><div class="rgh"><span class="rgi" style="background:' + col + '22">' + PICO[p] + '</span>' + esc(key ? LABELS[key] : 'Activity') + '</div>' +
+      '<svg viewBox="0 0 100 100" class="rgs" role="img" aria-label="' + esc(fa(a)) + '"><circle cx="50" cy="50" r="40" fill="none" stroke="#eceef5" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="' + col + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>' +
+      '<text x="50" y="' + (num.length > 5 ? 56 : 58) + '" text-anchor="middle" font-size="' + (num.length > 6 ? 15 : num.length > 4 ? 18 : 22) + '" font-weight="800" fill="#0b0c0c">' + esc(num) + '</text></svg>' +
+      '<div class="rgu">' + esc(unit) + '</div></div>';
+  }
   var rec = null;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -190,7 +207,7 @@ dt{color:var(--muted)}dd{margin:0}
     $('steps').innerHTML = STEP_LABEL.map(function (l, i) { return '<li class="' + (i < stepIx ? 'done' : i === stepIx ? 'now' : '') + '">' + (i + 1) + '. ' + esc(l) + '</li>'; }).join('');
     $('stepNote').textContent = 'Registries and auditors decide eligibility and timing. ECF does not promise a date.';
     var acts = String(rec.activities || '').split(/;\s*/).filter(Boolean);
-    $('acts').innerHTML = acts.length ? acts.map(function (a) { return '<li>' + esc(fa(a)) + '</li>'; }).join('') : '<li>No activity list on file for this record.</li>';
+    $('acts').innerHTML = acts.length ? acts.map(ring).join('') : '<p class="note">No activity list on file for this record.</p>';
     $('estNote').textContent = rec.estimateStatus === 'ECF to confirm' ? 'Some activities need ECF to confirm the estimate, so your fee may be updated after review.' : 'Recorded as you entered it. Not verified until an auditor confirms.';
     var rows = [['Name', rec.name], ['Place', rec.place], ['Applicant type', rec.category], ['National mission', rec.mission], ['Guided template', rec.template], ['Partner / cohort', rec.cohort]];
     if (rec.paymentStatus === 'Record only') rows.push(['Fee', 'None. Record only.']);
