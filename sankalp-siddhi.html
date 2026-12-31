@@ -245,12 +245,12 @@
     ENDPOINT: 'https://script.google.com/macros/s/AKfycbyemi9zdKa_-2lJ6PGlDbWSTjCf9kVozE3hSA8G6dBsK2tYE3bYLgIcBg6jNgLGbIoYqw/exec',        // Your EarthLedger Apps Script web app URL (ends in /exec)
     PAYMENT_URL: '',     // Optional: Razorpay Payment Page or MBG Cart link opened after submit
     STAGES: [
-      { n: 1, name: 'Samuh',   max: 10000,    rate: 350, label: 'Up to 10,000',      note: 'Pooled cohort, submitted when a sector reaches 8,000 tCO\u2082e' },
-      { n: 2, name: 'Vikas',   max: 25000,    rate: 310, label: '10,001 to 25,000',  note: 'Dedicated VPA or standalone listing after payment' },
-      { n: 3, name: 'Pragati', max: 50000,    rate: 275, label: '25,001 to 50,000',  note: 'Standalone project or multi-site PoA' },
-      { n: 4, name: 'Brihat',  max: Infinity, rate: 245, label: 'Above 50,000',      note: 'Standalone Gold Standard or Verra project' }
+      { n: 1, name: 'Samuh',   max: 15000,    rate: 350, label: '5,001 to 15,000 (about 5 to 15 MW)', note: 'Pooled cohort, submitted when a sector reaches 8,000 tCO\u2082e' },
+      { n: 2, name: 'Vikas',   max: 25000,    rate: 310, label: '15,001 to 25,000 (about 15 to 25 MW)',  note: 'Dedicated VPA or standalone listing after payment' },
+      { n: 3, name: 'Pragati', max: 50000,    rate: 275, label: '25,001 to 50,000 (about 25 to 50 MW)',  note: 'Standalone project or multi-site PoA' },
+      { n: 4, name: 'Brihat',  max: Infinity, rate: 245, label: 'Above 50,000 (about 50 MW and more)',      note: 'Standalone Gold Standard or Verra project' }
     ],
-    FLOOR: 2500,          // Stage 1 minimum fee, INR
+    FLOOR: 0,             // No general minimum fee. A special link can set one.
     GST: 0.18,
     COHORT_TARGET: 8000,  // Stage 1 cohort size that triggers registry submission
     RENEWAL: 95,          // Year 2+ renewal, INR per tCO2e (information only)
