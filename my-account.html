@@ -38,6 +38,11 @@ ol.steps li.now{border-color:var(--gold);color:var(--ink);font-weight:700}
 .rgi{flex:0 0 30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px}
 .rgs{width:104px;height:104px;margin:8px auto 2px;display:block}
 .rgu{font-size:13px;line-height:17px;color:#586166}
+.cvg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 6px}
+.cv{border:1px solid var(--line);border-radius:10px;padding:10px 4px;text-align:center;font-size:13px;line-height:17px}
+.cv i{display:block;font-size:24px;margin-bottom:2px}.cv b{display:block}.cv span{color:#586166;font-size:12px}
+.cv.off{border-style:dashed;color:#6f777b}.cvt{margin:6px 0 12px;font-size:14px}
+@media(max-width:560px){.cvg{grid-template-columns:repeat(3,1fr)}}
 ul.acts{margin:0;padding-left:20px}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:0}
 dt{color:var(--muted)}dd{margin:0}
@@ -104,6 +109,7 @@ dt{color:var(--muted)}dd{margin:0}
     </section>
 
     <section class="card noprint"><h2>Your activities</h2>
+      <div id="cover" class="cover"></div>
       <div class="rings" id="acts"></div>
       <p class="note" id="estNote"></p>
     </section>
@@ -153,6 +159,15 @@ dt{color:var(--muted)}dd{margin:0}
       '<svg viewBox="0 0 100 100" class="rgs" role="img" aria-label="' + esc(fa(a)) + '"><circle cx="50" cy="50" r="40" fill="none" stroke="#eceef5" stroke-width="9"/><circle cx="50" cy="50" r="40" fill="none" stroke="' + col + '" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="0" transform="rotate(-90 50 50)"/>' +
       '<text x="50" y="' + (num.length > 5 ? 56 : 58) + '" text-anchor="middle" font-size="' + (num.length > 6 ? 15 : num.length > 4 ? 18 : 22) + '" font-weight="800" fill="#0b0c0c">' + esc(num) + '</text></svg>' +
       '<div class="rgu">' + esc(unit) + '</div></div>';
+  }
+  var PNAME = { e: 'Energy', w: 'Water', s: 'Waste', n: 'Nature', t: 'Transport' }, PTI = { e: 'ti-bolt', w: 'ti-droplet', s: 'ti-recycle', n: 'ti-tree', t: 'ti-bus' };
+  function cover(acts) {
+    var have = {}, cnt = {}, k;
+    acts.forEach(function (a) { var m = String(a).match(/^([a-z_]+)\s/); var p = m && PIL[m[1]]; if (p) { have[p] = 1; cnt[p] = (cnt[p] || 0) + 1; } });
+    var all = ['e', 'w', 's', 'n', 't'], n = all.filter(function (x) { return have[x]; }).length, miss = all.filter(function (x) { return !have[x]; }).map(function (x) { return PNAME[x]; });
+    return '<div class="cvg">' + all.map(function (x) {
+      return '<div class="cv ' + (have[x] ? 'on' : 'off') + '" style="' + (have[x] ? 'border-color:' + PCOL[x] + ';background:' + PCOL[x] + '1a' : '') + '"><i aria-hidden="true">' + PICO[x] + '</i><b>' + PNAME[x] + '</b><span>' + (have[x] ? cnt[x] + (cnt[x] === 1 ? ' action' : ' actions') : 'Not yet') + '</span></div>';
+    }).join('') + '</div><p class="cvt"><strong>' + n + ' of 5 pillars recorded.</strong> ' + (miss.length ? 'You can add ' + miss.join(' or ') + ' by writing to ECF.' : 'All five pillars are on your record.') + '</p>';
   }
   var rec = null;
 
@@ -208,6 +223,7 @@ dt{color:var(--muted)}dd{margin:0}
     $('stepNote').textContent = 'Registries and auditors decide eligibility and timing. ECF does not promise a date.';
     var acts = String(rec.activities || '').split(/;\s*/).filter(Boolean);
     $('acts').innerHTML = acts.length ? acts.map(ring).join('') : '<p class="note">No activity list on file for this record.</p>';
+    $('cover').innerHTML = cover(acts);
     $('estNote').textContent = rec.estimateStatus === 'ECF to confirm' ? 'Some activities need ECF to confirm the estimate, so your fee may be updated after review.' : 'Recorded as you entered it. Not verified until an auditor confirms.';
     var rows = [['Name', rec.name], ['Place', rec.place], ['Applicant type', rec.category], ['National mission', rec.mission], ['Guided template', rec.template], ['Partner / cohort', rec.cohort]];
     if (rec.paymentStatus === 'Record only') rows.push(['Fee', 'None. Record only.']);
